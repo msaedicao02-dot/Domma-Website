@@ -73,7 +73,7 @@ if (existsSync(tplDir)) {
 const ids = ["hero", "hero-pause", "hero-sound", "player",
   "grid", "newsletter", "form-note", "subnav-select",
   "colecao", "gloss", "perfumes", "depoimentos", "reviews-list", "campanha", "produtos", "contato",
-  "d-tons", "d-perfumes", "d-design", "mnav", "conteudo",
+  "d-glammor", "d-celina", "d-tons", "mnav", "conteudo",
   "presente", "gift-copy", "gift-note", "news-alt", "buybar"];
 let idErr = 0;
 ids.forEach((id) => { if (!html.includes(`id="${id}"`)) { idErr++; fail(`id="${id}" sumiu do HTML (o JavaScript precisa dele)`); } });

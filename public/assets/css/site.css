@@ -119,9 +119,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes fade{from{opacity:0}}
 .drawer__media{position:relative;overflow:hidden;background:var(--color-noir)}
 .drawer__media img{width:100%;height:100%;object-fit:cover}
-.drawer__text{display:flex;flex-direction:column;justify-content:center;padding:var(--space-16) var(--space-12);overflow-y:auto}
-.drawer__text .t-display-l{margin-bottom:var(--space-8)}
-.drawer__text p{font-size:16px;line-height:1.6;max-width:44ch}
+.drawer__text{display:flex;flex-direction:column;justify-content:flex-start;padding:var(--space-12) var(--space-12);overflow-y:auto}
+/* Centraliza na altura quando cabe, e rola a partir do topo quando o texto é longo */
+.drawer__text>:first-child{margin-top:auto}.drawer__text>:last-child{margin-bottom:auto}
+.drawer__price{margin-top:var(--space-8)!important;font-family:var(--font-display);font-size:24px;letter-spacing:2px;color:var(--color-gold)}
+.drawer__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-8);margin-top:var(--space-5)}
+.drawer__actions .drawer__go{margin-top:0;align-self:center}
+.drawer__text .t-display-l{margin-bottom:var(--space-6)}
+.drawer__text p{font-size:15px;line-height:1.6;max-width:46ch}
 .drawer__text p+p{margin-top:var(--space-4)}
 .drawer__text strong{font-weight:var(--weight-semibold)}
 .drawer__go{margin-top:var(--space-10);align-self:flex-start}

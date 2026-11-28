@@ -74,7 +74,7 @@ Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `publi
 | 2 | Barra da coleção | `.subnav`, primeiro item dentro de `<main>` | A coleção · Perfumes · Gloss labial · Depoimentos (só aparece quando houver depoimentos) · Comprar. Acompanha a rolagem, fica clara sobre fundo claro e some no rodapé. No celular vira lista (`#subnav-select`). **Não mova o menu para dentro de uma seção** |
 | 3 | Vídeo do topo | `#hero` | 3 filmes em sequência, sem som: Celina → Glam'mor Intense → Gloss. Linhas de capítulo, pausar e som. Parallax |
 | 4 | Título | `.hero__copy` | "Beleza que revela sua presença" + texto + "Comprar agora" e "Conheça os perfumes" + aviso do presente |
-| 5 | Conheça | `.triptych` | 3 cards com capa que crescem ao passar o mouse e abrem uma janela no centro: `#d-perfumes`, `#d-tons`, `#d-design` |
+| 5 | Conheça | `.triptych` | 3 cards, um por produto (Glam'mor Intense, Celina, Três tons de gloss), com capa que cresce ao passar o mouse e abre uma janela no centro com a apresentação completa, preço e Comprar: `#d-glammor`, `#d-celina`, `#d-tons` |
 | 6 | Manifesto | `.manifesto` | Parágrafo centralizado |
 | 8 | Perfumes | `#perfumes` | Glam'mor Intense (com vídeo de fundo desfocado) e Celina, cada um com preço e botão Comprar; frase |
 | 9 | Glosses | `#gloss` | Berry, Chocolate, Prisma com miniatura de vídeo e luz dourada, preço e botão Comprar; frase |
@@ -160,8 +160,9 @@ Com o cache de 7 dias (`_headers`), quem já visitou pode ver a foto antiga por 
 | `assets/img/og-domma.jpg` | Imagem que aparece ao compartilhar o link (1200×630) |
 
 ### Capas e janelas do "Conheça"
+Três cards, um por produto: **Glam'mor Intense** (`#d-glammor`), **Celina** (`#d-celina`) e **Três tons de gloss** (`#d-tons`).
 Capas: em cada `.triptych__item`, troque a `<img>` dentro de `.triptych__media` (o escurecimento é automático).
-Janelas: são os `<dialog class="drawer" id="d-...">` logo depois. Cada uma tem `.drawer__media` (foto) e `.drawer__text` (texto + link `.drawer__go`, que fecha a janela e leva à seção do `href`).
+Janelas: são os `<dialog class="drawer" id="d-...">` logo depois. Cada uma tem `.drawer__media` (foto) e `.drawer__text` com a apresentação do produto (o que é, como é o frasco/embalagem, para que momento e como usar), o preço (`<p class="drawer__price" data-price="...">`) e os botões (`data-buy` = Comprar; `.drawer__go` fecha a janela e leva à seção do `href`). Os textos foram escritos só com o que se vê nos produtos e nas embalagens: **não há notas olfativas nem promessas de duração inventadas**. Quando tiver as notas olfativas oficiais, acrescente um parágrafo em cada perfume. Texto longo rola dentro da janela.
 
 ### Design system (templates/design_system.html)
 Vitrine com cores, tipografia, botões e componentes. Lê `../public/assets/css/tokens.css`, então mudar uma cor no `tokens.css` muda o site e a vitrine juntos. Se mover a página de pasta, ajuste o `href` do `<link>` no topo e rode o verificador.
@@ -177,7 +178,7 @@ O formulário envia para `LOJA.newsletterUrl` (ex.: um formulário do Formspree,
 
 ## 5. O que o JavaScript precisa (NÃO renomear nem apagar)
 
-**IDs:** `hero`, `hero-pause`, `hero-sound`, `player`, `grid`, `newsletter`, `form-note`, `subnav-select`, `colecao`, `gloss`, `perfumes`, `depoimentos`, `reviews-list`, `campanha`, `produtos`, `contato`, `d-tons`, `d-perfumes`, `d-design`, `mnav`, `conteudo`, `presente`, `gift-copy`, `gift-note`, `news-alt`, `buybar`.
+**IDs:** `hero`, `hero-pause`, `hero-sound`, `player`, `grid`, `newsletter`, `form-note`, `subnav-select`, `colecao`, `gloss`, `perfumes`, `depoimentos`, `reviews-list`, `campanha`, `produtos`, `contato`, `d-glammor`, `d-celina`, `d-tons`, `mnav`, `conteudo`, `presente`, `gift-copy`, `gift-note`, `news-alt`, `buybar`.
 
 **Classes e atributos:** `.chapter` + `data-i`, `data-drawer`, `data-close`, `data-mnav-open`, `.vthumb` (+ `.vthumb__fill`, `.vthumb__glow`), `data-film`, `video.autoloop`, `.scene` (+ `.scene__text`, `.scene__num`, `.scene__title`, `.scene__desc`, classe `.is-open`), `.subnav`, `.subnav__item`, `.glitter`, `.reveal`, `.hero__media video`, `.diptych__media img`, `.triptych__media img`, `.wide video` (parallax); `data-buy`, `data-price`, `data-from`, `data-whats`, `data-afiliada`, `data-cupom`, `data-cupom-titulo` (preenchidos pelo `LOJA`).
 
@@ -277,6 +278,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v34-fonte-dm-sans | Textos menores (parágrafos, rótulos, botões, menus, preços, contato e rodapé) em DM Sans no lugar da Montserrat |
 | v35-em-cena-suave | Painéis do Em cena abrem mais devagar e suaves, só quando o mouse para em cima, e o último fica aberto |
 | v36-depoimentos | Em cena mais fluido (foto com tamanho fixo); seção "O filme" removida (vídeo guardado em `extras/videos-sem-uso/`); seção de depoimentos alimentada pelo `LOJA` (escondida até ter depoimentos reais); "Conheça os perfumes" no topo |
+| v37-conheca-produtos | Conheça com um card por produto (Glam'mor Intense, Celina, Três tons de gloss), janelas com apresentação completa, preço e Comprar; Celina entra no lugar de "Feito para colecionar" |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 

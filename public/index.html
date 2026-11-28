@@ -142,62 +142,81 @@
   </section>
 
   <!-- ========== TRÍPTICO ========== -->
-  <section class="triptych" aria-label="Destaques da coleção">
+  <section class="triptych" aria-label="Conheça os produtos">
     <article class="triptych__item">
       <div class="triptych__media"><img src="assets/img/modelo-glammor-olhar.jpg" alt="Modelo de vestido vermelho com o perfume Glam'mor Intense" loading="lazy" style="object-position:50% 35%"></div>
       <div class="triptych__content">
-        <div class="reveal"><span class="t-eyebrow">Eau de parfum</span><h2 class="t-display-l">Perfumes de<br>presença</h2></div>
-        <button class="triptych__cta" data-drawer="d-perfumes" aria-label="Conheça os perfumes"><span class="t-label">Conheça</span><span class="btn-round" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></button>
+        <div class="reveal"><span class="t-eyebrow">Eau de parfum · 100 ml</span><h2 class="t-display-l">Glam'mor<br>Intense</h2></div>
+        <button class="triptych__cta" data-drawer="d-glammor" aria-label="Conheça o Glam'mor Intense"><span class="t-label">Conheça</span><span class="btn-round" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></button>
+      </div>
+    </article>
+    <article class="triptych__item">
+      <div class="triptych__media"><img src="assets/img/celina-modelo-2.jpg" alt="Modelo segurando o perfume DOMMA Celina junto ao rosto" loading="lazy" style="object-position:72% 45%"></div>
+      <div class="triptych__content">
+        <div class="reveal"><span class="t-eyebrow">Eau de parfum · 75 ml</span><h2 class="t-display-l">Celina</h2></div>
+        <button class="triptych__cta" data-drawer="d-celina" aria-label="Conheça o Celina"><span class="t-label">Conheça</span><span class="btn-round" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></button>
       </div>
     </article>
     <article class="triptych__item">
       <div class="triptych__media"><img src="assets/img/gloss-trio-mao.jpg" alt="Mão segurando os três glosses DOMMA: Berry, Prisma e Chocolate" loading="lazy" style="object-position:50% 60%"></div>
       <div class="triptych__content">
-        <div class="reveal"><span class="t-eyebrow">Gloss labial</span><h2 class="t-display-l">Três tons<br>assinatura</h2></div>
-        <button class="triptych__cta" data-drawer="d-tons" aria-label="Conheça os três tons"><span class="t-label">Conheça</span><span class="btn-round" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></button>
-      </div>
-    </article>
-    <article class="triptych__item">
-      <div class="triptych__media"><img src="assets/img/caixas-chocolate-prisma.jpg" alt="Caixas dos glosses DOMMA Chocolate e Prisma" loading="lazy" style="object-position:50% 90%"></div>
-      <div class="triptych__content">
-        <div class="reveal"><span class="t-eyebrow">Design DOMMA</span><h2 class="t-display-l">Feito para<br>colecionar</h2></div>
-        <button class="triptych__cta" data-drawer="d-design" aria-label="Conheça o design"><span class="t-label">Conheça</span><span class="btn-round" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></button>
+        <div class="reveal"><span class="t-eyebrow">Gloss labial · 5,5 g</span><h2 class="t-display-l">Três tons<br>assinatura</h2></div>
+        <button class="triptych__cta" data-drawer="d-tons" aria-label="Conheça os três tons de gloss"><span class="t-label">Conheça</span><span class="btn-round" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></button>
       </div>
     </article>
   </section>
 
+  <!-- Janelas do "Conheça": textos de apresentação de cada produto.
+       Preço e botão Comprar vêm do LOJA (site.js), pelos atributos data-price e data-buy. -->
+  <dialog class="drawer" id="d-glammor" aria-labelledby="d-glammor-t">
+    <button class="drawer__close t-label" data-close>Fechar <svg class="icon"><use href="#i-x"/></svg></button>
+    <div class="drawer__media"><img src="assets/img/modelo-glammor-perfil.jpg" alt="Modelo de vestido vermelho segurando o perfume Glam'mor Intense" style="object-position:50% 40%"></div>
+    <div class="drawer__text">
+      <span class="t-eyebrow">Eau de parfum · 100 ml</span>
+      <h2 class="t-display-l" id="d-glammor-t">Glam'mor Intense</h2>
+      <p>O Glam'mor Intense é o perfume da DOMMA para quem gosta de ser lembrada. O frasco quadrado, em vermelho profundo, traz o nome escrito à mão e uma tampa dourada que pesa na mão como uma joia.</p>
+      <p>Por ser um <strong>Eau de Parfum</strong>, tem mais concentração de essência do que uma colônia: poucas borrifadas já bastam para marcar presença.</p>
+      <p>É a escolha para as noites, os encontros e as ocasiões especiais, quando você quer chegar antes mesmo de entrar.</p>
+      <p><strong>Como usar:</strong> borrife a cerca de 15 cm da pele, no pescoço, atrás das orelhas e nos pulsos, e deixe secar sem esfregar.</p>
+      <p class="drawer__price" data-price="glammor"></p>
+      <div class="drawer__actions">
+        <a href="#produtos" class="btn-solid btn-solid--gold" data-buy="glammor"><svg class="icon"><use href="#i-bag"/></svg> Comprar</a>
+        <a href="#perfumes" class="btn-link btn-link--underline drawer__go">Ver detalhes</a>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="drawer" id="d-celina" aria-labelledby="d-celina-t">
+    <button class="drawer__close t-label" data-close>Fechar <svg class="icon"><use href="#i-x"/></svg></button>
+    <div class="drawer__media"><img src="assets/img/celina-caixas.jpg" alt="Perfume DOMMA Celina sobre as caixas pink com o nome em dourado" style="object-position:50% 40%"></div>
+    <div class="drawer__text">
+      <span class="t-eyebrow">Eau de parfum · 75 ml</span>
+      <h2 class="t-display-l" id="d-celina-t">Celina</h2>
+      <p>Celina é a delicadeza da DOMMA em forma de perfume. O frasco rosa, de curvas arredondadas, lembra uma pétala, e a tampa transparente é lapidada em facetas como uma pedra preciosa, refletindo a luz a cada movimento.</p>
+      <p>Chega numa caixa pink com o nome em dourado: um presente pronto, para dar a alguém especial ou para se dar.</p>
+      <p>Um <strong>Eau de Parfum</strong> de 75 ml para acompanhar a sua rotina, do primeiro compromisso do dia ao último encontro da noite.</p>
+      <p><strong>Dica:</strong> borrife nos pulsos e no pescoço logo depois do banho, com a pele ainda levemente úmida.</p>
+      <p class="drawer__price" data-price="celina"></p>
+      <div class="drawer__actions">
+        <a href="#produtos" class="btn-solid btn-solid--gold" data-buy="celina"><svg class="icon"><use href="#i-bag"/></svg> Comprar</a>
+        <a href="#perfumes" class="btn-link btn-link--underline drawer__go">Ver detalhes</a>
+      </div>
+    </div>
+  </dialog>
   <dialog class="drawer" id="d-tons" aria-labelledby="d-tons-t">
     <button class="drawer__close t-label" data-close>Fechar <svg class="icon"><use href="#i-x"/></svg></button>
     <div class="drawer__media"><img src="assets/img/caixas-trio.jpg" alt="Caixas dos glosses DOMMA Berry, Chocolate e Prisma" style="object-position:50% 75%"></div>
     <div class="drawer__text">
-    <span class="t-eyebrow">Gloss labial · 5,5 g</span>
-    <h2 class="t-display-l" id="d-tons-t">Três tons assinatura</h2>
-    <p><strong>01 Berry:</strong> vermelho vibrante de brilho espelhado.</p>
-    <p><strong>02 Chocolate:</strong> marrom profundo com reflexos cintilantes.</p>
-    <p><strong>03 Prisma:</strong> azul translúcido com partículas que capturam a luz.</p>
-      <a href="#gloss" class="btn-link btn-link--underline drawer__go">Ver os glosses</a>
-    </div>
-  </dialog>
-  <dialog class="drawer" id="d-perfumes" aria-labelledby="d-perf-t">
-    <button class="drawer__close t-label" data-close>Fechar <svg class="icon"><use href="#i-x"/></svg></button>
-    <div class="drawer__media"><img src="assets/img/modelo-glammor-perfil.jpg" alt="Modelo de vestido vermelho segurando o perfume Glam'mor Intense" style="object-position:50% 40%"></div>
-    <div class="drawer__text">
-    <span class="t-eyebrow">Eau de parfum</span>
-    <h2 class="t-display-l" id="d-perf-t">Perfumes de presença</h2>
-    <p><strong>Glam'mor Intense, 100 ml:</strong> frasco vermelho profundo e tampa dourada, para noites que pedem intensidade.</p>
-    <p><strong>Celina, 75 ml:</strong> frasco rosa de curvas suaves e tampa lapidada como uma joia.</p>
-      <a href="#perfumes" class="btn-link btn-link--underline drawer__go">Ver os perfumes</a>
-    </div>
-  </dialog>
-  <dialog class="drawer" id="d-design" aria-labelledby="d-design-t">
-    <button class="drawer__close t-label" data-close>Fechar <svg class="icon"><use href="#i-x"/></svg></button>
-    <div class="drawer__media"><img src="assets/img/caixas-chocolate-prisma.jpg" alt="Caixas dos glosses DOMMA Chocolate e Prisma" style="object-position:50% 70%"></div>
-    <div class="drawer__text">
-    <span class="t-eyebrow">Design DOMMA</span>
-    <h2 class="t-display-l" id="d-design-t">Feito para colecionar</h2>
-    <p>Tampas douradas, frascos transparentes que revelam a cor e caixas com janela que mostram o produto antes mesmo de abrir.</p>
-    <p>Um presente pronto, do primeiro olhar ao último detalhe.</p>
-      <a href="#produtos" class="btn-link btn-link--underline drawer__go">Ver todos os produtos</a>
+      <span class="t-eyebrow">Gloss labial · 5,5 g</span>
+      <h2 class="t-display-l" id="d-tons-t">Três tons assinatura</h2>
+      <p>Três cores para três momentos, no mesmo frasco transparente com tampa dourada, que mostra a cor antes mesmo de você abrir.</p>
+      <p><strong>01 Berry:</strong> vermelho vibrante de brilho espelhado, para um sorriso que chama atenção.</p>
+      <p><strong>02 Chocolate:</strong> marrom profundo com reflexos cintilantes, elegante do dia à noite.</p>
+      <p><strong>03 Prisma:</strong> azul translúcido com partículas que capturam a luz. Use sozinho ou por cima de outro gloss para um brilho com reflexos.</p>
+      <p>Cada gloss vem numa caixa com janela, feita para presentear e colecionar. <strong>Como aplicar:</strong> deslize o aplicador do centro para os cantos dos lábios; para mais brilho, aplique uma segunda camada.</p>
+      <p class="drawer__price"><span data-price="berry"></span> cada</p>
+      <div class="drawer__actions">
+        <a href="#gloss" class="btn-solid btn-solid--gold drawer__go">Escolher meu tom</a>
+      </div>
     </div>
   </dialog>
 
