@@ -454,7 +454,9 @@ span.write{display:inline-block}
 .review__stars{color:var(--color-gold);letter-spacing:4px;font-size:14px}
 .review__stars span{opacity:.25}
 .review__text{margin:0;font-size:var(--fs-lead);line-height:1.5;font-weight:var(--weight-light);color:var(--color-gold);flex:1}
-.review__who{display:flex;flex-direction:column;gap:var(--space-1);font-size:var(--fs-small);color:var(--color-gray-400)}
+.review__who{display:flex;align-items:center;gap:var(--space-3);font-size:var(--fs-small);color:var(--color-gray-400)}
+.review__photo{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid var(--color-gold)}
+.review__id{display:flex;flex-direction:column;gap:var(--space-1);min-width:0}
 .review__who .t-eyebrow{margin-bottom:0}
 @media (max-width:700px){
   .reviews__list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--space-4);margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter);scrollbar-width:none}
@@ -465,5 +467,5 @@ span.write{display:inline-block}
 /* Convite enquanto não há depoimentos */
 .review--invite{max-width:620px;margin:0 auto;align-items:center;text-align:center;grid-column:1/-1}
 .review--invite .review__text{flex:none}
-.review--invite .review__who{max-width:44ch}
+.review--invite .review__who{max-width:44ch;display:block}
 @media (max-width:700px){.review--invite{flex:1 1 100%}}

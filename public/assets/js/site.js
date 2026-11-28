@@ -22,12 +22,13 @@
     // Depoimentos REAIS de clientes (com autorização delas). Lista vazia = convite "Enviar meu depoimento".
     // Modelo: { texto: "…", nome: "Ana P.", cidade: "São Paulo, SP", produto: "Celina", nota: 5 }
     // ou, para comentário do Instagram: { texto: "…", usuario: "perfil", origem: "Instagram" }
-    // nota (estrelas) e produto são opcionais: só use se a cliente informou.
+    // nota (estrelas), produto e foto são opcionais: só use se a cliente informou/autorizou.
+    // foto = imagem quadrada guardada na pasta de imagens (img), com o caminho completo como nos exemplos abaixo; aparece redonda.
     depoimentos: [
-      { texto: "Perfeição esse perfume 😍", usuario: "julianedegusmao", origem: "Instagram", produto: "Glam'mor Intense", nota: 5 },
-      { texto: "Eu ameiii esse perfume 🤌❤️", usuario: "thalitascalco", origem: "Instagram", produto: "Glam'mor Intense", nota: 5 },
-      { texto: "Tem cheiro de Presença e Presença cheira a riqueza ❤️", usuario: "vitrinechelyshop", origem: "Instagram", produto: "Glam'mor Intense", nota: 5 },
-      { texto: "O melhor cheiro da vida. Uma fragrância única é Sofisticada. E o melhor é a fixação.", usuario: "taniamaiararod", origem: "Instagram", produto: "Glam'mor Intense", nota: 5 }
+      { texto: "Perfeição esse perfume 😍", usuario: "julianedegusmao", origem: "Instagram", foto: "assets/img/depo-julianedegusmao.jpg", produto: "Glam'mor Intense", nota: 5 },
+      { texto: "Eu ameiii esse perfume 🤌❤️", usuario: "thalitascalco", origem: "Instagram", foto: "assets/img/depo-thalitascalco.jpg", produto: "Glam'mor Intense", nota: 5 },
+      { texto: "Tem cheiro de Presença e Presença cheira a riqueza ❤️", usuario: "vitrinechelyshop", origem: "Instagram", foto: "assets/img/depo-vitrinechelyshop.jpg", produto: "Glam'mor Intense", nota: 5 },
+      { texto: "O melhor cheiro da vida. Uma fragrância única é Sofisticada. E o melhor é a fixação.", usuario: "taniamaiararod", origem: "Instagram", foto: "assets/img/depo-taniamaiararod.jpg", produto: "Glam'mor Intense", nota: 5 }
     ],
     vercelAnalytics: true   // ligue "Web Analytics" no painel da Vercel para ver as visitas
   };
@@ -99,7 +100,7 @@
         return `<figure class="review reveal">
           ${stars}
           <blockquote class="review__text">“${esc(d.texto)}”</blockquote>
-          <figcaption class="review__who">${d.produto ? `<span class="t-eyebrow">${esc(d.produto)}</span>` : ""}<span>${quem}</span></figcaption>
+          <figcaption class="review__who">${d.foto ? `<img class="review__photo" src="${esc(d.foto)}" alt="Foto de ${esc(d.nome || "@" + (d.usuario || "cliente"))}" width="48" height="48" loading="lazy">` : ""}<span class="review__id">${d.produto ? `<span class="t-eyebrow">${esc(d.produto)}</span>` : ""}<span>${quem}</span></span></figcaption>
         </figure>`;
       }).join("");
     } else {
