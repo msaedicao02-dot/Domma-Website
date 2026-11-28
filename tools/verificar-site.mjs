@@ -70,9 +70,9 @@ if (existsSync(tplDir)) {
 }
 
 // 3. IDs e ganchos que o JavaScript usa (não renomeie no HTML)
-const ids = ["hero", "hero-pause", "hero-sound", "film-video", "film-play", "player",
+const ids = ["hero", "hero-pause", "hero-sound", "player",
   "grid", "newsletter", "form-note", "subnav-select",
-  "colecao", "filme", "gloss", "perfumes", "campanha", "produtos", "contato",
+  "colecao", "gloss", "perfumes", "depoimentos", "reviews-list", "campanha", "produtos", "contato",
   "d-tons", "d-perfumes", "d-design", "mnav", "conteudo",
   "presente", "gift-copy", "gift-note", "news-alt", "buybar"];
 let idErr = 0;

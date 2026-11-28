@@ -78,9 +78,9 @@
   <button class="drawer__close t-label" data-close>Fechar <svg class="icon"><use href="#i-x"/></svg></button>
   <nav>
     <a href="#colecao">A coleção</a>
-    <a href="#filme">O filme</a>
     <a href="#perfumes">Perfumes</a>
     <a href="#gloss">Gloss labial</a>
+    <a href="#depoimentos" data-depo hidden>Depoimentos</a>
     <a href="#campanha">Em cena</a>
     <a href="#produtos">Comprar</a>
     <a href="#contato">Contato</a>
@@ -93,18 +93,18 @@
     <div class="subnav__brand"><span>Coleção</span><b>DOMMA</b></div>
     <div class="subnav__items">
       <a class="subnav__item is-active" href="#colecao">A coleção</a>
-      <a class="subnav__item" href="#filme">O filme</a>
       <a class="subnav__item" href="#perfumes">Perfumes</a>
       <a class="subnav__item" href="#gloss">Gloss labial</a>
+      <a class="subnav__item" href="#depoimentos" data-depo hidden>Depoimentos</a>
       <a class="subnav__item" href="#produtos">Comprar</a>
     </div>
     <label class="subnav__select">
       <span class="sr">Ir para a seção</span>
       <select id="subnav-select">
         <option value="#colecao">A coleção</option>
-        <option value="#filme">O filme</option>
         <option value="#perfumes">Perfumes</option>
         <option value="#gloss">Gloss labial</option>
+        <option value="#depoimentos" data-depo hidden>Depoimentos</option>
         <option value="#produtos">Comprar</option>
       </select>
       <svg class="icon"><use href="#i-down"/></svg>
@@ -135,7 +135,7 @@
       <p class="t-lead">Perfumes marcantes e glosses de brilho intenso, criados para quem faz da própria presença uma assinatura.</p>
       <div class="hero__ctas">
         <a href="#produtos" class="btn-solid btn-solid--gold">Comprar agora</a>
-        <a href="#filme" class="btn-link"><svg class="icon" style="fill:currentColor;stroke:none"><use href="#i-play"/></svg>Assistir ao filme</a>
+        <a href="#perfumes" class="btn-link btn-link--underline">Conheça os perfumes</a>
       </div>
       <p class="hero__gift t-small">Role até o fim: tem um presente de boas-vindas para você.</p>
     </div>
@@ -203,22 +203,6 @@
 
   <!-- ========== MANIFESTO ========== -->
   <p class="manifesto t-lead center reveal"><span class="glitter glitter--side-r" aria-hidden="true"></span><span class="write">Do primeiro toque de cor ao último rastro de perfume, cada detalhe DOMMA foi pensado para acompanhar você do dia à noite.</span></p>
-
-  <!-- ========== O FILME (narrado) ========== -->
-  <section class="film" id="filme" aria-label="O filme DOMMA">
-    <div class="film__head center reveal">
-      <span class="glitter glitter--side-l" aria-hidden="true"></span>
-      <span class="t-eyebrow">Campanha DOMMA</span>
-      <h2 class="t-display-l">O filme</h2>
-    </div>
-    <div class="film__frame">
-      <video id="film-video" preload="none" playsinline poster="assets/img/poster-filme-domma.jpg" src="assets/video/filme-domma.mp4"></video>
-      <button class="film__cover" id="film-play" aria-label="Assistir ao filme DOMMA com som">
-        <span class="btn-play" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
-        <span class="t-label">Assistir com som · 0:48</span>
-      </button>
-    </div>
-  </section>
 
   <!-- ========== DÍPTICOS: PERFUMES ========== -->
   <section id="perfumes" aria-label="Perfumes">
@@ -357,7 +341,7 @@
         <div class="scene__text">
           <span class="scene__num" aria-hidden="true">02</span>
           <span class="t-eyebrow">Eau de parfum</span>
-          <h3 class="scene__title">Glam'mor Intense</h3>
+          <h3 class="scene__title">Glam'mor<br>Intense</h3>
           <p class="scene__desc">Vermelho profundo e tampa dourada, para as noites que pedem intensidade.</p>
         </div>
       </article>
@@ -380,6 +364,17 @@
         </div>
       </article>
     </div>
+  </section>
+
+  <!-- ========== DEPOIMENTOS ==========
+       Os depoimentos ficam em LOJA.depoimentos (site.js). Só aparecem depoimentos reais:
+       enquanto a lista estiver vazia, esta seção e o item "Depoimentos" do menu ficam escondidos. -->
+  <section class="reviews" id="depoimentos" aria-label="Depoimentos de clientes" hidden>
+    <div class="reviews__head center reveal">
+      <span class="t-eyebrow">Quem usa DOMMA</span>
+      <h2 class="t-display-l">Elas contam</h2>
+    </div>
+    <div class="reviews__list" id="reviews-list"></div>
   </section>
 
   <!-- ========== GRADE DE PRODUTOS ========== -->
@@ -462,7 +457,7 @@
   <span class="glitter glitter--footer" aria-hidden="true"></span>
   <a href="#colecao" class="footer__brand wordmark">DOMMA</a>
   <div class="footer__cols">
-    <div><h3>Explore</h3><ul><li><a href="#perfumes">Perfumes</a></li><li><a href="#gloss">Gloss labial</a></li><li><a href="#filme">O filme</a></li><li><a href="#">Body splash</a></li></ul></div>
+    <div><h3>Explore</h3><ul><li><a href="#perfumes">Perfumes</a></li><li><a href="#gloss">Gloss labial</a></li><li><a href="#">Body splash</a></li></ul></div>
     <div><h3>Compra online</h3><ul><li><a href="#">Formas de pagamento</a></li><li><a href="#">Entrega</a></li><li><a href="#">Meus pedidos</a></li></ul></div>
     <div><h3>Atendimento</h3><ul><li><a href="#">Fale conosco</a></li><li><a href="#">Trocas e devoluções</a></li><li><a href="#">Perguntas frequentes</a></li></ul></div>
     <div><h3>A DOMMA</h3><ul><li><a href="#">Nossa história</a></li><li><a href="#">Seja afiliada</a></li><li><a href="#">Privacidade</a></li></ul></div>

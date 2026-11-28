@@ -19,6 +19,9 @@
     cupom: { codigo: "BEMVINDA10", titulo: "10% off na primeira compra" },
     newsletterUrl: "",      // endereço do serviço de e-mail (ex.: Formspree). Vazio = mostra o Instagram
     clarityId: "",          // ID do projeto no Microsoft Clarity (mapa de rolagem). Vazio = desligado
+    // Depoimentos REAIS de clientes (com autorização delas). Lista vazia = seção escondida.
+    // Modelo: { texto: "Amei o Celina, fixa o dia todo.", nome: "Ana P.", cidade: "São Paulo, SP", produto: "Celina", nota: 5 },
+    depoimentos: [],
     vercelAnalytics: true   // ligue "Web Analytics" no painel da Vercel para ver as visitas
   };
 
@@ -74,6 +77,23 @@
     if (navigator.clipboard) navigator.clipboard.writeText(LOJA.cupom.codigo).then(done, () => { giftNote.textContent = `Seu cupom: ${LOJA.cupom.codigo}`; });
     else giftNote.textContent = `Seu cupom: ${LOJA.cupom.codigo}`;
   });
+
+  /* ---------- Depoimentos (vêm do LOJA.depoimentos) ---------- */
+  const reviewsSec = document.getElementById("depoimentos");
+  const reviewsList = document.getElementById("reviews-list");
+  if (reviewsSec && LOJA.depoimentos.length) {
+    reviewsList.innerHTML = LOJA.depoimentos.map((d) => {
+      const nota = Math.max(1, Math.min(5, d.nota || 5));
+      const quem = [d.nome, d.cidade].filter(Boolean).map(esc).join(" · ");
+      return `<figure class="review reveal">
+        <div class="review__stars" aria-label="Nota ${nota} de 5">${"★".repeat(nota)}<span aria-hidden="true">${"★".repeat(5 - nota)}</span></div>
+        <blockquote class="review__text">“${esc(d.texto)}”</blockquote>
+        <figcaption class="review__who">${d.produto ? `<span class="t-eyebrow">${esc(d.produto)}</span>` : ""}<span>${quem}</span></figcaption>
+      </figure>`;
+    }).join("");
+    reviewsSec.hidden = false;
+    document.querySelectorAll("[data-depo]").forEach((el) => { el.hidden = false; });
+  }
 
   /* ---------- Medição de visitas ----------
      Vercel Web Analytics (ligar no painel da Vercel) e Microsoft Clarity (mapa de rolagem e cliques). */
@@ -170,14 +190,14 @@
   titles.forEach((h) => titleObserver.observe(h));
 
   /* ---------- Imagens que surgem ao rolar ----------
-     Fotos e vídeos (blocos de produto, Conheça, Em cena, faixas de vídeo, O filme e grade)
+     Fotos e vídeos (blocos de produto, Conheça, Em cena e grade)
      surgem de baixo para cima, como uma cortina abrindo, com um leve zoom que assenta.
      Imagens que entram juntas na tela surgem em sequência (RISE_STAGGER).
      Quando a imagem sai totalmente da tela, ela se esconde de novo e repete o efeito na volta.
      Sem JavaScript ou com "reduzir movimento", as imagens aparecem normais. */
   const RISE_STAGGER = 0.12; // segundos entre imagens que entram juntas
   const rises = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? [] :
-    [...document.querySelectorAll(".diptych__media, .triptych__media, .scene, .wide, .film__frame, .card__media")];
+    [...document.querySelectorAll(".diptych__media, .triptych__media, .scene, .card__media")];
   rises.forEach((el) => el.classList.add("img-rise"));
   // Checagem pela posição na rolagem (o IntersectionObserver não enxerga a moldura fechada pelo clip-path).
   let riseTick = false;
@@ -328,17 +348,6 @@
     if (inView) tryPlay(layers[active]); else layers[active].pause();
   }, { threshold: 0.2 });
   heroObserver.observe(hero);
-
-  /* ---------- Filme narrado ---------- */
-  const film = document.getElementById("film-video");
-  const filmCover = document.getElementById("film-play");
-  filmCover.addEventListener("click", () => {
-    filmCover.hidden = true;
-    film.controls = true;
-    film.play().catch(() => {});
-    if (!muted) soundBtn.click();
-  });
-  film.addEventListener("ended", () => { filmCover.hidden = false; film.controls = false; });
 
   /* ---------- Faixas de vídeo: tocam só quando visíveis ---------- */
   const loopObserver = new IntersectionObserver((entries) => {
@@ -531,7 +540,7 @@
       select.value = id;
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  ["colecao", "filme", "gloss", "perfumes", "produtos"].forEach((id) => {
+  ["colecao", "perfumes", "gloss", "depoimentos", "produtos"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) sectionObserver.observe(el);
   });
@@ -542,6 +551,17 @@
      Toque/teclado: tocar ou apertar Enter abre o painel; no celular o primeiro já começa aberto. */
   const SCENE_INTENT = 180;
   const scenes = [...document.querySelectorAll(".scene")];
+  const scenesBox = document.querySelector(".scenes");
+  // A foto de cada painel tem sempre a largura do painel ABERTO: assim, enquanto os painéis
+  // abrem e fecham, a foto não muda de tamanho (só é recortada) e o movimento fica fluido.
+  const sizeScenes = () => {
+    if (!scenesBox) return;
+    const desktop = window.matchMedia("(min-width: 961px)").matches;
+    const gaps = 10 * (scenes.length - 1);
+    scenesBox.style.setProperty("--scene-img-w", desktop ? `${Math.ceil((scenesBox.clientWidth - gaps) * 2.6 / (scenes.length - 1 + 2.6)) + 2}px` : "100%");
+  };
+  sizeScenes();
+  window.addEventListener("resize", sizeScenes);
   const openScene = (el) => scenes.forEach((s) => s.classList.toggle("is-open", s === el));
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   let sceneTimer = 0;

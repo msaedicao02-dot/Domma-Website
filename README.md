@@ -71,15 +71,15 @@ Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `publi
 |---|---|---|---|
 | 1 | Cabeçalho | `<header class="header">` | Logo "DOMMA" no centro; menu ☰ (celular), lupa (leva aos produtos), conta, favoritos, sacola |
 | — | Menu do celular | `#mnav` | Lista de seções em tela cheia, abre pelo ☰ |
-| 2 | Barra da coleção | `.subnav`, primeiro item dentro de `<main>` | A coleção · O filme · Perfumes · Gloss labial · Comprar. Acompanha a rolagem, fica clara sobre fundo claro e some no rodapé. No celular vira lista (`#subnav-select`). **Não mova o menu para dentro de uma seção** |
+| 2 | Barra da coleção | `.subnav`, primeiro item dentro de `<main>` | A coleção · Perfumes · Gloss labial · Depoimentos (só aparece quando houver depoimentos) · Comprar. Acompanha a rolagem, fica clara sobre fundo claro e some no rodapé. No celular vira lista (`#subnav-select`). **Não mova o menu para dentro de uma seção** |
 | 3 | Vídeo do topo | `#hero` | 3 filmes em sequência, sem som: Celina → Glam'mor Intense → Gloss. Linhas de capítulo, pausar e som. Parallax |
-| 4 | Título | `.hero__copy` | "Beleza que revela sua presença" + texto + "Assistir ao filme" |
+| 4 | Título | `.hero__copy` | "Beleza que revela sua presença" + texto + "Comprar agora" e "Conheça os perfumes" + aviso do presente |
 | 5 | Conheça | `.triptych` | 3 cards com capa que crescem ao passar o mouse e abrem uma janela no centro: `#d-perfumes`, `#d-tons`, `#d-design` |
 | 6 | Manifesto | `.manifesto` | Parágrafo centralizado |
-| 7 | O filme | `#filme` | Filme narrado (48 s) com som, ao clicar |
 | 8 | Perfumes | `#perfumes` | Glam'mor Intense (com vídeo de fundo desfocado) e Celina, cada um com preço e botão Comprar; frase |
 | 9 | Glosses | `#gloss` | Berry, Chocolate, Prisma com miniatura de vídeo e luz dourada, preço e botão Comprar; frase |
 | 10 | Em cena | `#campanha` | 4 painéis que se expandem: 01 Celina, 02 Glam'mor Intense, 03 Três tons (caixas), 04 Chocolate |
+| 10b | Depoimentos | `#depoimentos` | Cartões com estrelas, texto, nome e produto, vindos de `LOJA.depoimentos`. **Escondida enquanto a lista estiver vazia** |
 | 11 | Todos os produtos | `#produtos` | Grade em fundo marfim, gerada pelo `site.js`, com preço e botão Comprar (foto troca ao passar o mouse) |
 | 12 | Presente | `#presente` | "Você chegou ao fim": cupom de boas-vindas com botão Copiar cupom (anunciado no topo da página) |
 | 12b | Contato | `#contato` | WhatsApp, Seja afiliada, Novidades (newsletter ou Instagram) |
@@ -108,12 +108,20 @@ whatsapp: "",        // só números: "5511999999999"
 afiliada: "",        // link para quem quer ser afiliada
 cupom: { codigo: "BEMVINDA10", titulo: "10% off na primeira compra" },
 newsletterUrl: "",   // endereço do serviço de e-mail (ex.: Formspree)
+depoimentos: [],     // depoimentos reais de clientes (veja abaixo)
 clarityId: "",       // Microsoft Clarity (mapa de rolagem)
 ```
 - **Os preços e o cupom de hoje são FICTÍCIOS.** Troque antes de divulgar e crie o cupom de verdade na sua loja/checkout.
 - O preço aparece sozinho no bloco do produto, na grade e na barra do celular ("a partir de" = o menor preço).
 - **Para onde vai o botão Comprar:** o `link` do produto; se estiver vazio, abre o WhatsApp com a mensagem "Olá! Quero comprar …"; se o WhatsApp também estiver vazio, abre o Instagram (@dommaoficiall). "Atendimento por WhatsApp" e "Quero ser afiliada" seguem a mesma ideia.
 - Nos blocos de produto, cada botão tem `data-buy="glammor"` (ou `celina`, `berry`, `chocolate`, `prisma`) e o preço fica em `<p class="diptych__price" data-price="...">`. Produto novo: acrescente no `LOJA.produtos` e na lista `products` logo abaixo (com a mesma `key`).
+
+### Depoimentos de clientes
+Ficam em `LOJA.depoimentos`, no topo do `site.js`. **Use só depoimentos reais, com autorização da cliente** (inventar depoimento é propaganda enganosa). Enquanto a lista estiver vazia, a seção e o item "Depoimentos" do menu ficam escondidos. Cada depoimento:
+```js
+{ texto: "Amei o Celina, fixa o dia todo.", nome: "Ana P.", cidade: "São Paulo, SP", produto: "Celina", nota: 5 },
+```
+`nota` vai de 1 a 5 estrelas. No computador aparecem até 3 por linha; no celular deslizam para o lado. Dica: use o primeiro nome + inicial do sobrenome.
 
 ### Produtos da grade (descrição e fotos)
 Na lista `products`, logo abaixo do `LOJA`:
@@ -132,7 +140,7 @@ Com o cache de 7 dias (`_headers`), quem já visitou pode ver a foto antiga por 
 ### Trocar ou adicionar vídeos
 1. Comprima antes (os originais têm centenas de MB), rodando dentro de `public/`:
    ```bash
-   # vídeo grande (topo / filme):
+   # vídeo grande (topo / filmes dos produtos):
    ffmpeg -i ORIGINAL.mp4 -vf "scale=1920:-2,fps=30" -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart assets/video/NOME.mp4
    # miniatura (6 s, sem som):
    ffmpeg -ss 3 -t 6 -i assets/video/NOME.mp4 -an -vf "scale=320:-2" -r 24 -c:v libx264 -preset veryfast -crf 28 -pix_fmt yuv420p -movflags +faststart assets/video/prev-NOME.mp4
@@ -144,8 +152,8 @@ Com o cache de 7 dias (`_headers`), quem já visitou pode ver a foto antiga por 
 
 | Arquivo | Uso |
 |---|---|
-| `assets/video/gloss.mp4`, `celina.mp4`, `intense.mp4` | Vídeo do topo, faixas de vídeo e filmes dos produtos |
-| `assets/video/filme-domma.mp4` | Filme narrado (seção "O filme") |
+| `assets/video/gloss.mp4`, `celina.mp4`, `intense.mp4` | Filmes dos produtos (player) e vídeo do topo no computador |
+| `assets/video/*-m.mp4` | Vídeo do topo no celular (720p, mais leve) |
 | `assets/video/prev-*.mp4` | Trechos das miniaturas com luz dourada |
 | `assets/video/glammor-fundo.mp4` | Fundo desfocado do bloco do Glam'mor Intense (já desfocado no arquivo, vai e volta para emendar sem corte) |
 | `assets/img/poster-*.jpg` | Capas dos vídeos antes de carregar |
@@ -169,7 +177,7 @@ O formulário envia para `LOJA.newsletterUrl` (ex.: um formulário do Formspree,
 
 ## 5. O que o JavaScript precisa (NÃO renomear nem apagar)
 
-**IDs:** `hero`, `hero-pause`, `hero-sound`, `film-video`, `film-play`, `player`, `grid`, `newsletter`, `form-note`, `subnav-select`, `colecao`, `filme`, `gloss`, `perfumes`, `campanha`, `produtos`, `contato`, `d-tons`, `d-perfumes`, `d-design`, `mnav`, `conteudo`, `presente`, `gift-copy`, `gift-note`, `news-alt`, `buybar`.
+**IDs:** `hero`, `hero-pause`, `hero-sound`, `player`, `grid`, `newsletter`, `form-note`, `subnav-select`, `colecao`, `gloss`, `perfumes`, `depoimentos`, `reviews-list`, `campanha`, `produtos`, `contato`, `d-tons`, `d-perfumes`, `d-design`, `mnav`, `conteudo`, `presente`, `gift-copy`, `gift-note`, `news-alt`, `buybar`.
 
 **Classes e atributos:** `.chapter` + `data-i`, `data-drawer`, `data-close`, `data-mnav-open`, `.vthumb` (+ `.vthumb__fill`, `.vthumb__glow`), `data-film`, `video.autoloop`, `.scene` (+ `.scene__text`, `.scene__num`, `.scene__title`, `.scene__desc`, classe `.is-open`), `.subnav`, `.subnav__item`, `.glitter`, `.reveal`, `.hero__media video`, `.diptych__media img`, `.triptych__media img`, `.wide video` (parallax); `data-buy`, `data-price`, `data-from`, `data-whats`, `data-afiliada`, `data-cupom`, `data-cupom-titulo` (preenchidos pelo `LOJA`).
 
@@ -183,14 +191,14 @@ O verificador confere tudo isso automaticamente, além de todos os links interno
 - **Blur nas fotos:** no computador, as capas do "Conheça" e os painéis do "Em cena" ficam desfocadas (as fotos dos blocos de produto ficam sempre nítidas, desde a v33) e ficam nítidas ao passar o mouse (0,6 s). No celular e em aparelhos sem mouse ficam sempre nítidas. A grade de produtos e os vídeos não têm blur. Intensidade: `--photo-blur` (6 px) no fim do `site.css`.
 - **Vídeo do topo:** dois `<video>` sobrepostos que se alternam com fade; começa sem som (os navegadores bloqueiam som automático); pausa quando sai da tela.
 - **Parallax:** a mídia anda mais devagar que a página dentro da moldura (`.px`, amplitude 6% da altura, escala 1,14).
-- **Painéis do Em cena (acordeão):** 4 painéis lado a lado (`.scenes` > `.scene`). No computador, o painel abre quando o mouse "descansa" nele por 0,18 s (`SCENE_INTENT` no `site.js`), então passar o mouse rápido por cima não faz os painéis pularem; o último painel aberto continua aberto quando o mouse sai. A abertura é lenta e suave (1,3 s, curva `--scene-ease` no `.scenes`); o título cresce com `transform` e a descrição aparece por último. Clicar ou focar com o teclado também abre. No celular (até 960 px) os painéis ficam empilhados como faixas de 132 px; tocar abre o painel e o primeiro já começa aberto. Para trocar foto/texto, edite cada `<article class="scene">` no `index.html` (`object-position` ajusta o enquadramento). Largura do painel aberto: o `2.6` em `.scene.is-open`; velocidade: `--scene-dur` (1.3s) no `site.css`.
-- **Imagens que surgem ao rolar:** as fotos e vídeos dos blocos de produto, do Conheça, do Em cena, de "O filme" e da grade de produtos surgem de baixo para cima (como uma cortina abrindo) com um leve zoom que assenta, quando chegam na tela. Imagens que entram juntas surgem uma depois da outra. Quando a imagem sai totalmente da tela, ela se esconde e repete o efeito na volta. O vídeo do topo não tem o efeito. O `site.js` põe a classe `.img-rise` nas molduras (lista em `rises`); velocidade da cortina (1.4s) e do zoom (1.9s, de 1.18) no fim do `site.css`; atraso entre imagens: `RISE_STAGGER` (0,12 s) no `site.js`. Com "reduzir movimento", as imagens aparecem normais.
+- **Painéis do Em cena (acordeão):** 4 painéis lado a lado (`.scenes` > `.scene`). No computador, o painel abre quando o mouse "descansa" nele por 0,18 s (`SCENE_INTENT` no `site.js`), então passar o mouse rápido por cima não faz os painéis pularem; o último painel aberto continua aberto quando o mouse sai. A abertura é lenta e suave (1,3 s, curva `--scene-ease` no `.scenes`). Para ficar fluido, a foto de cada painel tem sempre o tamanho do painel aberto (`--scene-img-w`, calculado no `site.js`): ao abrir e fechar, o painel só recorta a foto, sem redimensionar. O título não quebra linha (use `<br>` em nomes longos, como "Glam'mor<br>Intense") e cresce com `transform`; a descrição tem largura fixa e aparece por último. Clicar ou focar com o teclado também abre. No celular (até 960 px) os painéis ficam empilhados como faixas de 132 px; tocar abre o painel e o primeiro já começa aberto. Para trocar foto/texto, edite cada `<article class="scene">` no `index.html` (`object-position` ajusta o enquadramento). Largura do painel aberto: o `2.6` em `.scene.is-open`; velocidade: `--scene-dur` (1.3s) no `site.css`.
+- **Imagens que surgem ao rolar:** as fotos e vídeos dos blocos de produto, do Conheça, do Em cena e da grade de produtos surgem de baixo para cima (como uma cortina abrindo) com um leve zoom que assenta, quando chegam na tela. Imagens que entram juntas surgem uma depois da outra. Quando a imagem sai totalmente da tela, ela se esconde e repete o efeito na volta. O vídeo do topo não tem o efeito. O `site.js` põe a classe `.img-rise` nas molduras (lista em `rises`); velocidade da cortina (1.4s) e do zoom (1.9s, de 1.18) no fim do `site.css`; atraso entre imagens: `RISE_STAGGER` (0,12 s) no `site.js`. Com "reduzir movimento", as imagens aparecem normais.
 - **Títulos que sobem por trás de uma máscara:** todos os títulos grandes (`.t-display-xl` e `.t-display-l`, inclusive os das janelas do Conheça) entram subindo de baixo para cima, cortados na linha, uma linha depois da outra, quando aparecem na tela. Quando o título sai totalmente da tela, ele se esconde de novo e repete o efeito na volta. O `site.js` divide o título em palavras (`<span class="tw"><span class="tw__in">`) e guarda o texto original no `aria-label`. Velocidade: `1.2s` em `.title-mask .tw__in` no fim do `site.css`; atraso entre linhas: `LINE_DELAY` (0,14 s) no `site.js`. Para tirar o efeito de um título, troque a classe dele por outra ou remova-o da busca `.t-display-xl, .t-display-l` no `site.js`. Escreva os títulos como texto simples (pode usar `<br>`), sem `<span>` dentro.
 - **Texto digitado com a rolagem:** textos com `class="write"` são digitados letra por letra conforme a página rola, com um cursor dourado piscando onde a digitação está; parou de rolar, a digitação para; rolando para cima, o texto é apagado de trás para frente. Está no manifesto e nas 2 frases grandes (as descrições dos produtos ficam legíveis na hora, desde a v33) ("Do toque do gloss..." e "Uma presença que fica na memória"). Num `<p>` simples, ponha `class="write"` no próprio `<p>`; quando o `<p>` tem glitter dentro, ponha o texto num `<span class="write">` (senão o glitter é apagado junto). Escreva só texto simples dentro (sem `<strong>`/links). Começo e fim da digitação: `WRITE_START` (0.95) e `WRITE_END` (0.42) no `site.js`, posições na altura da tela (diminuir o `WRITE_END` deixa a digitação mais lenta). Cursor: `.typer .ch.is-caret::after` no fim do `site.css`.
 - **Vídeo de fundo desfocado (Glam'mor Intense):** o bloco do perfume na seção Perfumes tem `class="diptych diptych--bg"` e um `<div class="diptych__bg">` com o vídeo `glammor-fundo.mp4`. O desfoque já vem gravado no vídeo (mais leve para o celular). A força é a `opacity` (0.38) em `.diptych__bg video` no fim do `site.css`; as bordas de cima e de baixo somem no preto. Toca só quando aparece na tela. Para usar em outro produto, copie o `<div class="diptych__bg">`, acrescente `diptych--bg` no `<article>` e gere o vídeo com:
   `ffmpeg -i ORIGINAL.mp4 -an -filter_complex "[0:v]scale=960:-2,gblur=sigma=9,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0,format=yuv420p" -r 24 -c:v libx264 -preset veryfast -crf 30 -movflags +faststart assets/video/NOME-fundo.mp4`
 - **Cards do Conheça crescem ao passar o mouse:** no computador, o card em foco fica mais largo (`flex-grow:1.32`, 0,7 s) e os outros encolhem. No celular ficam empilhados. Intensidade: o `1.32` em `.triptych__item:hover` no `site.css`.
-- **Glitter dourado:** partículas em `<canvas>` dentro de `<span class="glitter ...">` que cintilam e sobem devagar, com parallax (cursor e rolagem) e brilho mais forte num raio de ~120 px do cursor (`HALO` no `site.js`). Ficam ao lado do título principal, no manifesto, em "O filme", na frase dos perfumes, em "Em cena" e no logo do rodapé. Só animam quando visíveis. Para tirar de um lugar, apague o `<span>`; brilho: quantidade (`/ 2600`) e opacidade (`0.62`) no `site.js`.
+- **Glitter dourado:** partículas em `<canvas>` dentro de `<span class="glitter ...">` que cintilam e sobem devagar, com parallax (cursor e rolagem) e brilho mais forte num raio de ~120 px do cursor (`HALO` no `site.js`). Ficam ao lado do título principal, no manifesto, na frase dos perfumes, em "Em cena" e no logo do rodapé. Só animam quando visíveis. Para tirar de um lugar, apague o `<span>`; brilho: quantidade (`/ 2600`) e opacidade (`0.62`) no `site.js`.
 - **Rodapé revelado (cortina):** o `<main>` tem fundo e fica por cima (`z-index:1`); o rodapé fica preso no fim da tela (`position:sticky; bottom:0`). Só vale em telas com 640 px ou mais de altura. **Toda seção nova dentro de `<main>` precisa ter cor de fundo**, senão o rodapé aparece por trás.
 - **Menu claro/escuro:** escuro sobre fundo preto, claro (`.is-light`) sobre produtos, contato e faixa final; some (`.is-gone`) quando o rodapé aparece.
 - **Fim da página:** o rodapé tem a altura da tela menos a faixa branca (`--crumb-h`, 56 px).
@@ -217,6 +225,7 @@ O verificador confere tudo isso automaticamente, além de todos os links interno
 - [ ] **Cupom de verdade** criado no checkout (hoje `BEMVINDA10` é fictício)
 - [ ] Endereço da newsletter (`LOJA.newsletterUrl`) e ID do Clarity (`LOJA.clarityId`)
 - [ ] Notas olfativas dos perfumes, frete e formas de pagamento
+- [ ] **Depoimentos reais** de clientes (com autorização) em `LOJA.depoimentos`
 - [ ] Confirmar o rótulo do Celina (foto diz "Desodorante Colônia 100ML", site diz Eau de Parfum 75 ml)
 - [ ] Logo oficial em SVG/PNG (hoje é "DOMMA" em texto)
 - [x] Instagram (@dommaoficiall) no rodapé
@@ -267,6 +276,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v33-versao-comercial | Preços (fictícios) e botão Comprar em cada produto, "Comprar agora" no topo, barra de compra no celular, presente/cupom no fim, fotos de produto nítidas, descrições sem digitação, sem as faixas de vídeo, vídeos do topo leves no celular, newsletter sem erro na Vercel, Vercel Analytics e Clarity prontos |
 | v34-fonte-dm-sans | Textos menores (parágrafos, rótulos, botões, menus, preços, contato e rodapé) em DM Sans no lugar da Montserrat |
 | v35-em-cena-suave | Painéis do Em cena abrem mais devagar e suaves, só quando o mouse para em cima, e o último fica aberto |
+| v36-depoimentos | Em cena mais fluido (foto com tamanho fixo); seção "O filme" removida (vídeo guardado em `extras/videos-sem-uso/`); seção de depoimentos alimentada pelo `LOJA` (escondida até ter depoimentos reais); "Conheça os perfumes" no topo |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 
