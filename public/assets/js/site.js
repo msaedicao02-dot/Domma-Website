@@ -537,13 +537,22 @@
   });
 
   /* ---------- Em cena: painéis que se expandem ----------
-     Computador: o painel cresce ao passar o mouse (CSS).
+     Computador: o painel abre quando o mouse "descansa" nele por SCENE_INTENT ms
+     (passar rápido por cima não abre nada) e continua aberto quando o mouse sai.
      Toque/teclado: tocar ou apertar Enter abre o painel; no celular o primeiro já começa aberto. */
+  const SCENE_INTENT = 180;
   const scenes = [...document.querySelectorAll(".scene")];
   const openScene = (el) => scenes.forEach((s) => s.classList.toggle("is-open", s === el));
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  let sceneTimer = 0;
   scenes.forEach((s) => {
-    s.addEventListener("click", () => openScene(s));
+    s.addEventListener("click", () => { clearTimeout(sceneTimer); openScene(s); });
     s.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openScene(s); } });
+    s.addEventListener("focus", () => openScene(s));
+    if (finePointer) {
+      s.addEventListener("mouseenter", () => { clearTimeout(sceneTimer); sceneTimer = setTimeout(() => openScene(s), SCENE_INTENT); });
+      s.addEventListener("mouseleave", () => clearTimeout(sceneTimer));
+    }
   });
   if (window.matchMedia("(max-width: 960px)").matches && scenes[0]) openScene(scenes[0]);
 

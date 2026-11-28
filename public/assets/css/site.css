@@ -327,8 +327,8 @@ main{position:relative;z-index:1;background:var(--color-noir)}
 @media (hover:hover) and (pointer:fine){
   :root{--photo-blur:6px}
   /* Fotos dos produtos (.diptych__media) ficam sempre nítidas: o cliente precisa ver o que compra. */
-  .scene img{filter:blur(var(--photo-blur));transition:filter .6s var(--ease),transform 1.2s var(--ease)}
-  .scene:hover img,.scene:focus-within img{filter:none}
+  .scene img{filter:blur(var(--photo-blur))}
+  .scene.is-open img{filter:none}
   .triptych__media img{filter:brightness(.42) blur(var(--photo-blur));transition:filter .6s var(--ease)}
   .triptych__item:hover .triptych__media img,.triptych__item:focus-within .triptych__media img{filter:brightness(.62)}
 }
@@ -336,29 +336,31 @@ main{position:relative;z-index:1;background:var(--color-noir)}
 /* ============ Em cena: painéis que se expandem (acordeão) ============ */
 /* Computador: painéis lado a lado; o painel com o mouse cresce e os outros encolhem.
    Celular/tablet: painéis empilhados; tocar abre um de cada vez. */
-.scenes{display:flex;gap:10px;height:min(80vh,680px);max-width:var(--container-wide);margin:0 auto}
-.scene{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:var(--color-noir-soft);cursor:pointer;outline-offset:-2px;transition:flex-grow .8s var(--ease)}
-.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.2s var(--ease)}
+/* Movimento suave: a mesma curva lenta (--scene-ease) e durações longas em tudo.
+   O painel abre pelo JS (.is-open) depois que o mouse "descansa" nele (SCENE_INTENT no site.js),
+   então passar o mouse rápido por cima não faz os painéis pularem. O último painel aberto continua aberto. */
+.scenes{--scene-ease:cubic-bezier(.45,.05,.15,1);--scene-dur:1.3s;display:flex;gap:10px;height:min(80vh,680px);max-width:var(--container-wide);margin:0 auto}
+.scene{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:var(--color-noir-soft);cursor:pointer;outline-offset:-2px;transition:flex-grow var(--scene-dur) var(--scene-ease)}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.8s var(--scene-ease),filter 1.1s var(--scene-ease)}
 .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,0) 62%);pointer-events:none}
 .scene__text{position:absolute;left:var(--space-6);right:var(--space-6);bottom:var(--space-8);z-index:1;color:var(--color-gold)}
-.scene__num{display:block;font-family:var(--font-display);font-size:64px;line-height:1;margin-bottom:var(--space-4);transition:transform .8s var(--ease)}
-.scene__title{font-family:var(--font-display);font-weight:400;font-size:22px;line-height:1.2;letter-spacing:2px;text-transform:uppercase;transition:font-size .6s var(--ease)}
-.scene__desc{width:min(340px,100%);max-height:0;opacity:0;overflow:hidden;margin-top:var(--space-3);font-size:var(--fs-body);line-height:1.6;color:rgba(205,177,129,.85);transition:opacity .5s var(--ease),max-height .6s var(--ease)}
-.scene.is-open img,.scene:hover img,.scene:focus-within img{transform:scale(1)}
-.scene.is-open .scene__title,.scene:hover .scene__title,.scene:focus-within .scene__title{font-size:30px}
-.scene.is-open .scene__desc,.scene:hover .scene__desc,.scene:focus-within .scene__desc{max-height:140px;opacity:1;transition-delay:.25s}
+.scene__num{display:block;font-family:var(--font-display);font-size:64px;line-height:1;margin-bottom:var(--space-4)}
+/* O título cresce com transform (mais suave que mudar o tamanho da fonte) */
+.scene__title{font-family:var(--font-display);font-weight:400;font-size:30px;line-height:1.2;letter-spacing:2px;text-transform:uppercase;transform:scale(.74);transform-origin:left bottom;transition:transform var(--scene-dur) var(--scene-ease)}
+.scene__desc{width:min(340px,100%);max-height:0;opacity:0;overflow:hidden;margin-top:var(--space-3);font-size:var(--fs-body);line-height:1.6;color:rgba(205,177,129,.85);transform:translateY(8px);transition:opacity .35s var(--scene-ease),max-height .6s var(--scene-ease),transform .6s var(--scene-ease)}
+.scene.is-open img,.scene:focus-within img{transform:scale(1)}
+.scene.is-open .scene__title,.scene:focus-within .scene__title{transform:none}
+.scene.is-open .scene__desc,.scene:focus-within .scene__desc{max-height:140px;opacity:1;transform:none;transition:opacity .9s var(--scene-ease) .45s,max-height 1s var(--scene-ease) .2s,transform 1s var(--scene-ease) .45s}
 @media (min-width:961px){
-  .scene:hover,.scene:focus-within,.scene.is-open{flex-grow:2.6}
-  .scenes:hover .scene.is-open:not(:hover){flex-grow:1}
+  .scene.is-open{flex-grow:2.6}
 }
 @media (max-width:960px){
   .scenes{flex-direction:column;height:auto;gap:8px}
-  .scene{flex:none;height:132px;transition:height .7s var(--ease)}
+  .scene{flex:none;height:132px;transition:height 1.1s var(--scene-ease)}
   .scene.is-open{height:min(70vh,520px)}
   .scene__num{font-size:44px;margin-bottom:var(--space-2)}
   .scene__text{bottom:var(--space-5);left:var(--space-5);right:var(--space-5)}
   .scene:not(.is-open) .scene__desc{max-height:0;opacity:0}
-  .scene:not(.is-open) .scene__title{font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){.scene,.scene img,.scene__desc,.scene__title,.scene__num{transition:none}}
 
