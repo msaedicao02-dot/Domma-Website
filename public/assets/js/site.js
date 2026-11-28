@@ -19,7 +19,7 @@
     cupom: { codigo: "BEMVINDA10", titulo: "10% off na primeira compra" },
     newsletterUrl: "",      // endereço do serviço de e-mail (ex.: Formspree). Vazio = mostra o Instagram
     clarityId: "",          // ID do projeto no Microsoft Clarity (mapa de rolagem). Vazio = desligado
-    // Depoimentos REAIS de clientes (com autorização delas). Lista vazia = seção escondida.
+    // Depoimentos REAIS de clientes (com autorização delas). Lista vazia = convite "Enviar meu depoimento".
     // Modelo: { texto: "Amei o Celina, fixa o dia todo.", nome: "Ana P.", cidade: "São Paulo, SP", produto: "Celina", nota: 5 },
     depoimentos: [],
     vercelAnalytics: true   // ligue "Web Analytics" no painel da Vercel para ver as visitas
@@ -78,19 +78,33 @@
     else giftNote.textContent = `Seu cupom: ${LOJA.cupom.codigo}`;
   });
 
-  /* ---------- Depoimentos (vêm do LOJA.depoimentos) ---------- */
+  /* ---------- Depoimentos (vêm do LOJA.depoimentos) ----------
+     Com depoimentos: mostra os cartões. Sem depoimentos (ainda): mostra um convite para a
+     cliente enviar o dela (WhatsApp, se houver, ou Instagram). Nunca mostra depoimento inventado. */
   const reviewsSec = document.getElementById("depoimentos");
   const reviewsList = document.getElementById("reviews-list");
-  if (reviewsSec && LOJA.depoimentos.length) {
-    reviewsList.innerHTML = LOJA.depoimentos.map((d) => {
-      const nota = Math.max(1, Math.min(5, d.nota || 5));
-      const quem = [d.nome, d.cidade].filter(Boolean).map(esc).join(" · ");
-      return `<figure class="review reveal">
-        <div class="review__stars" aria-label="Nota ${nota} de 5">${"★".repeat(nota)}<span aria-hidden="true">${"★".repeat(5 - nota)}</span></div>
-        <blockquote class="review__text">“${esc(d.texto)}”</blockquote>
-        <figcaption class="review__who">${d.produto ? `<span class="t-eyebrow">${esc(d.produto)}</span>` : ""}<span>${quem}</span></figcaption>
-      </figure>`;
-    }).join("");
+  if (reviewsSec) {
+    if (LOJA.depoimentos.length) {
+      reviewsList.innerHTML = LOJA.depoimentos.map((d) => {
+        const nota = Math.max(1, Math.min(5, d.nota || 5));
+        const quem = [d.nome, d.cidade].filter(Boolean).map(esc).join(" · ");
+        return `<figure class="review reveal">
+          <div class="review__stars" aria-label="Nota ${nota} de 5">${"★".repeat(nota)}<span aria-hidden="true">${"★".repeat(5 - nota)}</span></div>
+          <blockquote class="review__text">“${esc(d.texto)}”</blockquote>
+          <figcaption class="review__who">${d.produto ? `<span class="t-eyebrow">${esc(d.produto)}</span>` : ""}<span>${quem}</span></figcaption>
+        </figure>`;
+      }).join("");
+    } else {
+      const sendUrl = LOJA.whatsapp
+        ? `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent("Olá! Quero deixar meu depoimento sobre a DOMMA.")}`
+        : LOJA.instagram;
+      reviewsList.innerHTML = `<div class="review review--invite reveal">
+        <div class="review__stars" aria-hidden="true">★★★★★</div>
+        <p class="review__text">Os primeiros depoimentos das clientes DOMMA vão aparecer aqui.</p>
+        <p class="review__who">Já usou um perfume ou um gloss DOMMA? Conte como foi: a sua opinião ajuda outras mulheres a escolher.</p>
+        <a class="btn-solid btn-solid--gold" href="${esc(sendUrl)}" target="_blank" rel="noopener">Enviar meu depoimento</a>
+      </div>`;
+    }
     reviewsSec.hidden = false;
     document.querySelectorAll("[data-depo]").forEach((el) => { el.hidden = false; });
   }

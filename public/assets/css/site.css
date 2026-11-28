@@ -462,3 +462,8 @@ span.write{display:inline-block}
   .review{flex:0 0 82%;scroll-snap-align:center;padding:var(--space-6)}
   .review__text{font-size:17px}
 }
+/* Convite enquanto não há depoimentos */
+.review--invite{max-width:620px;margin:0 auto;align-items:center;text-align:center;grid-column:1/-1}
+.review--invite .review__text{flex:none}
+.review--invite .review__who{max-width:44ch}
+@media (max-width:700px){.review--invite{flex:1 1 100%}}

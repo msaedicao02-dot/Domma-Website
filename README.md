@@ -79,7 +79,7 @@ Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `publi
 | 8 | Perfumes | `#perfumes` | Glam'mor Intense (com vídeo de fundo desfocado) e Celina, cada um com preço e botão Comprar; frase |
 | 9 | Glosses | `#gloss` | Berry, Chocolate, Prisma com miniatura de vídeo e luz dourada, preço e botão Comprar; frase |
 | 10 | Em cena | `#campanha` | 4 painéis que se expandem: 01 Celina, 02 Glam'mor Intense, 03 Três tons (caixas), 04 Chocolate |
-| 10b | Depoimentos | `#depoimentos` | Cartões com estrelas, texto, nome e produto, vindos de `LOJA.depoimentos`. **Escondida enquanto a lista estiver vazia** |
+| 10b | Depoimentos | `#depoimentos` | Cartões com estrelas, texto, nome e produto, vindos de `LOJA.depoimentos`. Enquanto a lista estiver vazia, mostra um convite "Enviar meu depoimento" (WhatsApp ou Instagram) |
 | 11 | Todos os produtos | `#produtos` | Grade em fundo marfim, gerada pelo `site.js`, com preço e botão Comprar (foto troca ao passar o mouse) |
 | 12 | Presente | `#presente` | "Você chegou ao fim": cupom de boas-vindas com botão Copiar cupom (anunciado no topo da página) |
 | 12b | Contato | `#contato` | WhatsApp, Seja afiliada, Novidades (newsletter ou Instagram) |
@@ -117,7 +117,7 @@ clarityId: "",       // Microsoft Clarity (mapa de rolagem)
 - Nos blocos de produto, cada botão tem `data-buy="glammor"` (ou `celina`, `berry`, `chocolate`, `prisma`) e o preço fica em `<p class="diptych__price" data-price="...">`. Produto novo: acrescente no `LOJA.produtos` e na lista `products` logo abaixo (com a mesma `key`).
 
 ### Depoimentos de clientes
-Ficam em `LOJA.depoimentos`, no topo do `site.js`. **Use só depoimentos reais, com autorização da cliente** (inventar depoimento é propaganda enganosa). Enquanto a lista estiver vazia, a seção e o item "Depoimentos" do menu ficam escondidos. Cada depoimento:
+Ficam em `LOJA.depoimentos`, no topo do `site.js`. **Use só depoimentos reais, com autorização da cliente** (inventar depoimento é propaganda enganosa). Enquanto a lista estiver vazia, a seção mostra um convite para a cliente enviar o depoimento dela (abre o WhatsApp do `LOJA`, ou o Instagram); assim que houver o primeiro depoimento, o convite some e entram os cartões. Cada depoimento:
 ```js
 { texto: "Amei o Celina, fixa o dia todo.", nome: "Ana P.", cidade: "São Paulo, SP", produto: "Celina", nota: 5 },
 ```
@@ -279,6 +279,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v35-em-cena-suave | Painéis do Em cena abrem mais devagar e suaves, só quando o mouse para em cima, e o último fica aberto |
 | v36-depoimentos | Em cena mais fluido (foto com tamanho fixo); seção "O filme" removida (vídeo guardado em `extras/videos-sem-uso/`); seção de depoimentos alimentada pelo `LOJA` (escondida até ter depoimentos reais); "Conheça os perfumes" no topo |
 | v37-conheca-produtos | Conheça com um card por produto (Glam'mor Intense, Celina, Três tons de gloss), janelas com apresentação completa, preço e Comprar; Celina entra no lugar de "Feito para colecionar" |
+| v38-depoimentos-convite | Seção de depoimentos sempre visível: sem depoimentos reais, mostra o convite "Enviar meu depoimento" |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 
