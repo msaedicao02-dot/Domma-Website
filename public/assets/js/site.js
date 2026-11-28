@@ -20,8 +20,15 @@
     newsletterUrl: "",      // endereço do serviço de e-mail (ex.: Formspree). Vazio = mostra o Instagram
     clarityId: "",          // ID do projeto no Microsoft Clarity (mapa de rolagem). Vazio = desligado
     // Depoimentos REAIS de clientes (com autorização delas). Lista vazia = convite "Enviar meu depoimento".
-    // Modelo: { texto: "Amei o Celina, fixa o dia todo.", nome: "Ana P.", cidade: "São Paulo, SP", produto: "Celina", nota: 5 },
-    depoimentos: [],
+    // Modelo: { texto: "…", nome: "Ana P.", cidade: "São Paulo, SP", produto: "Celina", nota: 5 }
+    // ou, para comentário do Instagram: { texto: "…", usuario: "perfil", origem: "Instagram" }
+    // nota (estrelas) e produto são opcionais: só use se a cliente informou.
+    depoimentos: [
+      { texto: "Perfeição esse perfume 😍", usuario: "julianedegusmao", origem: "Instagram" },
+      { texto: "Eu ameiii esse perfume 🤌❤️", usuario: "thalitascalco", origem: "Instagram" },
+      { texto: "Tem cheiro de Presença e Presença cheira a riqueza ❤️", usuario: "vitrinechelyshop", origem: "Instagram" },
+      { texto: "O melhor cheiro da vida. Uma fragrância única é Sofisticada. E o melhor é a fixação.", usuario: "taniamaiararod", origem: "Instagram" }
+    ],
     vercelAnalytics: true   // ligue "Web Analytics" no painel da Vercel para ver as visitas
   };
 
@@ -86,10 +93,11 @@
   if (reviewsSec) {
     if (LOJA.depoimentos.length) {
       reviewsList.innerHTML = LOJA.depoimentos.map((d) => {
-        const nota = Math.max(1, Math.min(5, d.nota || 5));
-        const quem = [d.nome, d.cidade].filter(Boolean).map(esc).join(" · ");
+        const nota = d.nota ? Math.max(1, Math.min(5, d.nota)) : 0;
+        const quem = [d.nome || (d.usuario ? "@" + d.usuario : ""), d.cidade, d.origem ? `comentário no ${d.origem}` : ""].filter(Boolean).map(esc).join(" · ");
+        const stars = nota ? `<div class="review__stars" aria-label="Nota ${nota} de 5">${"★".repeat(nota)}<span aria-hidden="true">${"★".repeat(5 - nota)}</span></div>` : "";
         return `<figure class="review reveal">
-          <div class="review__stars" aria-label="Nota ${nota} de 5">${"★".repeat(nota)}<span aria-hidden="true">${"★".repeat(5 - nota)}</span></div>
+          ${stars}
           <blockquote class="review__text">“${esc(d.texto)}”</blockquote>
           <figcaption class="review__who">${d.produto ? `<span class="t-eyebrow">${esc(d.produto)}</span>` : ""}<span>${quem}</span></figcaption>
         </figure>`;

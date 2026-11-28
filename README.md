@@ -121,7 +121,7 @@ Ficam em `LOJA.depoimentos`, no topo do `site.js`. **Use só depoimentos reais, 
 ```js
 { texto: "Amei o Celina, fixa o dia todo.", nome: "Ana P.", cidade: "São Paulo, SP", produto: "Celina", nota: 5 },
 ```
-`nota` vai de 1 a 5 estrelas. No computador aparecem até 3 por linha; no celular deslizam para o lado. Dica: use o primeiro nome + inicial do sobrenome.
+Para comentário do Instagram: `{ texto: "…", usuario: "perfil", origem: "Instagram" }` (aparece "@perfil · comentário no Instagram"). `nota` (1 a 5 estrelas) e `produto` são opcionais: só preencha se a cliente informou; sem nota, o cartão não mostra estrelas. No computador aparecem até 3 por linha; no celular deslizam para o lado. Dica: use o primeiro nome + inicial do sobrenome.
 
 ### Produtos da grade (descrição e fotos)
 Na lista `products`, logo abaixo do `LOJA`:
@@ -226,7 +226,7 @@ O verificador confere tudo isso automaticamente, além de todos os links interno
 - [ ] **Cupom de verdade** criado no checkout (hoje `BEMVINDA10` é fictício)
 - [ ] Endereço da newsletter (`LOJA.newsletterUrl`) e ID do Clarity (`LOJA.clarityId`)
 - [ ] Notas olfativas dos perfumes, frete e formas de pagamento
-- [ ] **Depoimentos reais** de clientes (com autorização) em `LOJA.depoimentos`
+- [ ] Confirmar autorização das 4 clientes dos depoimentos do Instagram e juntar mais depoimentos (`LOJA.depoimentos`)
 - [ ] Confirmar o rótulo do Celina (foto diz "Desodorante Colônia 100ML", site diz Eau de Parfum 75 ml)
 - [ ] Logo oficial em SVG/PNG (hoje é "DOMMA" em texto)
 - [x] Instagram (@dommaoficiall) no rodapé
@@ -280,6 +280,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v36-depoimentos | Em cena mais fluido (foto com tamanho fixo); seção "O filme" removida (vídeo guardado em `extras/videos-sem-uso/`); seção de depoimentos alimentada pelo `LOJA` (escondida até ter depoimentos reais); "Conheça os perfumes" no topo |
 | v37-conheca-produtos | Conheça com um card por produto (Glam'mor Intense, Celina, Três tons de gloss), janelas com apresentação completa, preço e Comprar; Celina entra no lugar de "Feito para colecionar" |
 | v38-depoimentos-convite | Seção de depoimentos sempre visível: sem depoimentos reais, mostra o convite "Enviar meu depoimento" |
+| v39-depoimentos-instagram | 4 depoimentos reais de comentários do Instagram (@julianedegusmao, @thalitascalco, @vitrinechelyshop, @taniamaiararod); estrelas só quando a cliente dá nota |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 
