@@ -474,3 +474,11 @@ span.write{display:inline-block}
 .review--invite .review__text{flex:none}
 .review--invite .review__who{max-width:44ch;display:block}
 @media (max-width:700px){.review--invite{flex:1 1 100%}}
+
+/* ============ Logo oficial (assets/img/domma-logo.svg) ============ */
+/* O logo é um SVG (nítido em qualquer tamanho). A cor dourada está dentro do arquivo. */
+.wordmark{display:inline-flex;align-items:center;padding-left:0;letter-spacing:0;font-size:0;line-height:0}
+.wordmark .logo{display:block;height:30px;width:auto}
+.footer__brand.wordmark{display:flex;justify-content:center}
+.footer__brand .logo{height:clamp(44px,7vw,84px)}
+@media (max-width:600px){.wordmark .logo{height:19px}.footer__brand .logo{height:38px}}

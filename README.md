@@ -188,7 +188,8 @@ O verificador confere tudo isso automaticamente, além de todos os links interno
 
 ## 6. Efeitos (como funcionam)
 
-- **Fontes:** títulos grandes, logo DOMMA e menu do celular usam **Dafora** (`--font-display`, arquivos em `assets/fonts/`, declarada no `tokens.css`); o resto (parágrafos, rótulos, botões, menus, preços) usa **DM Sans** (`--font-sans`, carregada do Google Fonts pelo `<link>` no `<head>` do `index.html`, do `404.html` e do design system). Para trocar a fonte dos títulos, mude `--font-display` no `tokens.css`.
+- **Logo:** o logo oficial é o arquivo `assets/img/domma-logo.svg` (vetor, nítido em qualquer tamanho, dourado `#cdb181` dentro do arquivo), usado no cabeçalho, no rodapé e no `404.html`. Tamanho: `.wordmark .logo` (30 px de altura; 19 px no celular) e `.footer__brand .logo` no fim do `site.css`. O PNG original enviado pela marca fica em `extras/logo/`.
+- **Fontes:** títulos grandes e menu do celular usam **Dafora** (`--font-display`, arquivos em `assets/fonts/`, declarada no `tokens.css`); o resto (parágrafos, rótulos, botões, menus, preços) usa **DM Sans** (`--font-sans`, carregada do Google Fonts pelo `<link>` no `<head>` do `index.html`, do `404.html` e do design system). Para trocar a fonte dos títulos, mude `--font-display` no `tokens.css`.
 - **Blur nas fotos:** no computador, as capas do "Conheça" e os painéis do "Em cena" ficam desfocadas (as fotos dos blocos de produto ficam sempre nítidas, desde a v33) e ficam nítidas ao passar o mouse (0,6 s). No celular e em aparelhos sem mouse ficam sempre nítidas. A grade de produtos e os vídeos não têm blur. Intensidade: `--photo-blur` (6 px) no fim do `site.css`.
 - **Vídeo do topo:** dois `<video>` sobrepostos que se alternam com fade; começa sem som (os navegadores bloqueiam som automático); pausa quando sai da tela.
 - **Parallax:** a mídia anda mais devagar que a página dentro da moldura (`.px`, amplitude 6% da altura, escala 1,14).
@@ -228,7 +229,7 @@ O verificador confere tudo isso automaticamente, além de todos os links interno
 - [ ] Notas olfativas dos perfumes, frete e formas de pagamento
 - [ ] Juntar mais depoimentos (os 4 do Instagram já foram autorizados) em `LOJA.depoimentos`
 - [ ] Confirmar o rótulo do Celina (foto diz "Desodorante Colônia 100ML", site diz Eau de Parfum 75 ml)
-- [ ] Logo oficial em SVG/PNG (hoje é "DOMMA" em texto)
+- [x] Logo oficial (`assets/img/domma-logo.svg`) no cabeçalho, no rodapé e na página 404
 - [x] Instagram (@dommaoficiall) no rodapé
 - [ ] Links: checkout/comprar, WhatsApp, TikTok, "Seja afiliada", conta, favoritos e links do rodapé (o verificador mostra quantos faltam)
 - [ ] Domínio próprio e `og:image` com endereço completo
@@ -284,6 +285,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v40-depoimentos-glammor | Depoimentos do Instagram com 5 estrelas e produto Glam'mor Intense (autorizados pelas clientes) |
 | v41-depoimentos-fotos | Fotos de perfil das 4 clientes nos depoimentos (`assets/img/depo-*.jpg`) |
 | v42-depoimentos-links | Foto e @ de cada cliente abrem o Instagram dela |
+| v43-logo-oficial | Logo oficial da DOMMA (SVG) no cabeçalho, no rodapé e na página 404, no lugar do texto |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 
