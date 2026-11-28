@@ -24,11 +24,12 @@
     // ou, para comentário do Instagram: { texto: "…", usuario: "perfil", origem: "Instagram" }
     // nota (estrelas), produto e foto são opcionais: só use se a cliente informou/autorizou.
     // foto = imagem quadrada guardada na pasta de imagens (img), com o caminho completo como nos exemplos abaixo; aparece redonda.
+    // link = perfil da cliente (abre ao clicar na foto ou no @). Sem link, a foto não é clicável.
     depoimentos: [
-      { texto: "Perfeição esse perfume 😍", usuario: "julianedegusmao", origem: "Instagram", foto: "assets/img/depo-julianedegusmao.jpg", produto: "Glam'mor Intense", nota: 5 },
-      { texto: "Eu ameiii esse perfume 🤌❤️", usuario: "thalitascalco", origem: "Instagram", foto: "assets/img/depo-thalitascalco.jpg", produto: "Glam'mor Intense", nota: 5 },
-      { texto: "Tem cheiro de Presença e Presença cheira a riqueza ❤️", usuario: "vitrinechelyshop", origem: "Instagram", foto: "assets/img/depo-vitrinechelyshop.jpg", produto: "Glam'mor Intense", nota: 5 },
-      { texto: "O melhor cheiro da vida. Uma fragrância única é Sofisticada. E o melhor é a fixação.", usuario: "taniamaiararod", origem: "Instagram", foto: "assets/img/depo-taniamaiararod.jpg", produto: "Glam'mor Intense", nota: 5 }
+      { texto: "Perfeição esse perfume 😍", usuario: "julianedegusmao", origem: "Instagram", link: "https://www.instagram.com/julianedegusmao/", foto: "assets/img/depo-julianedegusmao.jpg", produto: "Glam'mor Intense", nota: 5 },
+      { texto: "Eu ameiii esse perfume 🤌❤️", usuario: "thalitascalco", origem: "Instagram", link: "https://www.instagram.com/thalitascalco/", foto: "assets/img/depo-thalitascalco.jpg", produto: "Glam'mor Intense", nota: 5 },
+      { texto: "Tem cheiro de Presença e Presença cheira a riqueza ❤️", usuario: "vitrinechelyshop", origem: "Instagram", link: "https://www.instagram.com/vitrinechelyshop/", foto: "assets/img/depo-vitrinechelyshop.jpg", produto: "Glam'mor Intense", nota: 5 },
+      { texto: "O melhor cheiro da vida. Uma fragrância única é Sofisticada. E o melhor é a fixação.", usuario: "taniamaiararod", origem: "Instagram", link: "https://www.instagram.com/taniamaiararod/", foto: "assets/img/depo-taniamaiararod.jpg", produto: "Glam'mor Intense", nota: 5 }
     ],
     vercelAnalytics: true   // ligue "Web Analytics" no painel da Vercel para ver as visitas
   };
@@ -95,12 +96,17 @@
     if (LOJA.depoimentos.length) {
       reviewsList.innerHTML = LOJA.depoimentos.map((d) => {
         const nota = d.nota ? Math.max(1, Math.min(5, d.nota)) : 0;
-        const quem = [d.nome || (d.usuario ? "@" + d.usuario : ""), d.cidade, d.origem ? `comentário no ${d.origem}` : ""].filter(Boolean).map(esc).join(" · ");
+        const ext = d.link ? ` href="${esc(d.link)}" target="_blank" rel="noopener"` : "";
+        const nomeTxt = esc(d.nome || (d.usuario ? "@" + d.usuario : ""));
+        const nomeHtml = d.link ? `<a class="review__link"${ext}>${nomeTxt}</a>` : nomeTxt;
+        const quem = [nomeHtml, esc(d.cidade || ""), d.origem ? `comentário no ${esc(d.origem)}` : ""].filter(Boolean).join(" · ");
         const stars = nota ? `<div class="review__stars" aria-label="Nota ${nota} de 5">${"★".repeat(nota)}<span aria-hidden="true">${"★".repeat(5 - nota)}</span></div>` : "";
         return `<figure class="review reveal">
           ${stars}
           <blockquote class="review__text">“${esc(d.texto)}”</blockquote>
-          <figcaption class="review__who">${d.foto ? `<img class="review__photo" src="${esc(d.foto)}" alt="Foto de ${esc(d.nome || "@" + (d.usuario || "cliente"))}" width="48" height="48" loading="lazy">` : ""}<span class="review__id">${d.produto ? `<span class="t-eyebrow">${esc(d.produto)}</span>` : ""}<span>${quem}</span></span></figcaption>
+          <figcaption class="review__who">${d.foto ? (d.link
+            ? `<a class="review__photo-link"${ext} aria-label="Abrir o Instagram de ${nomeTxt}"><img class="review__photo" src="${esc(d.foto)}" alt="" width="48" height="48" loading="lazy"></a>`
+            : `<img class="review__photo" src="${esc(d.foto)}" alt="Foto de ${nomeTxt}" width="48" height="48" loading="lazy">`) : ""}<span class="review__id">${d.produto ? `<span class="t-eyebrow">${esc(d.produto)}</span>` : ""}<span>${quem}</span></span></figcaption>
         </figure>`;
       }).join("");
     } else {

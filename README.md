@@ -121,7 +121,7 @@ Ficam em `LOJA.depoimentos`, no topo do `site.js`. **Use só depoimentos reais, 
 ```js
 { texto: "Amei o Celina, fixa o dia todo.", nome: "Ana P.", cidade: "São Paulo, SP", produto: "Celina", nota: 5 },
 ```
-Para comentário do Instagram: `{ texto: "…", usuario: "perfil", origem: "Instagram" }` (aparece "@perfil · comentário no Instagram"). `foto` (imagem quadrada em `assets/img/`, ex.: `depo-perfil.jpg`, aparece redonda ao lado do nome), `nota` (1 a 5 estrelas) e `produto` são opcionais: só preencha se a cliente informou; sem nota, o cartão não mostra estrelas. No computador aparecem até 3 por linha; no celular deslizam para o lado. Dica: use o primeiro nome + inicial do sobrenome.
+Para comentário do Instagram: `{ texto: "…", usuario: "perfil", origem: "Instagram" }` (aparece "@perfil · comentário no Instagram"). `foto` (imagem quadrada em `assets/img/`, ex.: `depo-perfil.jpg`, aparece redonda ao lado do nome), `link` (perfil da cliente: a foto e o @ viram link e abrem em nova aba), `nota` (1 a 5 estrelas) e `produto` são opcionais: só preencha se a cliente informou; sem nota, o cartão não mostra estrelas. No computador aparecem até 3 por linha; no celular deslizam para o lado. Dica: use o primeiro nome + inicial do sobrenome.
 
 ### Produtos da grade (descrição e fotos)
 Na lista `products`, logo abaixo do `LOJA`:
@@ -283,6 +283,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v39-depoimentos-instagram | 4 depoimentos reais de comentários do Instagram (@julianedegusmao, @thalitascalco, @vitrinechelyshop, @taniamaiararod); estrelas só quando a cliente dá nota |
 | v40-depoimentos-glammor | Depoimentos do Instagram com 5 estrelas e produto Glam'mor Intense (autorizados pelas clientes) |
 | v41-depoimentos-fotos | Fotos de perfil das 4 clientes nos depoimentos (`assets/img/depo-*.jpg`) |
+| v42-depoimentos-links | Foto e @ de cada cliente abrem o Instagram dela |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 
