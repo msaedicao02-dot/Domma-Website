@@ -85,6 +85,7 @@ Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `publi
 | 12b | Contato | `#contato` | WhatsApp, Seja afiliada, Novidades (newsletter ou Instagram) |
 | 13 | Faixa final | `.breadcrumb` (último item do `<main>`) | "DOMMA • Beleza e perfumaria": no fim é a única coisa visível acima do rodapé |
 | 14 | Rodapé | `<footer>` | Ocupa a tela menos a faixa; revelado como cortina |
+| — | Sacola | `#bag` | Painel lateral aberto pelo ícone da sacola (com o número de itens) ou ao adicionar um produto: quantidade, remover, cupom, subtotal, total e **Finalizar pedido** |
 | — | Barra de compra | `#buybar` | Só no celular: "DOMMA a partir de R$…" + Comprar, fixa embaixo depois do vídeo do topo; some na grade, no presente, no contato e no fim |
 | — | Player | `#player` | Janela que abre os filmes dos produtos |
 
@@ -106,15 +107,16 @@ produtos: {
 },
 whatsapp: "",        // só números: "5511999999999"
 afiliada: "",        // link para quem quer ser afiliada
-cupom: { codigo: "BEMVINDA10", titulo: "10% off na primeira compra" },
+cupom: { codigo: "BEMVINDA10", titulo: "10% off na primeira compra", desconto: 10 },
 newsletterUrl: "",   // endereço do serviço de e-mail (ex.: Formspree)
 depoimentos: [],     // depoimentos reais de clientes (veja abaixo)
 clarityId: "",       // Microsoft Clarity (mapa de rolagem)
 ```
 - **Os preços e o cupom de hoje são FICTÍCIOS.** Troque antes de divulgar e crie o cupom de verdade na sua loja/checkout.
 - O preço aparece sozinho no bloco do produto, na grade e na barra do celular ("a partir de" = o menor preço).
-- **Para onde vai o botão Comprar:** o `link` do produto; se estiver vazio, abre o WhatsApp com a mensagem "Olá! Quero comprar …"; se o WhatsApp também estiver vazio, abre o Instagram (@dommaoficiall). "Atendimento por WhatsApp" e "Quero ser afiliada" seguem a mesma ideia.
-- Nos blocos de produto, cada botão tem `data-buy="glammor"` (ou `celina`, `berry`, `chocolate`, `prisma`) e o preço fica em `<p class="diptych__price" data-price="...">`. Produto novo: acrescente no `LOJA.produtos` e na lista `products` logo abaixo (com a mesma `key`).
+- **Sacola:** todo botão **Adicionar à sacola** (`data-add="glammor"`, `celina`, `berry`, `chocolate`, `prisma`) coloca o produto na sacola e abre o painel lateral. Lá a cliente muda a quantidade, remove, aplica o cupom (`LOJA.cupom.codigo`, com `desconto` em %) e vê o total. A sacola fica salva no navegador dela (volta igual se ela fechar e abrir o site). No celular, com produtos na sacola, a barra de baixo vira "Sacola · N itens · total" + **Ver sacola**.
+- **Finalizar pedido:** abre o **WhatsApp** (`LOJA.whatsapp`) com o pedido já escrito (produtos, quantidades, cupom, total) pedindo frete e formas de pagamento. **Sem número de WhatsApp**, o site copia o pedido e abre o direct do Instagram (@dommaoficiall) para a cliente colar e enviar. O pagamento e o frete são combinados no atendimento até a DOMMA ter uma loja com checkout (Nuvemshop, Shopify etc.); quando tiver, o botão Finalizar pode levar direto ao checkout dela.
+- Nos blocos de produto, cada botão tem `data-add="glammor"` (ou `celina`, `berry`, `chocolate`, `prisma`) e o preço fica em `<p class="diptych__price" data-price="...">`. Produto novo: acrescente no `LOJA.produtos` e na lista `products` logo abaixo (com a mesma `key`).
 
 ### Depoimentos de clientes
 Ficam em `LOJA.depoimentos`, no topo do `site.js`. **Use só depoimentos reais, com autorização da cliente** (inventar depoimento é propaganda enganosa). Enquanto a lista estiver vazia, a seção mostra um convite para a cliente enviar o depoimento dela (abre o WhatsApp do `LOJA`, ou o Instagram); assim que houver o primeiro depoimento, o convite some e entram os cartões. Cada depoimento:
@@ -162,7 +164,7 @@ Com o cache de 7 dias (`_headers`), quem já visitou pode ver a foto antiga por 
 ### Capas e janelas do "Conheça"
 Três cards, um por produto: **Glam'mor Intense** (`#d-glammor`), **Celina** (`#d-celina`) e **Três tons de gloss** (`#d-tons`).
 Capas: em cada `.triptych__item`, troque a `<img>` dentro de `.triptych__media` (o escurecimento é automático).
-Janelas: são os `<dialog class="drawer" id="d-...">` logo depois. Cada uma tem `.drawer__media` (foto) e `.drawer__text` com a apresentação do produto (o que é, como é o frasco/embalagem, para que momento e como usar), o preço (`<p class="drawer__price" data-price="...">`) e os botões (`data-buy` = Comprar; `.drawer__go` fecha a janela e leva à seção do `href`). Os textos foram escritos só com o que se vê nos produtos e nas embalagens: **não há notas olfativas nem promessas de duração inventadas**. Quando tiver as notas olfativas oficiais, acrescente um parágrafo em cada perfume. Texto longo rola dentro da janela.
+Janelas: são os `<dialog class="drawer" id="d-...">` logo depois. Cada uma tem `.drawer__media` (foto) e `.drawer__text` com a apresentação do produto (o que é, como é o frasco/embalagem, para que momento e como usar), o preço (`<p class="drawer__price" data-price="...">`) e os botões (`data-add` = Adicionar à sacola; `.drawer__go` fecha a janela e leva à seção do `href`). Os textos foram escritos só com o que se vê nos produtos e nas embalagens: **não há notas olfativas nem promessas de duração inventadas**. Quando tiver as notas olfativas oficiais, acrescente um parágrafo em cada perfume. Texto longo rola dentro da janela.
 
 ### Design system (templates/design_system.html)
 Vitrine com cores, tipografia, botões e componentes. Lê `../public/assets/css/tokens.css`, então mudar uma cor no `tokens.css` muda o site e a vitrine juntos. Se mover a página de pasta, ajuste o `href` do `<link>` no topo e rode o verificador.
@@ -178,9 +180,9 @@ O formulário envia para `LOJA.newsletterUrl` (ex.: um formulário do Formspree,
 
 ## 5. O que o JavaScript precisa (NÃO renomear nem apagar)
 
-**IDs:** `hero`, `hero-pause`, `hero-sound`, `player`, `grid`, `newsletter`, `form-note`, `subnav-select`, `colecao`, `gloss`, `perfumes`, `depoimentos`, `reviews-list`, `campanha`, `produtos`, `contato`, `d-glammor`, `d-celina`, `d-tons`, `mnav`, `conteudo`, `presente`, `gift-copy`, `gift-note`, `news-alt`, `buybar`.
+**IDs:** `hero`, `hero-pause`, `hero-sound`, `player`, `grid`, `newsletter`, `form-note`, `subnav-select`, `colecao`, `gloss`, `perfumes`, `depoimentos`, `reviews-list`, `campanha`, `produtos`, `contato`, `d-glammor`, `d-celina`, `d-tons`, `mnav`, `conteudo`, `presente`, `gift-copy`, `gift-note`, `news-alt`, `buybar`, `buybar-txt`, `buybar-btn`, `bag`, `bag-list`, `bag-empty`, `bag-foot`, `bag-coupon`, `bag-coupon-input`, `bag-subtotal`, `bag-total`, `bag-checkout`, `bag-note`.
 
-**Classes e atributos:** `.chapter` + `data-i`, `data-drawer`, `data-close`, `data-mnav-open`, `.vthumb` (+ `.vthumb__fill`, `.vthumb__glow`), `data-film`, `video.autoloop`, `.scene` (+ `.scene__text`, `.scene__num`, `.scene__title`, `.scene__desc`, classe `.is-open`), `.subnav`, `.subnav__item`, `.glitter`, `.reveal`, `.hero__media video`, `.diptych__media img`, `.triptych__media img`, `.wide video` (parallax); `data-buy`, `data-price`, `data-from`, `data-whats`, `data-afiliada`, `data-cupom`, `data-cupom-titulo` (preenchidos pelo `LOJA`).
+**Classes e atributos:** `.chapter` + `data-i`, `data-drawer`, `data-close`, `data-mnav-open`, `.vthumb` (+ `.vthumb__fill`, `.vthumb__glow`), `data-film`, `video.autoloop`, `.scene` (+ `.scene__text`, `.scene__num`, `.scene__title`, `.scene__desc`, classe `.is-open`), `.subnav`, `.subnav__item`, `.glitter`, `.reveal`, `.hero__media video`, `.diptych__media img`, `.triptych__media img`, `.wide video` (parallax); `data-add`, `data-bag-open`, `data-bag-close`, `data-price`, `data-from`, `data-whats`, `data-afiliada`, `data-cupom`, `data-cupom-titulo` (preenchidos pelo `LOJA`).
 
 O verificador confere tudo isso automaticamente, além de todos os links internos `#secao`.
 
@@ -223,7 +225,8 @@ O verificador confere tudo isso automaticamente, além de todos os links interno
 ## 8. Pendências antes de divulgar
 
 - [ ] **Preços reais** dos 5 produtos (hoje são fictícios, no `LOJA` do `site.js`)
-- [ ] **Links de compra** de cada produto e **número do WhatsApp** (no `LOJA`)
+- [ ] **Número do WhatsApp** da DOMMA em `LOJA.whatsapp`: é para onde vão os pedidos da sacola (sem ele, o pedido vai pelo direct do Instagram)
+- [ ] Loja com checkout (pagamento e frete automáticos), quando a DOMMA tiver
 - [ ] **Cupom de verdade** criado no checkout (hoje `BEMVINDA10` é fictício)
 - [ ] Endereço da newsletter (`LOJA.newsletterUrl`) e ID do Clarity (`LOJA.clarityId`)
 - [ ] Notas olfativas dos perfumes, frete e formas de pagamento
@@ -287,6 +290,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v42-depoimentos-links | Foto e @ de cada cliente abrem o Instagram dela |
 | v43-logo-oficial | Logo oficial da DOMMA (SVG) no cabeçalho, no rodapé e na página 404, no lugar do texto |
 | v44-imagem-compartilhar | Nova imagem do link compartilhado (Glam'mor Intense + logo), com endereço completo para funcionar no WhatsApp |
+| v45-sacola | Sacola de compras: Adicionar à sacola em todos os produtos, ícone com contador, painel com quantidade, cupom e total, pedido salvo no navegador e Finalizar pedido pelo WhatsApp (ou direct do Instagram) |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 

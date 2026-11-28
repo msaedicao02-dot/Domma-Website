@@ -16,7 +16,7 @@
     whatsapp: "",           // só números, com 55 e DDD. Ex.: "5511999999999"
     instagram: "https://www.instagram.com/dommaoficiall/",
     afiliada: "",           // link da página/formulário para afiliadas
-    cupom: { codigo: "BEMVINDA10", titulo: "10% off na primeira compra" },
+    cupom: { codigo: "BEMVINDA10", titulo: "10% off na primeira compra", desconto: 10 }, // desconto em %
     newsletterUrl: "",      // endereço do serviço de e-mail (ex.: Formspree). Vazio = mostra o Instagram
     clarityId: "",          // ID do projeto no Microsoft Clarity (mapa de rolagem). Vazio = desligado
     // Depoimentos REAIS de clientes (com autorização delas). Lista vazia = convite "Enviar meu depoimento".
@@ -68,7 +68,7 @@
       <h3 class="t-small">${esc(p.name)}</h3>
       <p class="card__desc">${esc(p.desc)}</p>
       <p class="card__price">${esc(p.price)}</p>
-      <a href="#" class="btn-solid btn-solid--gold card__buy" data-buy="${esc(p.key)}">Comprar</a>
+      <button type="button" class="btn-solid btn-solid--gold card__buy" data-add="${esc(p.key)}">Adicionar à sacola</button>
     </article>`).join("");
 
   /* ---------- Preços, botões de compra, contatos e cupom (vêm do LOJA) ---------- */
@@ -86,6 +86,140 @@
     if (navigator.clipboard) navigator.clipboard.writeText(LOJA.cupom.codigo).then(done, () => { giftNote.textContent = `Seu cupom: ${LOJA.cupom.codigo}`; });
     else giftNote.textContent = `Seu cupom: ${LOJA.cupom.codigo}`;
   });
+
+  /* ---------- Sacola ----------
+     Botões com data-add="chave" (chave do LOJA.produtos) colocam o produto na sacola.
+     A sacola fica salva no navegador da cliente (localStorage) e abre num painel lateral.
+     Finalizar pedido: WhatsApp (LOJA.whatsapp) com o pedido escrito; sem WhatsApp, o pedido
+     é copiado e abre o direct do Instagram para a cliente colar e enviar.
+     Frete e pagamento são combinados no atendimento (até a DOMMA ter uma loja com checkout). */
+  const BAG_KEY = "domma-sacola";
+  const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const priceOf = (key) => toNumber(LOJA.produtos[key].preco);
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navegador sem armazenamento */ } }
+  };
+  const saved = store.get(BAG_KEY) || {};
+  const bagState = { items: {}, cupom: "" };
+  Object.entries(saved.items || {}).forEach(([k, q]) => { if (LOJA.produtos[k] && q > 0) bagState.items[k] = Math.min(20, q | 0); });
+  if (saved.cupom === LOJA.cupom.codigo) bagState.cupom = saved.cupom;
+
+  const bag = document.getElementById("bag");
+  const bagList = document.getElementById("bag-list");
+  const bagEmpty = document.getElementById("bag-empty");
+  const bagFoot = document.getElementById("bag-foot");
+  const bagNote = document.getElementById("bag-note");
+  const couponNote = document.getElementById("bag-coupon-note");
+  const imgOf = (key) => (products.find((p) => p.key === key) || {}).img || "";
+
+  const totals = () => {
+    const sub = Object.entries(bagState.items).reduce((t, [k, q]) => t + priceOf(k) * q, 0);
+    const disc = bagState.cupom ? Math.round(sub * (LOJA.cupom.desconto || 0)) / 100 : 0;
+    const count = Object.values(bagState.items).reduce((t, q) => t + q, 0);
+    return { sub, disc, total: sub - disc, count };
+  };
+
+  const renderBag = () => {
+    const { sub, disc, total, count } = totals();
+    store.set(BAG_KEY, bagState);
+    document.querySelectorAll("[data-bag-count]").forEach((el) => { el.textContent = count; el.hidden = count === 0; });
+    document.getElementById("bag-count-text").textContent = count ? `(${count})` : "";
+    bagEmpty.hidden = count > 0;
+    bagFoot.hidden = count === 0;
+    bagList.innerHTML = Object.entries(bagState.items).map(([k, q]) => `
+      <li class="bag__item">
+        <img src="${esc(imgOf(k))}" alt="" width="72" height="72">
+        <div class="bag__info">
+          <p class="bag__name">${esc(LOJA.produtos[k].nome)}</p>
+          <p class="bag__price">${brl(priceOf(k))}</p>
+          <div class="bag__qty" role="group" aria-label="Quantidade de ${esc(LOJA.produtos[k].nome)}">
+            <button type="button" data-qty="-1" data-key="${esc(k)}" aria-label="Diminuir">−</button>
+            <span aria-live="polite">${q}</span>
+            <button type="button" data-qty="1" data-key="${esc(k)}" aria-label="Aumentar">+</button>
+          </div>
+        </div>
+        <button type="button" class="bag__remove" data-remove="${esc(k)}">Remover</button>
+      </li>`).join("");
+    document.getElementById("bag-subtotal").textContent = brl(sub);
+    document.getElementById("bag-discount-row").hidden = !disc;
+    document.getElementById("bag-discount-label").textContent = `Cupom ${bagState.cupom}`;
+    document.getElementById("bag-discount").textContent = `− ${brl(disc)}`;
+    document.getElementById("bag-total").textContent = brl(total);
+    // barra do celular: com produtos na sacola, vira atalho para a sacola
+    const bbTxt = document.getElementById("buybar-txt"), bbBtn = document.getElementById("buybar-btn");
+    if (bbTxt && bbBtn) {
+      if (count) { bbTxt.innerHTML = `<b>Sacola</b> ${count} ${count > 1 ? "itens" : "item"} · ${brl(total)}`; bbBtn.textContent = "Ver sacola"; bbBtn.dataset.bagOpen = ""; }
+      else { bbTxt.innerHTML = `<b>DOMMA</b> a partir de ${esc(fromPrice)}`; bbBtn.textContent = "Comprar"; delete bbBtn.dataset.bagOpen; }
+    }
+  };
+
+  const openBag = () => {
+    document.querySelectorAll("dialog[open]").forEach((d) => { if (d !== bag) d.close(); });
+    bagNote.textContent = "";
+    if (!bag.open && bag.showModal) bag.showModal();
+  };
+  const addToBag = (key) => {
+    if (!LOJA.produtos[key]) return;
+    bagState.items[key] = Math.min(20, (bagState.items[key] || 0) + 1);
+    renderBag();
+    openBag();
+  };
+
+  document.addEventListener("click", (e) => {
+    const add = e.target.closest("[data-add]");
+    if (add) { e.preventDefault(); addToBag(add.dataset.add); return; }
+    const opener = e.target.closest("[data-bag-open]");
+    if (opener) { e.preventDefault(); openBag(); return; }
+  });
+  document.querySelectorAll("[data-bag-close]").forEach((b) => b.addEventListener("click", () => bag.close()));
+  bag.addEventListener("click", (e) => {
+    if (e.target === bag) { bag.close(); return; }
+    const qb = e.target.closest("[data-qty]");
+    if (qb) {
+      const k = qb.dataset.key;
+      const q = (bagState.items[k] || 0) + Number(qb.dataset.qty);
+      if (q <= 0) delete bagState.items[k]; else bagState.items[k] = Math.min(20, q);
+      renderBag();
+      return;
+    }
+    const rm = e.target.closest("[data-remove]");
+    if (rm) { delete bagState.items[rm.dataset.remove]; renderBag(); }
+  });
+  document.getElementById("bag-coupon").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("bag-coupon-input");
+    const code = input.value.trim().toUpperCase();
+    if (!code) { couponNote.textContent = "Digite o código do cupom."; return; }
+    if (code === LOJA.cupom.codigo.toUpperCase()) {
+      bagState.cupom = LOJA.cupom.codigo;
+      couponNote.textContent = `Cupom ${LOJA.cupom.codigo} aplicado: ${LOJA.cupom.desconto}% de desconto.`;
+      input.value = "";
+    } else {
+      bagState.cupom = "";
+      couponNote.textContent = "Cupom não encontrado. Confira o código.";
+    }
+    renderBag();
+  });
+  document.getElementById("bag-checkout").addEventListener("click", () => {
+    const { sub, disc, total } = totals();
+    const lines = Object.entries(bagState.items).map(([k, q]) => `• ${q}x ${LOJA.produtos[k].nome} (${brl(priceOf(k))} cada)`);
+    const msg = ["Olá! Quero finalizar meu pedido DOMMA:", "", ...lines, "", `Subtotal: ${brl(sub)}`]
+      .concat(disc ? [`Cupom ${bagState.cupom}: − ${brl(disc)}`] : [])
+      .concat([`Total dos produtos: ${brl(total)}`, "", "Pode me passar o valor do frete e as formas de pagamento?"]).join("\n");
+    if (LOJA.whatsapp) {
+      window.open(`https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      bagNote.textContent = "Abrimos o WhatsApp com o seu pedido. É só enviar a mensagem.";
+      return;
+    }
+    const user = (LOJA.instagram.match(/instagram\.com\/([^/?#]+)/) || [])[1];
+    const dm = user ? `https://ig.me/m/${user}` : LOJA.instagram;
+    const go = () => window.open(dm, "_blank", "noopener");
+    const copied = () => { bagNote.textContent = "Pedido copiado! No direct do Instagram, é só colar e enviar."; go(); };
+    if (navigator.clipboard) navigator.clipboard.writeText(msg).then(copied, () => { bagNote.textContent = "Envie o seu pedido para a gente no direct do Instagram."; go(); });
+    else { bagNote.textContent = "Envie o seu pedido para a gente no direct do Instagram."; go(); }
+  });
+  renderBag();
 
   /* ---------- Depoimentos (vêm do LOJA.depoimentos) ----------
      Com depoimentos: mostra os cartões. Sem depoimentos (ainda): mostra um convite para a

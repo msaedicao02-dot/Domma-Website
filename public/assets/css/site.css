@@ -482,3 +482,47 @@ span.write{display:inline-block}
 .footer__brand.wordmark{display:flex;justify-content:center}
 .footer__brand .logo{height:clamp(44px,7vw,84px)}
 @media (max-width:600px){.wordmark .logo{height:19px}.footer__brand .logo{height:38px}}
+
+/* ============ Sacola ============ */
+/* Ícone da sacola no cabeçalho com o número de itens */
+.bag-btn{position:relative}
+.bag-count{position:absolute;top:6px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--color-gold);color:var(--color-noir);font-size:10px;font-weight:var(--weight-semibold);line-height:17px;text-align:center}
+.bag-count[hidden]{display:none}
+/* Painel lateral (abre pela direita) */
+.bag{margin:0 0 0 auto;padding:0;border:0;border-left:1px solid var(--color-line-gold);width:min(440px,100vw);max-width:none;height:100dvh;max-height:none;background:var(--color-noir-soft);color:var(--color-gold)}
+.bag[open]{display:flex;flex-direction:column;animation:bag-in .45s var(--ease)}
+.bag::backdrop{background:rgba(0,0,0,.7);animation:fade var(--dur-slow) var(--ease)}
+@keyframes bag-in{from{transform:translateX(100%)}}
+.bag__head{display:flex;align-items:center;justify-content:space-between;padding:var(--space-5) var(--space-6);border-bottom:1px solid var(--color-line-light)}
+.bag__close{display:grid;place-items:center;width:44px;height:44px;margin-right:calc(var(--space-3) * -1)}
+.bag__close .icon{width:18px;height:18px}
+.bag__body{flex:1;overflow-y:auto;padding:var(--space-4) var(--space-6)}
+.bag__empty{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-5);padding:var(--space-10) 0;font-size:15px}
+.bag__empty[hidden]{display:none}
+.bag__list{list-style:none;margin:0;padding:0}
+.bag__item{display:grid;grid-template-columns:72px 1fr auto;gap:var(--space-4);align-items:start;padding:var(--space-4) 0;border-bottom:1px solid var(--color-line-light)}
+.bag__item img{width:72px;height:72px;object-fit:cover;background:var(--color-noir)}
+.bag__name{font-size:14px;font-weight:var(--weight-semibold);letter-spacing:.3px}
+.bag__price{font-size:13px;color:var(--color-gray-400);margin:var(--space-1) 0 var(--space-3)}
+.bag__qty{display:inline-flex;align-items:center;border:1px solid var(--color-line-light)}
+.bag__qty button{width:32px;height:32px;display:grid;place-items:center;font-size:16px;color:var(--color-gold)}
+.bag__qty span{min-width:24px;text-align:center;font-size:14px}
+.bag__remove{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--color-gray-400);text-decoration:underline;text-underline-offset:3px}
+.bag__remove:hover{color:var(--color-gold)}
+.bag__foot{padding:var(--space-5) var(--space-6) calc(var(--space-6) + env(safe-area-inset-bottom));border-top:1px solid var(--color-line-light);background:var(--color-noir)}
+.bag__foot[hidden]{display:none}
+.bag__coupon{display:flex;align-items:center;gap:var(--space-4);border-bottom:1px solid var(--color-line-light)}
+.bag__coupon input{flex:1;min-width:0;height:40px;border:0;background:transparent;color:var(--color-gold);font:inherit;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.bag__coupon input::placeholder{color:var(--color-gray-400);text-transform:none;letter-spacing:0}
+.bag__coupon input:focus{outline:none}
+.bag__coupon:focus-within{border-bottom-color:var(--color-gold)}
+.bag__msg{min-height:18px;margin:var(--space-2) 0;font-size:12px;color:var(--color-gray-400)}
+.bag__sum{margin:var(--space-2) 0 var(--space-5);font-size:14px}
+.bag__sum div{display:flex;justify-content:space-between;gap:var(--space-4);padding:var(--space-1) 0}
+.bag__sum dt{color:var(--color-gray-400)}
+.bag__sum dd{margin:0;text-align:right}
+.bag__sum div[hidden]{display:none}
+.bag__total{margin-top:var(--space-2);padding-top:var(--space-3)!important;border-top:1px solid var(--color-line-light)}
+.bag__total dt,.bag__total dd{color:var(--color-gold);font-family:var(--font-display);font-size:20px;letter-spacing:1px}
+.bag__checkout{width:100%;height:52px}
+@media (prefers-reduced-motion:reduce){.bag[open],.bag::backdrop{animation:none}}

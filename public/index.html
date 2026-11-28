@@ -76,7 +76,7 @@
     <a href="#produtos" class="hide-m" aria-label="Ver produtos"><svg class="icon"><use href="#i-search"/></svg></a>
     <a href="#" aria-label="Minha conta"><svg class="icon"><use href="#i-user"/></svg></a>
     <a href="#" class="hide-m" aria-label="Favoritos"><svg class="icon"><use href="#i-star"/></svg></a>
-    <a href="#produtos" aria-label="Sacola"><svg class="icon"><use href="#i-bag"/></svg></a>
+    <button type="button" class="bag-btn" data-bag-open aria-label="Abrir sacola" aria-controls="bag"><svg class="icon"><use href="#i-bag"/></svg><span class="bag-count" data-bag-count hidden>0</span></button>
   </div>
 </header>
 
@@ -174,7 +174,7 @@
   </section>
 
   <!-- Janelas do "Conheça": textos de apresentação de cada produto.
-       Preço e botão Comprar vêm do LOJA (site.js), pelos atributos data-price e data-buy. -->
+       Preço vem do LOJA (site.js) pelo data-price; o botão data-add coloca o produto na sacola. -->
   <dialog class="drawer" id="d-glammor" aria-labelledby="d-glammor-t">
     <button class="drawer__close t-label" data-close>Fechar <svg class="icon"><use href="#i-x"/></svg></button>
     <div class="drawer__media"><img src="assets/img/modelo-glammor-perfil.jpg" alt="Modelo de vestido vermelho segurando o perfume Glam'mor Intense" style="object-position:50% 40%"></div>
@@ -187,7 +187,7 @@
       <p><strong>Como usar:</strong> borrife a cerca de 15 cm da pele, no pescoço, atrás das orelhas e nos pulsos, e deixe secar sem esfregar.</p>
       <p class="drawer__price" data-price="glammor"></p>
       <div class="drawer__actions">
-        <a href="#produtos" class="btn-solid btn-solid--gold" data-buy="glammor"><svg class="icon"><use href="#i-bag"/></svg> Comprar</a>
+        <button type="button" class="btn-solid btn-solid--gold" data-add="glammor"><svg class="icon"><use href="#i-bag"/></svg> Adicionar à sacola</button>
         <a href="#perfumes" class="btn-link btn-link--underline drawer__go">Ver detalhes</a>
       </div>
     </div>
@@ -204,7 +204,7 @@
       <p><strong>Dica:</strong> borrife nos pulsos e no pescoço logo depois do banho, com a pele ainda levemente úmida.</p>
       <p class="drawer__price" data-price="celina"></p>
       <div class="drawer__actions">
-        <a href="#produtos" class="btn-solid btn-solid--gold" data-buy="celina"><svg class="icon"><use href="#i-bag"/></svg> Comprar</a>
+        <button type="button" class="btn-solid btn-solid--gold" data-add="celina"><svg class="icon"><use href="#i-bag"/></svg> Adicionar à sacola</button>
         <a href="#perfumes" class="btn-link btn-link--underline drawer__go">Ver detalhes</a>
       </div>
     </div>
@@ -250,7 +250,7 @@
         <p>Vermelho profundo, tampa dourada e uma presença que chega antes de você. Para as noites que pedem intensidade.</p>
         <div class="diptych__meta t-small"><span>Eau de Parfum</span><span>100 ml</span></div>
         <p class="diptych__price" data-price="glammor"></p>
-        <a href="#produtos" class="btn-solid btn-solid--gold" data-buy="glammor"><svg class="icon"><use href="#i-bag"/></svg> Comprar</a>
+        <button type="button" class="btn-solid btn-solid--gold" data-add="glammor"><svg class="icon"><use href="#i-bag"/></svg> Adicionar à sacola</button>
       </div>
     </article>
     <article class="diptych">
@@ -269,7 +269,7 @@
         <p>Frasco rosa de curvas suaves e tampa lapidada como uma joia. Uma fragrância feminina para os seus momentos especiais.</p>
         <div class="diptych__meta t-small"><span>Eau de Parfum</span><span>75 ml</span></div>
         <p class="diptych__price" data-price="celina"></p>
-        <a href="#produtos" class="btn-solid btn-solid--gold" data-buy="celina"><svg class="icon"><use href="#i-bag"/></svg> Comprar</a>
+        <button type="button" class="btn-solid btn-solid--gold" data-add="celina"><svg class="icon"><use href="#i-bag"/></svg> Adicionar à sacola</button>
       </div>
     </article>
 
@@ -295,7 +295,7 @@
         <p>Um vermelho vibrante de brilho espelhado, para lábios que não passam despercebidos. Frasco transparente com tampa dourada, pronto para ir na bolsa.</p>
         <div class="diptych__meta t-small"><span>5,5 g</span></div>
         <p class="diptych__price" data-price="berry"></p>
-        <a href="#produtos" class="btn-solid btn-solid--gold" data-buy="berry"><svg class="icon"><use href="#i-bag"/></svg> Comprar</a>
+        <button type="button" class="btn-solid btn-solid--gold" data-add="berry"><svg class="icon"><use href="#i-bag"/></svg> Adicionar à sacola</button>
       </div>
     </article>
     <article class="diptych diptych--reverse">
@@ -315,7 +315,7 @@
         <p>Um marrom profundo com reflexos cintilantes que aquecem os lábios. Elegante no dia a dia, marcante à noite.</p>
         <div class="diptych__meta t-small"><span>5,5 g</span></div>
         <p class="diptych__price" data-price="chocolate"></p>
-        <a href="#produtos" class="btn-solid btn-solid--gold" data-buy="chocolate"><svg class="icon"><use href="#i-bag"/></svg> Comprar</a>
+        <button type="button" class="btn-solid btn-solid--gold" data-add="chocolate"><svg class="icon"><use href="#i-bag"/></svg> Adicionar à sacola</button>
       </div>
     </article>
     <article class="diptych">
@@ -335,7 +335,7 @@
         <p>Um azul translúcido com partículas cintilantes que capturam a luz como um prisma. Para quem gosta de ousar no brilho.</p>
         <div class="diptych__meta t-small"><span>5,5 g</span></div>
         <p class="diptych__price" data-price="prisma"></p>
-        <a href="#produtos" class="btn-solid btn-solid--gold" data-buy="prisma"><svg class="icon"><use href="#i-bag"/></svg> Comprar</a>
+        <button type="button" class="btn-solid btn-solid--gold" data-add="prisma"><svg class="icon"><use href="#i-bag"/></svg> Adicionar à sacola</button>
       </div>
     </article>
 
@@ -474,9 +474,43 @@
 <!-- ========== BARRA DE COMPRA (só no celular) ==========
      Aparece depois do vídeo do topo e some na grade de produtos, no presente, no contato e no rodapé. -->
 <div class="buybar" id="buybar" aria-hidden="true">
-  <span class="buybar__txt"><b>DOMMA</b> a partir de <span data-from></span></span>
-  <a href="#produtos" class="btn-solid btn-solid--gold" tabindex="-1">Comprar</a>
+  <span class="buybar__txt" id="buybar-txt"><b>DOMMA</b> a partir de <span data-from></span></span>
+  <a href="#produtos" class="btn-solid btn-solid--gold" id="buybar-btn" tabindex="-1">Comprar</a>
 </div>
+
+<!-- ========== SACOLA ==========
+     Painel lateral com os produtos escolhidos. Tudo é controlado pelo site.js (bloco "Sacola").
+     Finalizar pedido: abre o WhatsApp (LOJA.whatsapp) com o pedido pronto; sem WhatsApp,
+     copia o pedido e abre o direct do Instagram. -->
+<dialog class="bag" id="bag" aria-labelledby="bag-t">
+  <div class="bag__head">
+    <h2 class="t-label" id="bag-t">Sua sacola <span id="bag-count-text"></span></h2>
+    <button type="button" class="bag__close" data-bag-close aria-label="Fechar sacola"><svg class="icon"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="bag__body">
+    <div class="bag__empty" id="bag-empty">
+      <p>Sua sacola está vazia.</p>
+      <a href="#produtos" class="btn-link btn-link--underline" data-bag-close>Escolher produtos</a>
+    </div>
+    <ul class="bag__list" id="bag-list"></ul>
+  </div>
+  <div class="bag__foot" id="bag-foot" hidden>
+    <form class="bag__coupon" id="bag-coupon" novalidate>
+      <label class="sr" for="bag-coupon-input">Cupom de desconto</label>
+      <input id="bag-coupon-input" name="cupom" placeholder="Cupom de desconto" autocomplete="off" autocapitalize="characters">
+      <button type="submit" class="btn-link btn-link--underline">Aplicar</button>
+    </form>
+    <p class="bag__msg" id="bag-coupon-note" aria-live="polite"></p>
+    <dl class="bag__sum">
+      <div><dt>Subtotal</dt><dd id="bag-subtotal"></dd></div>
+      <div id="bag-discount-row" hidden><dt id="bag-discount-label">Desconto</dt><dd id="bag-discount"></dd></div>
+      <div><dt>Frete</dt><dd>Combinado no atendimento</dd></div>
+      <div class="bag__total"><dt>Total</dt><dd id="bag-total"></dd></div>
+    </dl>
+    <button type="button" class="btn-solid btn-solid--gold bag__checkout" id="bag-checkout">Finalizar pedido</button>
+    <p class="bag__msg" id="bag-note" aria-live="polite"></p>
+  </div>
+</dialog>
 
 <!-- ========== RODAPÉ ========== -->
 <footer class="footer">
