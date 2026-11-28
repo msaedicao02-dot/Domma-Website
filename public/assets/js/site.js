@@ -24,10 +24,10 @@
     // ou, para comentário do Instagram: { texto: "…", usuario: "perfil", origem: "Instagram" }
     // nota (estrelas) e produto são opcionais: só use se a cliente informou.
     depoimentos: [
-      { texto: "Perfeição esse perfume 😍", usuario: "julianedegusmao", origem: "Instagram" },
-      { texto: "Eu ameiii esse perfume 🤌❤️", usuario: "thalitascalco", origem: "Instagram" },
-      { texto: "Tem cheiro de Presença e Presença cheira a riqueza ❤️", usuario: "vitrinechelyshop", origem: "Instagram" },
-      { texto: "O melhor cheiro da vida. Uma fragrância única é Sofisticada. E o melhor é a fixação.", usuario: "taniamaiararod", origem: "Instagram" }
+      { texto: "Perfeição esse perfume 😍", usuario: "julianedegusmao", origem: "Instagram", produto: "Glam'mor Intense", nota: 5 },
+      { texto: "Eu ameiii esse perfume 🤌❤️", usuario: "thalitascalco", origem: "Instagram", produto: "Glam'mor Intense", nota: 5 },
+      { texto: "Tem cheiro de Presença e Presença cheira a riqueza ❤️", usuario: "vitrinechelyshop", origem: "Instagram", produto: "Glam'mor Intense", nota: 5 },
+      { texto: "O melhor cheiro da vida. Uma fragrância única é Sofisticada. E o melhor é a fixação.", usuario: "taniamaiararod", origem: "Instagram", produto: "Glam'mor Intense", nota: 5 }
     ],
     vercelAnalytics: true   // ligue "Web Analytics" no painel da Vercel para ver as visitas
   };

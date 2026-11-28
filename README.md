@@ -226,7 +226,7 @@ O verificador confere tudo isso automaticamente, além de todos os links interno
 - [ ] **Cupom de verdade** criado no checkout (hoje `BEMVINDA10` é fictício)
 - [ ] Endereço da newsletter (`LOJA.newsletterUrl`) e ID do Clarity (`LOJA.clarityId`)
 - [ ] Notas olfativas dos perfumes, frete e formas de pagamento
-- [ ] Confirmar autorização das 4 clientes dos depoimentos do Instagram e juntar mais depoimentos (`LOJA.depoimentos`)
+- [ ] Juntar mais depoimentos (os 4 do Instagram já foram autorizados) em `LOJA.depoimentos`
 - [ ] Confirmar o rótulo do Celina (foto diz "Desodorante Colônia 100ML", site diz Eau de Parfum 75 ml)
 - [ ] Logo oficial em SVG/PNG (hoje é "DOMMA" em texto)
 - [x] Instagram (@dommaoficiall) no rodapé
@@ -281,6 +281,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v37-conheca-produtos | Conheça com um card por produto (Glam'mor Intense, Celina, Três tons de gloss), janelas com apresentação completa, preço e Comprar; Celina entra no lugar de "Feito para colecionar" |
 | v38-depoimentos-convite | Seção de depoimentos sempre visível: sem depoimentos reais, mostra o convite "Enviar meu depoimento" |
 | v39-depoimentos-instagram | 4 depoimentos reais de comentários do Instagram (@julianedegusmao, @thalitascalco, @vitrinechelyshop, @taniamaiararod); estrelas só quando a cliente dá nota |
+| v40-depoimentos-glammor | Depoimentos do Instagram com 5 estrelas e produto Glam'mor Intense (autorizados pelas clientes) |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 
