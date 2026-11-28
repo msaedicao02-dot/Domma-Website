@@ -28,7 +28,7 @@ domma-site/
 │       ├── fonts/            ← Dafora (títulos e logo): .woff e .ttf
 │       ├── js/
 │       │   └── site.js         ← vídeos, parallax, janelas, painéis do Em cena, produtos, glitter, menu, newsletter
-│       ├── img/                ← fotos (1600 px no lado maior) + og-domma.jpg (prévia ao compartilhar)
+│       ├── img/                ← fotos (1600 px no lado maior) + og-domma-glammor.jpg (prévia ao compartilhar)
 │       └── video/              ← vídeos comprimidos para web
 ├── templates/
 │   └── design_system.html      ← vitrine do design system (lê ../public/assets/css/tokens.css)
@@ -61,7 +61,7 @@ Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `publi
 
 ### Na primeira publicação
 - **Newsletter:** em *Site configuration → Forms*, clique em **Enable form detection** e publique de novo. As inscrições aparecem em *Forms → newsletter*.
-- **Domínio próprio:** em *Domain management*. Depois, troque o `og:image` no `<head>` do `index.html` pelo endereço completo (ex.: `https://domma.com.br/assets/img/og-domma.jpg`).
+- **Domínio próprio:** em *Domain management*. Depois, troque `https://domma-website.vercel.app` pelo domínio novo nas tags `og:url`, `og:image`, `og:image:secure_url` e `twitter:image` no `<head>` do `index.html`.
 
 ---
 
@@ -157,7 +157,7 @@ Com o cache de 7 dias (`_headers`), quem já visitou pode ver a foto antiga por 
 | `assets/video/prev-*.mp4` | Trechos das miniaturas com luz dourada |
 | `assets/video/glammor-fundo.mp4` | Fundo desfocado do bloco do Glam'mor Intense (já desfocado no arquivo, vai e volta para emendar sem corte) |
 | `assets/img/poster-*.jpg` | Capas dos vídeos antes de carregar |
-| `assets/img/og-domma.jpg` | Imagem que aparece ao compartilhar o link (1200×630) |
+| `assets/img/og-domma-glammor.jpg` | Imagem que aparece ao compartilhar o link no WhatsApp, Instagram etc. (1200×630: logo + frase à esquerda, Glam'mor Intense à direita). No `<head>` ela está com o endereço completo (`https://domma-website.vercel.app/...`), que é obrigatório para o WhatsApp. **Para trocar, use um nome de arquivo novo**, senão os apps continuam mostrando a antiga (eles guardam a imagem pelo nome). |
 
 ### Capas e janelas do "Conheça"
 Três cards, um por produto: **Glam'mor Intense** (`#d-glammor`), **Celina** (`#d-celina`) e **Três tons de gloss** (`#d-tons`).
@@ -286,6 +286,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v41-depoimentos-fotos | Fotos de perfil das 4 clientes nos depoimentos (`assets/img/depo-*.jpg`) |
 | v42-depoimentos-links | Foto e @ de cada cliente abrem o Instagram dela |
 | v43-logo-oficial | Logo oficial da DOMMA (SVG) no cabeçalho, no rodapé e na página 404, no lugar do texto |
+| v44-imagem-compartilhar | Nova imagem do link compartilhado (Glam'mor Intense + logo), com endereço completo para funcionar no WhatsApp |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 
