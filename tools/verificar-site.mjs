@@ -72,7 +72,7 @@ if (existsSync(tplDir)) {
 // 3. IDs e ganchos que o JavaScript usa (não renomeie no HTML)
 const ids = ["hero", "hero-pause", "hero-sound", "player",
   "grid", "newsletter", "form-note", "subnav-select",
-  "colecao", "gloss", "perfumes", "depoimentos", "reviews-list", "campanha", "produtos", "contato",
+  "colecao", "gloss", "perfumes", "depoimentos", "reviews-list", "produtos", "contato",
   "d-glammor", "d-celina", "d-tons", "mnav", "conteudo",
   "presente", "gift-copy", "gift-note", "news-alt", "buybar",
   "gloss-loop", "gloss-track", "bag", "bag-list", "bag-empty", "bag-foot", "bag-coupon", "bag-coupon-input", "bag-subtotal", "bag-total", "bag-checkout", "bag-note", "buybar-txt", "buybar-btn"];
@@ -84,7 +84,6 @@ const hooks = [
   ['class="vthumb"', 1, "miniaturas de vídeo com luz dourada"],
   ["data-film=", 1, "botões que abrem filmes"],
   ['class="autoloop"', 1, "faixas de vídeo em loop"],
-  ['class="scene"', 3, "painéis do Em cena"],
   ['class="glitter', 1, "glitter dourado"],
   ["data-mnav-open", 1, "botão do menu (celular)"],
   ["data-add=", 5, "botões Adicionar à sacola"],

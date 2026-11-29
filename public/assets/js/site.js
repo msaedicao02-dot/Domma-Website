@@ -5,6 +5,9 @@
      ATENÇÃO: os preços e o cupom abaixo são FICTÍCIOS (provisórios).
      ===================================================================== */
   const LOJA = {
+    // Mude para true quando os preços forem os REAIS: aí o Google passa a receber os preços
+    // (dados de produto para a busca). Enquanto false, o Google recebe os produtos sem preço.
+    precosReais: false,
     // link = página de compra do produto (loja, Shopee, Kiwify…). Vazio = usa o WhatsApp ou o Instagram.
     produtos: {
       glammor:   { nome: "Glam'mor Intense",          preco: "R$ 179,90", link: "" },
@@ -344,6 +347,28 @@
     document.querySelectorAll("[data-depo]").forEach((el) => { el.hidden = false; });
   }
 
+  /* ---------- Dados de produto para o Google (schema.org) ----------
+     Monta, a partir do LOJA e da lista products, as informações que o Google usa para mostrar
+     produtos na busca (nome, foto, marca e, com LOJA.precosReais = true, preço e disponibilidade). */
+  try {
+    const abs = (u) => new URL(u, location.href).href;
+    const ld = {
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "Organization", name: "DOMMA", url: abs("./"), logo: abs("assets/img/domma-logo.svg"), sameAs: [LOJA.instagram] },
+        ...products.map((p) => {
+          const item = { "@type": "Product", name: p.name, description: p.desc, image: [abs(p.img)], brand: { "@type": "Brand", name: "DOMMA" }, sku: `DOMMA-${p.key}` };
+          if (LOJA.precosReais) item.offers = { "@type": "Offer", price: toNumber(p.price).toFixed(2), priceCurrency: "BRL", availability: "https://schema.org/InStock", url: abs("./#produtos") };
+          return item;
+        })
+      ]
+    };
+    const tag = document.createElement("script");
+    tag.type = "application/ld+json";
+    tag.textContent = JSON.stringify(ld);
+    document.head.appendChild(tag);
+  } catch (e) { /* sem dados estruturados, o site segue normal */ }
+
   /* ---------- Medição de visitas ----------
      Vercel Web Analytics (ligar no painel da Vercel) e Microsoft Clarity (mapa de rolagem e cliques). */
   const isLive = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -439,14 +464,14 @@
   titles.forEach((h) => titleObserver.observe(h));
 
   /* ---------- Imagens que surgem ao rolar ----------
-     Fotos e vídeos (blocos de produto, Conheça, Em cena e grade)
+     Fotos dos blocos de produto e capas do Conheça
      surgem de baixo para cima, como uma cortina abrindo, com um leve zoom que assenta.
      Imagens que entram juntas na tela surgem em sequência (RISE_STAGGER).
      Quando a imagem sai totalmente da tela, ela se esconde de novo e repete o efeito na volta.
      Sem JavaScript ou com "reduzir movimento", as imagens aparecem normais. */
   const RISE_STAGGER = 0.12; // segundos entre imagens que entram juntas
   const rises = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? [] :
-    [...document.querySelectorAll(".diptych__media, .triptych__media, .scene, .card__media")];
+    [...document.querySelectorAll(".diptych__media, .triptych__media")];
   rises.forEach((el) => el.classList.add("img-rise"));
   // Checagem pela posição na rolagem (o IntersectionObserver não enxerga a moldura fechada pelo clip-path).
   let riseTick = false;
@@ -888,37 +913,6 @@
     const el = document.getElementById(id);
     if (el) sectionObserver.observe(el);
   });
-
-  /* ---------- Em cena: painéis que se expandem ----------
-     Computador: o painel abre quando o mouse "descansa" nele por SCENE_INTENT ms
-     (passar rápido por cima não abre nada) e continua aberto quando o mouse sai.
-     Toque/teclado: tocar ou apertar Enter abre o painel; no celular o primeiro já começa aberto. */
-  const SCENE_INTENT = 180;
-  const scenes = [...document.querySelectorAll(".scene")];
-  const scenesBox = document.querySelector(".scenes");
-  // A foto de cada painel tem sempre a largura do painel ABERTO: assim, enquanto os painéis
-  // abrem e fecham, a foto não muda de tamanho (só é recortada) e o movimento fica fluido.
-  const sizeScenes = () => {
-    if (!scenesBox) return;
-    const desktop = window.matchMedia("(min-width: 961px)").matches;
-    const gaps = 10 * (scenes.length - 1);
-    scenesBox.style.setProperty("--scene-img-w", desktop ? `${Math.ceil((scenesBox.clientWidth - gaps) * 2.6 / (scenes.length - 1 + 2.6)) + 2}px` : "100%");
-  };
-  sizeScenes();
-  window.addEventListener("resize", sizeScenes);
-  const openScene = (el) => scenes.forEach((s) => s.classList.toggle("is-open", s === el));
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  let sceneTimer = 0;
-  scenes.forEach((s) => {
-    s.addEventListener("click", () => { clearTimeout(sceneTimer); openScene(s); });
-    s.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openScene(s); } });
-    s.addEventListener("focus", () => openScene(s));
-    if (finePointer) {
-      s.addEventListener("mouseenter", () => { clearTimeout(sceneTimer); sceneTimer = setTimeout(() => openScene(s), SCENE_INTENT); });
-      s.addEventListener("mouseleave", () => clearTimeout(sceneTimer));
-    }
-  });
-  if (window.matchMedia("(max-width: 960px)").matches && scenes[0]) openScene(scenes[0]);
 
   /* ---------- Newsletter ----------
      Envia para LOJA.newsletterUrl (ex.: Formspree). No Netlify, sem endereço, usa o Netlify Forms.

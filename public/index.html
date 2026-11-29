@@ -74,8 +74,6 @@
   <a href="#colecao" class="wordmark" aria-label="DOMMA, início"><img class="logo" src="assets/img/domma-logo.svg" alt="DOMMA" width="3392" height="644"></a>
   <div class="header__side header__side--end">
     <a href="#produtos" class="hide-m" aria-label="Ver produtos"><svg class="icon"><use href="#i-search"/></svg></a>
-    <a href="#" aria-label="Minha conta"><svg class="icon"><use href="#i-user"/></svg></a>
-    <a href="#" class="hide-m" aria-label="Favoritos"><svg class="icon"><use href="#i-star"/></svg></a>
     <button type="button" class="bag-btn" data-bag-open aria-label="Abrir sacola" aria-controls="bag"><svg class="icon"><use href="#i-bag"/></svg><span class="bag-count" data-bag-count hidden>0</span></button>
   </div>
 </header>
@@ -88,7 +86,6 @@
     <a href="#perfumes">Perfumes</a>
     <a href="#gloss">Gloss labial</a>
     <a href="#depoimentos" data-depo hidden>Depoimentos</a>
-    <a href="#campanha">Em cena</a>
     <a href="#produtos">Comprar</a>
     <a href="#contato">Contato</a>
   </nav>
@@ -276,7 +273,7 @@
       </div>
     </article>
 
-    <p class="statement t-display-m center reveal"><span class="glitter glitter--side-l" aria-hidden="true"></span><span class="glitter glitter--side-r" aria-hidden="true"></span><span class="write">Uma presença que fica na memória</span></p>
+    <p class="statement t-display-m center reveal"><span class="write">Uma presença que fica na memória</span></p>
   </section>
 
   <!-- ========== GLOSS LABIAL: carrossel infinito (dobra clara) ==========
@@ -352,56 +349,7 @@
     <p class="statement t-display-m center reveal"><span class="write">Do toque do gloss ao rastro do perfume</span></p>
   </section>
 
-  <!-- ========== CARROSSEL: CAMPANHA ========== -->
-  <section class="gallery" id="campanha" aria-label="Campanha">
-    <div class="gallery__head center reveal">
-      <span class="glitter glitter--side-r" aria-hidden="true"></span>
-      <span class="t-eyebrow">Campanha DOMMA</span>
-      <h2 class="t-display-l">Em cena</h2>
-    </div>
-    <!-- Painéis "Em cena": o painel com o mouse (ou tocado, no celular) se expande e mostra o texto.
-         Para trocar foto/texto, edite um <article class="scene">. Pode ter de 3 a 5 painéis. -->
-    <div class="scenes">
-      <article class="scene" tabindex="0" aria-label="Celina">
-        <img src="assets/img/celina-modelo-1.jpg" alt="Modelo segurando o perfume DOMMA Celina junto ao rosto" loading="lazy" style="object-position:50% 35%">
-        <div class="scene__text">
-          <span class="scene__num" aria-hidden="true">01</span>
-          <span class="t-eyebrow">Eau de parfum</span>
-          <h3 class="scene__title">Celina</h3>
-          <p class="scene__desc">Frasco rosa de curvas suaves e tampa lapidada como uma joia.</p>
-        </div>
-      </article>
-      <article class="scene" tabindex="0" aria-label="Glam'mor Intense">
-        <img src="assets/img/modelo-glammor-perfil.jpg" alt="Modelo de vermelho segurando o perfume Glam'mor Intense" loading="lazy" style="object-position:50% 40%">
-        <div class="scene__text">
-          <span class="scene__num" aria-hidden="true">02</span>
-          <span class="t-eyebrow">Eau de parfum</span>
-          <h3 class="scene__title">Glam'mor<br>Intense</h3>
-          <p class="scene__desc">Vermelho profundo e tampa dourada, para as noites que pedem intensidade.</p>
-        </div>
-      </article>
-      <article class="scene" tabindex="0" aria-label="Três tons">
-        <img src="assets/img/caixas-trio.jpg" alt="Caixas dos glosses DOMMA Berry, Chocolate e Prisma" loading="lazy" style="object-position:50% 70%">
-        <div class="scene__text">
-          <span class="scene__num" aria-hidden="true">03</span>
-          <span class="t-eyebrow">Gloss labial</span>
-          <h3 class="scene__title">Três tons</h3>
-          <p class="scene__desc">Berry, Chocolate e Prisma em caixas com janela, feitas para colecionar.</p>
-        </div>
-      </article>
-      <article class="scene" tabindex="0" aria-label="Chocolate">
-        <img src="assets/img/chocolate-aplicacao.jpg" alt="Aplicação do Gloss Labial DOMMA 02 Chocolate nos lábios" loading="lazy" style="object-position:50% 25%">
-        <div class="scene__text">
-          <span class="scene__num" aria-hidden="true">04</span>
-          <span class="t-eyebrow">Gloss labial</span>
-          <h3 class="scene__title">Chocolate</h3>
-          <p class="scene__desc">Marrom profundo com reflexos cintilantes que aquecem os lábios.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ========== DEPOIMENTOS ==========
+<!-- ========== DEPOIMENTOS ==========
        Os depoimentos ficam em LOJA.depoimentos (site.js). Só entram depoimentos reais:
        enquanto a lista estiver vazia, aparece um convite para a cliente enviar o dela. -->
   <section class="reviews" id="depoimentos" aria-label="Depoimentos de clientes" hidden>
