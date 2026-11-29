@@ -228,7 +228,10 @@
   </dialog>
 
   <!-- ========== MANIFESTO ========== -->
-  <p class="manifesto t-lead center reveal"><span class="glitter glitter--side-r" aria-hidden="true"></span><span class="write">Do primeiro toque de cor ao último rastro de perfume, cada detalhe DOMMA foi pensado para acompanhar você do dia à noite.</span></p>
+  <!-- Dobra clara (respiro entre as seções escuras) -->
+  <section class="fold-light theme-ivory" aria-label="Manifesto">
+  <p class="manifesto t-lead center reveal"><span class="write">Do primeiro toque de cor ao último rastro de perfume, cada detalhe DOMMA foi pensado para acompanhar você do dia à noite.</span></p>
+  </section>
 
   <!-- ========== DÍPTICOS: PERFUMES ========== -->
   <section id="perfumes" aria-label="Perfumes">
@@ -276,70 +279,76 @@
     <p class="statement t-display-m center reveal"><span class="glitter glitter--side-l" aria-hidden="true"></span><span class="glitter glitter--side-r" aria-hidden="true"></span><span class="write">Uma presença que fica na memória</span></p>
   </section>
 
-  <!-- ========== DÍPTICOS: GLOSS ========== -->
-  <section id="gloss" aria-label="Gloss labial">
-    <article class="diptych">
-      <div class="diptych__media" data-lens="assets/img/modelo-gloss-berry.jpg" data-lens-pos="50% 40%"><img src="assets/img/gloss-berry-mao.jpg" alt="Gloss Labial DOMMA 01 Berry em fundo preto" loading="lazy"></div>
-      <div class="diptych__copy reveal">
-        <div class="vthumb-row">
-          <button class="vthumb" data-film="assets/video/gloss.mp4" aria-label="Ver o filme do gloss labial">
-            <video class="vthumb__video" src="assets/video/prev-berry.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-            <svg class="vthumb__ring" viewBox="0 0 140 90" aria-hidden="true"><rect class="vthumb__track" x=".5" y=".5" width="139" height="89" rx="5" pathLength="1"/><rect class="vthumb__fill" x=".5" y=".5" width="139" height="89" rx="5" pathLength="1"/><rect class="vthumb__glow" x=".5" y=".5" width="139" height="89" rx="5" pathLength="1"/></svg>
-            <span class="vthumb__play" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
-          </button>
-          <span class="t-label">Ver o filme</span>
-        </div>
-        <span class="badge">Novo</span>
-        <span class="t-eyebrow">Ilumine</span>
-        <h2 class="t-display-l">Gloss labial<br>01 Berry</h2>
-        <p>Um vermelho vibrante de brilho espelhado, para lábios que não passam despercebidos. Frasco transparente com tampa dourada, pronto para ir na bolsa.</p>
-        <div class="diptych__meta t-small"><span>5,5 g</span></div>
-        <p class="diptych__price" data-price="berry"></p>
-        <button type="button" class="btn-solid btn-solid--gold" data-add="berry"><svg class="icon"><use href="#i-bag"/></svg> Adicionar à sacola</button>
+  <!-- ========== GLOSS LABIAL: carrossel infinito (dobra clara) ==========
+       Os cartões andam sozinhos em loop; param com o mouse em cima, podem ser arrastados
+       (ou deslizados no celular) e as setas passam um a um. As cópias para o loop são feitas
+       pelo site.js. Para mudar um gloss, edite o <article class="gcard"> dele. -->
+  <section class="gloss theme-ivory" id="gloss" aria-label="Gloss labial">
+    <div class="gloss__head reveal">
+      <div>
+        <span class="t-eyebrow">Gloss labial · 5,5 g</span>
+        <h2 class="t-display-l">Três tons<br>assinatura</h2>
       </div>
-    </article>
-    <article class="diptych diptych--reverse">
-      <div class="diptych__media" data-lens="assets/img/gloss-chocolate-mao.jpg" data-lens-pos="55% 45%"><img src="assets/img/modelo-gloss-chocolate.jpg" alt="Modelo de olhos fechados segurando o Gloss Labial DOMMA 02 Chocolate junto ao rosto" loading="lazy" style="object-position:50% 40%"></div>
-      <div class="diptych__copy reveal">
-        <div class="vthumb-row">
-          <button class="vthumb" data-film="assets/video/gloss.mp4" aria-label="Ver o filme do gloss labial">
-            <video class="vthumb__video" src="assets/video/prev-chocolate.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-            <svg class="vthumb__ring" viewBox="0 0 140 90" aria-hidden="true"><rect class="vthumb__track" x=".5" y=".5" width="139" height="89" rx="5" pathLength="1"/><rect class="vthumb__fill" x=".5" y=".5" width="139" height="89" rx="5" pathLength="1"/><rect class="vthumb__glow" x=".5" y=".5" width="139" height="89" rx="5" pathLength="1"/></svg>
-            <span class="vthumb__play" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
-          </button>
-          <span class="t-label">Ver o filme</span>
-        </div>
-        <span class="badge">Novo</span>
-        <span class="t-eyebrow">Envolva</span>
-        <h2 class="t-display-l">Gloss labial<br>02 Chocolate</h2>
-        <p>Um marrom profundo com reflexos cintilantes que aquecem os lábios. Elegante no dia a dia, marcante à noite.</p>
-        <div class="diptych__meta t-small"><span>5,5 g</span></div>
-        <p class="diptych__price" data-price="chocolate"></p>
-        <button type="button" class="btn-solid btn-solid--gold" data-add="chocolate"><svg class="icon"><use href="#i-bag"/></svg> Adicionar à sacola</button>
+      <div class="loop__nav">
+        <button type="button" class="loop__arrow" data-loop="-1" aria-label="Gloss anterior"><svg class="icon"><use href="#i-left"/></svg></button>
+        <button type="button" class="loop__arrow" data-loop="1" aria-label="Próximo gloss"><svg class="icon"><use href="#i-right"/></svg></button>
       </div>
-    </article>
-    <article class="diptych">
-      <div class="diptych__media" data-lens="assets/img/gloss-prisma-mao.jpg" data-lens-pos="50% 50%"><img src="assets/img/modelo-gloss-prisma.jpg" alt="Gloss Labial DOMMA 03 Prisma em primeiro plano, com modelo sorrindo ao fundo" loading="lazy" style="object-position:50% 55%"></div>
-      <div class="diptych__copy reveal">
-        <div class="vthumb-row">
-          <button class="vthumb" data-film="assets/video/gloss.mp4" aria-label="Ver o filme do gloss labial">
-            <video class="vthumb__video" src="assets/video/prev-prisma.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-            <svg class="vthumb__ring" viewBox="0 0 140 90" aria-hidden="true"><rect class="vthumb__track" x=".5" y=".5" width="139" height="89" rx="5" pathLength="1"/><rect class="vthumb__fill" x=".5" y=".5" width="139" height="89" rx="5" pathLength="1"/><rect class="vthumb__glow" x=".5" y=".5" width="139" height="89" rx="5" pathLength="1"/></svg>
-            <span class="vthumb__play" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
-          </button>
-          <span class="t-label">Ver o filme</span>
-        </div>
-        <span class="badge">Novo</span>
-        <span class="t-eyebrow">Surpreenda</span>
-        <h2 class="t-display-l">Gloss labial<br>03 Prisma</h2>
-        <p>Um azul translúcido com partículas cintilantes que capturam a luz como um prisma. Para quem gosta de ousar no brilho.</p>
-        <div class="diptych__meta t-small"><span>5,5 g</span></div>
-        <p class="diptych__price" data-price="prisma"></p>
-        <button type="button" class="btn-solid btn-solid--gold" data-add="prisma"><svg class="icon"><use href="#i-bag"/></svg> Adicionar à sacola</button>
+    </div>
+    <div class="loop" id="gloss-loop" role="region" aria-roledescription="carrossel" aria-label="Glosses DOMMA">
+      <div class="loop__track" id="gloss-track">
+        <article class="gcard" aria-label="Gloss labial 01 Berry">
+          <div class="gcard__media">
+            <img src="assets/img/gloss-berry-mao.jpg" alt="Gloss Labial DOMMA 01 Berry na mão" loading="lazy" style="object-position:50% 45%" draggable="false">
+            <img class="gcard__alt" src="assets/img/modelo-gloss-berry.jpg" alt="" loading="lazy" style="object-position:50% 40%" draggable="false">
+            <span class="badge">Novo</span>
+          </div>
+          <div class="gcard__body">
+            <span class="t-eyebrow">Ilumine</span>
+            <h3 class="gcard__name">Gloss labial<br>01 Berry</h3>
+            <p class="gcard__desc">Um vermelho vibrante de brilho espelhado, para lábios que não passam despercebidos.</p>
+            <p class="gcard__price"><span data-price="berry"></span> · 5,5 g</p>
+            <div class="gcard__actions">
+              <button type="button" class="btn-solid btn-solid--gold" data-add="berry"><svg class="icon"><use href="#i-bag"/></svg> Adicionar à sacola</button>
+              <button type="button" class="btn-link gcard__film" data-film="assets/video/gloss.mp4" aria-label="Ver o filme do gloss labial"><svg class="icon" style="fill:currentColor;stroke:none"><use href="#i-play"/></svg> Filme</button>
+            </div>
+          </div>
+        </article>
+        <article class="gcard" aria-label="Gloss labial 02 Chocolate">
+          <div class="gcard__media">
+            <img src="assets/img/gloss-chocolate-mao.jpg" alt="Gloss Labial DOMMA 02 Chocolate na mão" loading="lazy" style="object-position:55% 45%" draggable="false">
+            <img class="gcard__alt" src="assets/img/modelo-gloss-chocolate.jpg" alt="" loading="lazy" style="object-position:50% 40%" draggable="false">
+            <span class="badge">Novo</span>
+          </div>
+          <div class="gcard__body">
+            <span class="t-eyebrow">Envolva</span>
+            <h3 class="gcard__name">Gloss labial<br>02 Chocolate</h3>
+            <p class="gcard__desc">Um marrom profundo com reflexos cintilantes que aquecem os lábios. Elegante no dia a dia, marcante à noite.</p>
+            <p class="gcard__price"><span data-price="chocolate"></span> · 5,5 g</p>
+            <div class="gcard__actions">
+              <button type="button" class="btn-solid btn-solid--gold" data-add="chocolate"><svg class="icon"><use href="#i-bag"/></svg> Adicionar à sacola</button>
+              <button type="button" class="btn-link gcard__film" data-film="assets/video/gloss.mp4" aria-label="Ver o filme do gloss labial"><svg class="icon" style="fill:currentColor;stroke:none"><use href="#i-play"/></svg> Filme</button>
+            </div>
+          </div>
+        </article>
+        <article class="gcard" aria-label="Gloss labial 03 Prisma">
+          <div class="gcard__media">
+            <img src="assets/img/gloss-prisma-mao.jpg" alt="Gloss Labial DOMMA 03 Prisma na mão" loading="lazy" style="object-position:50% 50%" draggable="false">
+            <img class="gcard__alt" src="assets/img/modelo-gloss-prisma.jpg" alt="" loading="lazy" style="object-position:50% 55%" draggable="false">
+            <span class="badge">Novo</span>
+          </div>
+          <div class="gcard__body">
+            <span class="t-eyebrow">Surpreenda</span>
+            <h3 class="gcard__name">Gloss labial<br>03 Prisma</h3>
+            <p class="gcard__desc">Um azul translúcido com partículas cintilantes que capturam a luz como um prisma.</p>
+            <p class="gcard__price"><span data-price="prisma"></span> · 5,5 g</p>
+            <div class="gcard__actions">
+              <button type="button" class="btn-solid btn-solid--gold" data-add="prisma"><svg class="icon"><use href="#i-bag"/></svg> Adicionar à sacola</button>
+              <button type="button" class="btn-link gcard__film" data-film="assets/video/gloss.mp4" aria-label="Ver o filme do gloss labial"><svg class="icon" style="fill:currentColor;stroke:none"><use href="#i-play"/></svg> Filme</button>
+            </div>
+          </div>
+        </article>
       </div>
-    </article>
-
-    <!-- Faixa de vídeo + frase -->
+    </div>
     <p class="statement t-display-m center reveal"><span class="write">Do toque do gloss ao rastro do perfume</span></p>
   </section>
 

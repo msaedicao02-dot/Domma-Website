@@ -87,6 +87,92 @@
     else giftNote.textContent = `Seu cupom: ${LOJA.cupom.codigo}`;
   });
 
+  /* ---------- Carrossel infinito dos glosses ----------
+     Os cartões andam sozinhos para a esquerda em loop (LOOP_SPEED px por segundo), sem fim:
+     o site.js copia os cartões e, quando um grupo inteiro passa, volta o trilho sem a cliente
+     perceber. Com o mouse em cima, desacelera até parar. Dá para arrastar (mouse ou dedo),
+     com inércia, e as setas passam um cartão. Fora da tela, para de andar (economiza bateria).
+     Com "reduzir movimento", não anda sozinho (arrastar e setas continuam). */
+  const LOOP_SPEED = 32;
+  const loopBox = document.getElementById("gloss-loop");
+  const loopTrack = document.getElementById("gloss-track");
+  if (loopBox && loopTrack) {
+    const originals = [...loopTrack.children];
+    const reduceLoop = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let setW = 0, x = 0, v = 0, speed = reduceLoop ? 0 : LOOP_SPEED, target = speed, visible = false, last = 0;
+    let dragging = false, moved = 0, px = 0, lastMoveT = 0, tween = null;
+    const cloneSet = () => originals.forEach((card) => {
+      const c = card.cloneNode(true);
+      c.setAttribute("aria-hidden", "true");
+      c.setAttribute("inert", "");
+      c.classList.add("is-clone");
+      loopTrack.appendChild(c);
+    });
+    const measure = () => {
+      setW = originals.length ? (loopTrack.children[originals.length].offsetLeft - originals[0].offsetLeft) : 0;
+      // cópias suficientes para cobrir a tela inteira mais um grupo
+      while (setW && loopTrack.scrollWidth < loopBox.clientWidth + setW * 2) cloneSet();
+    };
+    cloneSet(); measure();
+    const wrap = () => { if (!setW) return; while (x <= -setW) x += setW; while (x > 0) x -= setW; };
+    const paint = () => { loopTrack.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`; };
+    const step = () => {
+      const c = loopTrack.children[1];
+      return c ? c.offsetLeft - loopTrack.children[0].offsetLeft : 300;
+    };
+    const frame = (t) => {
+      const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+      if (tween) {
+        const k = Math.min(1, (t - tween.t0) / tween.dur);
+        const e = 1 - Math.pow(1 - k, 3);
+        x = tween.from + (tween.to - tween.from) * e;
+        if (k >= 1) tween = null;
+      } else if (!dragging) {
+        speed += (target - speed) * Math.min(1, dt * 3);   // acelera/desacelera suave
+        v *= Math.pow(0.0025, dt);                          // inércia depois de arrastar
+        x -= (speed + v) * dt;
+      }
+      wrap(); paint();
+      if (visible || dragging || tween) requestAnimationFrame(frame); else last = 0;
+    };
+    const run = () => { if (!last) requestAnimationFrame(frame); };
+    new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) run(); }).observe(loopBox);
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      loopBox.addEventListener("mouseenter", () => { target = 0; });
+      loopBox.addEventListener("mouseleave", () => { target = reduceLoop ? 0 : LOOP_SPEED; });
+    }
+    loopBox.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      dragging = true; moved = 0; px = e.clientX; v = 0; tween = null; lastMoveT = performance.now();
+      loopBox.classList.add("is-dragging");
+      run();
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - px; px = e.clientX; moved += Math.abs(dx);
+      const now = performance.now(); const dtm = Math.max(1, now - lastMoveT); lastMoveT = now;
+      x += dx; v = -dx / dtm * 1000 * 0.9; wrap(); paint();
+      if (moved > 6 && e.pointerType !== "mouse") target = 0;
+    }, { passive: true });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false; loopBox.classList.remove("is-dragging");
+      if (!window.matchMedia("(hover: hover)").matches) setTimeout(() => { target = reduceLoop ? 0 : LOOP_SPEED; }, 2500);
+    };
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    // depois de arrastar, o clique não dispara (não adiciona à sacola sem querer)
+    loopBox.addEventListener("click", (e) => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); moved = 0; } }, true);
+    document.querySelectorAll("[data-loop]").forEach((b) => b.addEventListener("click", () => {
+      const d = Number(b.dataset.loop);
+      const from = tween ? tween.to : x;
+      tween = { from: x, to: from - d * step(), t0: performance.now(), dur: 650 };
+      v = 0; run();
+    }));
+    window.addEventListener("resize", () => { measure(); wrap(); paint(); });
+    paint();
+  }
+
   /* ---------- Sacola ----------
      Botões com data-add="chave" (chave do LOJA.produtos) colocam o produto na sacola.
      A sacola fica salva no navegador da cliente (localStorage) e abre num painel lateral.
@@ -602,22 +688,30 @@
 
   /* ---------- Parallax: a mídia anda mais devagar que a página ---------- */
   const pxItems = [
-    ...document.querySelectorAll(".hero__media video, .diptych__media img, .triptych__media img, .wide video")
+    ...document.querySelectorAll(".hero__media video, .diptych__media > img, .triptych__media img")
   ].map((el) => {
     el.classList.add("px");
-    return { el, box: el.parentElement, amp: 0.06 };
+    return { el, box: el.parentElement, amp: 0.06, cur: null };
   });
   let ticking = false;
+  // Cada mídia persegue a posição certa com suavidade (PX_SMOOTH), em vez de pular junto
+  // com a rodinha do mouse: o parallax fica fluido.
+  const PX_SMOOTH = 0.12;
   const parallax = () => {
     ticking = false;
     const vh = window.innerHeight;
-    pxItems.forEach(({ el, box, amp }) => {
+    let moving = false;
+    pxItems.forEach((it) => {
+      const { el, box, amp } = it;
       const r = box.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) return;
+      if (r.bottom < -100 || r.top > vh + 100) { it.cur = null; return; }
       const prog = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
-      const y = Math.max(-1, Math.min(1, prog)) * r.height * amp;
-      el.style.transform = `translate3d(calc(var(--mx, 0) * 1px), ${y.toFixed(1)}px, 0) scale(${1 + amp * 2 + 0.02 + (el.dataset.extraScale ? +el.dataset.extraScale : 0)})`;
+      const goal = Math.max(-1, Math.min(1, prog)) * r.height * amp;
+      it.cur = it.cur === null ? goal : it.cur + (goal - it.cur) * PX_SMOOTH;
+      if (Math.abs(goal - it.cur) > 0.15) moving = true; else it.cur = goal;
+      el.style.transform = `translate3d(calc(var(--mx, 0) * 1px), ${it.cur.toFixed(2)}px, 0) scale(${1 + amp * 2 + 0.02 + (el.dataset.extraScale ? +el.dataset.extraScale : 0)})`;
     });
+    if (moving && !ticking) { ticking = true; requestAnimationFrame(parallax); }
   };
   if (!reduce) {
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } };
@@ -639,12 +733,18 @@
   if (heroBox && !reduce) {
     const heroVids = [...heroBox.querySelectorAll("video")];
     const heroCopy = document.querySelector(".hero__copy");
-    let heroTick = false;
+    let heroTick = false, heroE = 0, heroGoal = 0;
+    // A rolagem do mouse anda "aos pulos"; o recolhimento persegue o ponto certo com suavidade
+    // (HERO_SMOOTH: 0 a 1, menor = mais macio), então o movimento fica fluido.
+    const HERO_SMOOTH = 0.14;
     const collapse = () => {
       heroTick = false;
       const h = heroBox.offsetHeight || 1;
       const p = Math.min(1, Math.max(0, window.scrollY / (h * 0.95)));
-      const e = p * p * (3 - 2 * p); // começa e termina suave
+      heroGoal = p * p * (3 - 2 * p); // começa e termina suave
+      heroE += (heroGoal - heroE) * HERO_SMOOTH;
+      if (Math.abs(heroGoal - heroE) < 0.0005) heroE = heroGoal;
+      const e = heroE;
       heroBox.style.clipPath = e > 0.001
         ? `inset(0% ${(e * HERO_CLOSE.right).toFixed(2)}% ${(e * HERO_CLOSE.bottom).toFixed(2)}% ${(e * HERO_CLOSE.left).toFixed(2)}%)`
         : "";
@@ -652,6 +752,7 @@
       // o texto do topo sobe junto, ocupando o espaço que o vídeo libera
       if (heroCopy) heroCopy.style.translate = e > 0.001 ? `0 ${(-e * h * 0.22).toFixed(1)}px` : "";
       parallax();
+      if (heroE !== heroGoal) { heroTick = true; requestAnimationFrame(collapse); }
     };
     window.addEventListener("scroll", () => { if (!heroTick) { heroTick = true; requestAnimationFrame(collapse); } }, { passive: true });
     window.addEventListener("resize", collapse);

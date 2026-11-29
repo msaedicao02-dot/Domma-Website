@@ -75,7 +75,7 @@ const ids = ["hero", "hero-pause", "hero-sound", "player",
   "colecao", "gloss", "perfumes", "depoimentos", "reviews-list", "campanha", "produtos", "contato",
   "d-glammor", "d-celina", "d-tons", "mnav", "conteudo",
   "presente", "gift-copy", "gift-note", "news-alt", "buybar",
-  "bag", "bag-list", "bag-empty", "bag-foot", "bag-coupon", "bag-coupon-input", "bag-subtotal", "bag-total", "bag-checkout", "bag-note", "buybar-txt", "buybar-btn"];
+  "gloss-loop", "gloss-track", "bag", "bag-list", "bag-empty", "bag-foot", "bag-coupon", "bag-coupon-input", "bag-subtotal", "bag-total", "bag-checkout", "bag-note", "buybar-txt", "buybar-btn"];
 let idErr = 0;
 ids.forEach((id) => { if (!html.includes(`id="${id}"`)) { idErr++; fail(`id="${id}" sumiu do HTML (o JavaScript precisa dele)`); } });
 const hooks = [
