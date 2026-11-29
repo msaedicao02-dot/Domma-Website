@@ -386,6 +386,40 @@
     updateRises();
   }
 
+  /* ---------- Lente nas fotos dos produtos ----------
+     No computador, ao passar o mouse na foto de um bloco de produto (.diptych__media com
+     data-lens="outra foto"), um círculo segue o cursor com um pequeno atraso e mostra,
+     dentro dele, a outra foto do produto. O círculo cresce ao entrar e some ao sair.
+     Tamanho: LENS_R (raio em px). Suavidade do atraso: LENS_EASE (0 a 1, menor = mais lento). */
+  const LENS_R = 95, LENS_EASE = 0.14;
+  const lensReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".diptych__media[data-lens]").forEach((box) => {
+      let lens = null, raf = 0, x = 0, y = 0, tx = 0, ty = 0, r = 0, tr = 0;
+      const make = () => {
+        lens = document.createElement("div");
+        lens.className = "lens"; lens.setAttribute("aria-hidden", "true");
+        const img = document.createElement("img");
+        img.src = box.dataset.lens; img.alt = ""; img.decoding = "async";
+        if (box.dataset.lensPos) img.style.objectPosition = box.dataset.lensPos;
+        lens.appendChild(img); box.appendChild(lens);
+      };
+      const draw = () => {
+        x += (tx - x) * (lensReduce ? 1 : LENS_EASE);
+        y += (ty - y) * (lensReduce ? 1 : LENS_EASE);
+        r += (tr - r) * (lensReduce ? 1 : 0.12);
+        lens.style.clipPath = `circle(${r.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
+        if (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3 || Math.abs(tr - r) > 0.3) raf = requestAnimationFrame(draw);
+        else { raf = 0; if (tr === 0) lens.style.clipPath = "circle(0px at 0 0)"; }
+      };
+      const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+      const pos = (e) => { const b = box.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top; };
+      box.addEventListener("mouseenter", (e) => { if (!lens) make(); pos(e); x = tx; y = ty; tr = LENS_R; kick(); });
+      box.addEventListener("mousemove", (e) => { pos(e); kick(); });
+      box.addEventListener("mouseleave", () => { tr = 0; kick(); });
+    });
+  }
+
   /* ---------- Texto digitado com a rolagem ----------
      Elementos com class="write" são "digitados" letra por letra, na ordem de leitura,
      conforme a página rola, com um cursor piscando no ponto onde a digitação está.
