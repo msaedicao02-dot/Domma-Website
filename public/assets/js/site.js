@@ -616,7 +616,7 @@
       if (r.bottom < -100 || r.top > vh + 100) return;
       const prog = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
       const y = Math.max(-1, Math.min(1, prog)) * r.height * amp;
-      el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${1 + amp * 2 + 0.02})`;
+      el.style.transform = `translate3d(calc(var(--mx, 0) * 1px), ${y.toFixed(1)}px, 0) scale(${1 + amp * 2 + 0.02 + (el.dataset.extraScale ? +el.dataset.extraScale : 0)})`;
     });
   };
   if (!reduce) {
@@ -624,6 +624,52 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     parallax();
+  }
+
+  /* ---------- Vídeo do topo: "fecha" ao rolar e acompanha o mouse ----------
+     Ao rolar a página, a moldura do vídeo do topo se recolhe: a borda de baixo sobe e as laterais
+     entram (clip-path), como uma cortina fechando, enquanto o conteúdo seguinte aparece.
+     O movimento acompanha a rolagem nos dois sentidos. No computador, o vídeo também desliza
+     levemente para o lado oposto ao mouse (HERO_MOUSE px). Fim do recolhimento: HERO_CLOSE (% de
+     cada lado: baixo, esquerda, direita). O texto do topo sobe junto (22% da altura do vídeo).
+     Com "reduzir movimento", nada disso acontece. */
+  const heroBox = document.getElementById("hero");
+  const HERO_CLOSE = { bottom: 58, left: 9, right: 3 };
+  const HERO_MOUSE = 14;
+  if (heroBox && !reduce) {
+    const heroVids = [...heroBox.querySelectorAll("video")];
+    const heroCopy = document.querySelector(".hero__copy");
+    let heroTick = false;
+    const collapse = () => {
+      heroTick = false;
+      const h = heroBox.offsetHeight || 1;
+      const p = Math.min(1, Math.max(0, window.scrollY / (h * 0.95)));
+      const e = p * p * (3 - 2 * p); // começa e termina suave
+      heroBox.style.clipPath = e > 0.001
+        ? `inset(0% ${(e * HERO_CLOSE.right).toFixed(2)}% ${(e * HERO_CLOSE.bottom).toFixed(2)}% ${(e * HERO_CLOSE.left).toFixed(2)}%)`
+        : "";
+      heroVids.forEach((v) => { v.dataset.extraScale = (e * 0.06).toFixed(3); });
+      // o texto do topo sobe junto, ocupando o espaço que o vídeo libera
+      if (heroCopy) heroCopy.style.translate = e > 0.001 ? `0 ${(-e * h * 0.22).toFixed(1)}px` : "";
+      parallax();
+    };
+    window.addEventListener("scroll", () => { if (!heroTick) { heroTick = true; requestAnimationFrame(collapse); } }, { passive: true });
+    window.addEventListener("resize", collapse);
+    collapse();
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      let mx = 0, tmx = 0, mraf = 0;
+      const glide = () => {
+        mx += (tmx - mx) * 0.08;
+        heroBox.style.setProperty("--mx", mx.toFixed(2));
+        mraf = Math.abs(tmx - mx) > 0.05 ? requestAnimationFrame(glide) : 0;
+      };
+      heroBox.addEventListener("mousemove", (e) => {
+        const b = heroBox.getBoundingClientRect();
+        tmx = -((e.clientX - b.left) / b.width - 0.5) * 2 * HERO_MOUSE;
+        if (!mraf) mraf = requestAnimationFrame(glide);
+      });
+      heroBox.addEventListener("mouseleave", () => { tmx = 0; if (!mraf) mraf = requestAnimationFrame(glide); });
+    }
   }
 
 
