@@ -1,0 +1,61 @@
+# Publica o site na HostGator sozinho, sempre que houver mudança no GitHub (branch main).
+# Envia por FTP só os arquivos da pasta public/ que mudaram, para a pasta public_html.
+#
+# Para ligar, cadastre no GitHub (repositório > Settings > Secrets and variables > Actions > New repository secret):
+#   FTP_SERVER    endereço FTP da HostGator (ex.: ftp.seudominio.com.br ou o IP do servidor)
+#   FTP_USERNAME  usuário FTP (o do cPanel ou uma conta FTP criada no cPanel)
+#   FTP_PASSWORD  senha desse usuário FTP
+#   FTP_DIR       (opcional) pasta no servidor. Padrão: public_html/
+#                 Se a conta FTP já abre dentro de public_html, use ./
+# Enquanto esses dados não existirem, esta automação não faz nada (não dá erro).
+
+name: Publicar na HostGator
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/**"
+      - ".github/workflows/publicar-hostgator.yml"
+  workflow_dispatch: {}
+
+concurrency:
+  group: publicar-hostgator
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conferir se a HostGator está configurada
+        id: cfg
+        run: |
+          if [ -n "${{ secrets.FTP_SERVER }}" ] && [ -n "${{ secrets.FTP_USERNAME }}" ] && [ -n "${{ secrets.FTP_PASSWORD }}" ]; then
+            echo "pronto=sim" >> "$GITHUB_OUTPUT"
+          else
+            echo "pronto=nao" >> "$GITHUB_OUTPUT"
+            echo "::notice::Dados de FTP da HostGator ainda não cadastrados. Nada foi enviado."
+          fi
+
+      - name: Baixar o site
+        if: steps.cfg.outputs.pronto == 'sim'
+        uses: actions/checkout@v4
+
+      - name: Verificar o site antes de publicar
+        if: steps.cfg.outputs.pronto == 'sim'
+        run: node tools/verificar-site.mjs
+
+      - name: Enviar para a HostGator
+        if: steps.cfg.outputs.pronto == 'sim'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./public/
+          server-dir: ${{ secrets.FTP_DIR || 'public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            _headers

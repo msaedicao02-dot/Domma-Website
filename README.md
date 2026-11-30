@@ -40,6 +40,7 @@ domma-site/
 ├── extras/
 │   └── fotos-sem-uso/          ← fotos que saíram do site (não vão para o ar)
 ├── .agents/rules/              ← regras que o Antigravity segue automaticamente
+├── .github/workflows/          ← publicação automática na HostGator (FTP)
 ├── netlify.toml                ← deploy pelo Git: publica a pasta public/
 ├── package.json                ← atalhos: npm run verificar / dev / pacote
 ├── .editorconfig  .gitignore
@@ -66,7 +67,8 @@ Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `publi
 3. Confira que o arquivo **`.htaccess`** foi junto (no Gerenciador de Arquivos, ative "Mostrar arquivos ocultos"). Ele cuida da página 404, do cache, da compressão e da segurança.
 4. Aponte o domínio para a HostGator (servidores DNS que a HostGator informa) e espere o **cadeado (SSL)** aparecer. Só então ligue **"Forçar redirecionamento HTTPS"** no cPanel.
 5. Troque o endereço `https://domma-website.vercel.app` pelo domínio novo nas tags `og:url`, `og:image`, `og:image:secure_url` e `twitter:image` do `index.html` (senão a imagem do link compartilhado some quando a Vercel for desligada).
-- Na HostGator **não há publicação automática pelo GitHub**: a cada alteração, envie de novo os arquivos que mudaram (ou o .zip inteiro) para `public_html`.
+- **Publicação automática (GitHub → HostGator):** o arquivo `.github/workflows/publicar-hostgator.yml` envia por FTP, sozinho, os arquivos da pasta `public/` que mudaram para `public_html` a cada alteração no GitHub (antes, roda o verificador; se der erro, não publica). Para ligar, cadastre no GitHub, em *Settings → Secrets and variables → Actions → New repository secret*: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (dados de FTP do cPanel) e, se a conta FTP já abrir dentro de `public_html`, `FTP_DIR` = `./`. Para acompanhar ou publicar na mão: aba **Actions** → *Publicar na HostGator* → *Run workflow*. Se der erro de conexão, troque `protocol: ftps` por `protocol: ftp` no arquivo.
+- Sem a automação, a cada alteração envie de novo os arquivos que mudaram (ou o .zip inteiro) para `public_html`.
 - O Vercel Analytics só funciona na Vercel; na HostGator, use o Microsoft Clarity (`LOJA.clarityId`).
 - Só desligue a Vercel depois que o site estiver abrindo certinho pelo domínio na HostGator.
 
@@ -313,6 +315,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v48-carrossel-dobras-claras | Glosses em carrossel infinito (arrastar, setas, pausa no mouse); manifesto e glosses em dobras claras; parallax e vídeo do topo mais fluidos; miniaturas de vídeo dos glosses guardadas em `extras/videos-sem-uso/` |
 | v49-revisao | Revisão: sai a seção "Em cena" (repetia produtos e fotos); saem os ícones de conta e favoritos (não funcionavam); menos glitter e menos imagens surgindo; cartões do carrossel mais curtos no celular; dados de produto para o Google |
 | v50-hostgator | Pronto para HostGator/cPanel: `.htaccess` (404, cache, compressão, segurança, tipos de arquivo); Vercel Analytics só carrega na Vercel; passo a passo da mudança no README |
+| v51-publicacao-automatica | Publicação automática GitHub → HostGator por FTP (GitHub Actions), ligada quando os dados de FTP forem cadastrados |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 
