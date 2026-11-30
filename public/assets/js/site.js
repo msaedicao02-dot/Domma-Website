@@ -34,7 +34,7 @@
       { texto: "Tem cheiro de Presença e Presença cheira a riqueza ❤️", usuario: "vitrinechelyshop", origem: "Instagram", link: "https://www.instagram.com/vitrinechelyshop/", foto: "assets/img/depo-vitrinechelyshop.jpg", produto: "Glam'mor Intense", nota: 5 },
       { texto: "O melhor cheiro da vida. Uma fragrância única é Sofisticada. E o melhor é a fixação.", usuario: "taniamaiararod", origem: "Instagram", link: "https://www.instagram.com/taniamaiararod/", foto: "assets/img/depo-taniamaiararod.jpg", produto: "Glam'mor Intense", nota: 5 }
     ],
-    vercelAnalytics: true   // ligue "Web Analytics" no painel da Vercel para ver as visitas
+    vercelAnalytics: true   // só funciona hospedado na Vercel (endereço .vercel.app ou domínio ligado a ela)
   };
 
   // Para onde vai um clique em "Comprar": link do produto > WhatsApp com mensagem > Instagram.
@@ -372,7 +372,8 @@
   /* ---------- Medição de visitas ----------
      Vercel Web Analytics (ligar no painel da Vercel) e Microsoft Clarity (mapa de rolagem e cliques). */
   const isLive = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  if (isLive && LOJA.vercelAnalytics && !/netlify/.test(location.hostname)) {
+  // Só carrega na Vercel: em outra hospedagem (HostGator, Netlify) esse endereço não existe.
+  if (isLive && LOJA.vercelAnalytics && /\.vercel\.app$/.test(location.hostname)) {
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     const va = document.createElement("script"); va.defer = true; va.src = "/_vercel/insights/script.js"; document.head.appendChild(va);
   }

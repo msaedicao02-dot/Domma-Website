@@ -21,6 +21,7 @@ domma-site/
 │   ├── apple-touch-icon.png    ← ícone ao salvar no celular
 │   ├── robots.txt              ← instruções para o Google
 │   ├── _headers                ← cache e segurança no Netlify
+│   ├── .htaccess               ← cache, segurança e página 404 na HostGator (Apache/cPanel)
 │   └── assets/
 │       ├── css/
 │       │   ├── tokens.css      ← cores, fontes, tamanhos, espaços (NÃO escreva valores soltos fora daqui)
@@ -58,6 +59,16 @@ domma-site/
 
 ### Opção B — Pelo Git (automático)
 Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `public/` e roda o verificador antes: se houver erro, o deploy é cancelado e o site no ar continua o anterior.
+
+### Opção C — HostGator (ou outra hospedagem com cPanel)
+1. No cPanel, abra o **Gerenciador de Arquivos** e entre na pasta **`public_html`** (se o domínio for adicional, na pasta dele).
+2. Envie o **`domma-site-publicar.zip`** (conteúdo da pasta `public/`), clique nele e escolha **Extrair**. O `index.html` precisa ficar direto dentro de `public_html`, não numa subpasta. Depois apague o .zip.
+3. Confira que o arquivo **`.htaccess`** foi junto (no Gerenciador de Arquivos, ative "Mostrar arquivos ocultos"). Ele cuida da página 404, do cache, da compressão e da segurança.
+4. Aponte o domínio para a HostGator (servidores DNS que a HostGator informa) e espere o **cadeado (SSL)** aparecer. Só então ligue **"Forçar redirecionamento HTTPS"** no cPanel.
+5. Troque o endereço `https://domma-website.vercel.app` pelo domínio novo nas tags `og:url`, `og:image`, `og:image:secure_url` e `twitter:image` do `index.html` (senão a imagem do link compartilhado some quando a Vercel for desligada).
+- Na HostGator **não há publicação automática pelo GitHub**: a cada alteração, envie de novo os arquivos que mudaram (ou o .zip inteiro) para `public_html`.
+- O Vercel Analytics só funciona na Vercel; na HostGator, use o Microsoft Clarity (`LOJA.clarityId`).
+- Só desligue a Vercel depois que o site estiver abrindo certinho pelo domínio na HostGator.
 
 ### Na primeira publicação
 - **Newsletter:** em *Site configuration → Forms*, clique em **Enable form detection** e publique de novo. As inscrições aparecem em *Forms → newsletter*.
@@ -301,6 +312,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v47-topo-fecha | Vídeo do topo se recolhe como cortina ao rolar (texto sobe junto) e desliza levemente com o mouse |
 | v48-carrossel-dobras-claras | Glosses em carrossel infinito (arrastar, setas, pausa no mouse); manifesto e glosses em dobras claras; parallax e vídeo do topo mais fluidos; miniaturas de vídeo dos glosses guardadas em `extras/videos-sem-uso/` |
 | v49-revisao | Revisão: sai a seção "Em cena" (repetia produtos e fotos); saem os ícones de conta e favoritos (não funcionavam); menos glitter e menos imagens surgindo; cartões do carrossel mais curtos no celular; dados de produto para o Google |
+| v50-hostgator | Pronto para HostGator/cPanel: `.htaccess` (404, cache, compressão, segurança, tipos de arquivo); Vercel Analytics só carrega na Vercel; passo a passo da mudança no README |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 

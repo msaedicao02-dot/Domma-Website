@@ -1,0 +1,56 @@
+# =====================================================================
+# DOMMA — configuração do servidor para hospedagem Apache (HostGator / cPanel)
+# Vai junto com os arquivos do site, dentro da pasta public_html.
+# (Na Vercel e no Netlify este arquivo é ignorado: lá valem o _headers / painel.)
+# =====================================================================
+
+# Página inicial e página de erro
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Não listar o conteúdo das pastas
+Options -Indexes
+
+# Tipos de arquivo usados no site (vídeos, logo SVG, fonte)
+AddType video/mp4 .mp4
+AddType image/svg+xml .svg
+AddType font/woff .woff
+AddType font/ttf .ttf
+AddDefaultCharset UTF-8
+
+# Segurança (as mesmas regras que o site tinha no _headers)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Cache: páginas sempre atualizadas; fotos, vídeos, CSS, JS e fontes por 7 dias.
+# Se trocar um arquivo mantendo o mesmo nome, quem já visitou pode ver o antigo por até 7 dias.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 7 days"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(jpg|jpeg|png|svg|webp|mp4|css|js|woff|ttf)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+# Compressão (deixa HTML, CSS, JS e SVG mais leves no carregamento)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript image/svg+xml application/json
+</IfModule>
+
+# Arquivos que não devem ser abertos pelo navegador
+<FilesMatch "^(_headers|\.htaccess)$">
+  Require all denied
+</FilesMatch>
+
+# HTTPS: NÃO forçar aqui. Depois que o cadeado (SSL) aparecer no domínio, ligue
+# "Forçar redirecionamento HTTPS" no cPanel (Domínios). Assim não há risco de o site sair do ar.
