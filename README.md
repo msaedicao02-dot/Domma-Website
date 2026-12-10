@@ -70,7 +70,7 @@ Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `publi
    - **`.htaccess` do servidor:** é diferente do `public/.htaccess` deste projeto (tem regras do WordPress e da HostGator). No topo dele foi acrescentado o bloco "Endereço único DOMMA", que manda `http://` e `www.` para `https://universodomma.com.br`. **Não substitua o `.htaccess` do servidor pelo do projeto**; a publicação automática não envia o `.htaccess`. Cópia do original: `.htaccess.bak-20261210`.
 5. **Feito:** as tags `og:url`, `og:image`, `og:image:secure_url`, `twitter:image` e o `canonical` do `index.html` já usam `https://universodomma.com.br`. O `robots.txt` aponta para o `sitemap.xml`.
 - **Publicação automática (GitHub → HostGator):** o arquivo `.github/workflows/publicar-hostgator.yml` envia por FTP, sozinho, os arquivos da pasta `public/` que mudaram para a pasta `universodomma.com.br` do servidor a cada alteração no GitHub (antes, roda o verificador; se der erro, não publica). Para ligar, cadastre no GitHub, em *Settings → Secrets and variables → Actions → New repository secret*: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (dados de FTP do cPanel) e, se a conta FTP já abrir dentro da pasta do domínio, `FTP_DIR` = `./`. O `.htaccess` não é enviado (o do servidor é diferente, veja acima). Para acompanhar ou publicar na mão: aba **Actions** → *Publicar na HostGator* → *Run workflow*. Se der erro de conexão, troque `protocol: ftps` por `protocol: ftp` no arquivo.
-- **Versão do CSS e do JS:** no `index.html`, o `site.css` e o `site.js` são chamados com `?v=55`. Sempre que mudar um deles, aumente esse número (56, 57…) nos dois lugares: assim quem já visitou o site recebe o arquivo novo na hora (o servidor guarda CSS e JS no navegador por até 1 mês).
+- **Versão do CSS e do JS:** no `index.html`, o `site.css` e o `site.js` são chamados com `?v=56`. Sempre que mudar um deles, aumente esse número (57, 58…) nos dois lugares: assim quem já visitou o site recebe o arquivo novo na hora (o servidor guarda CSS e JS no navegador por até 1 mês).
 - Sem a automação, a cada alteração envie de novo os arquivos que mudaram (ou o .zip inteiro) para a pasta `universodomma.com.br` (sem trocar o `.htaccess` do servidor).
 - O Vercel Analytics só funciona na Vercel; na HostGator, use o Microsoft Clarity (`LOJA.clarityId`).
 - Só desligue a Vercel depois que o site estiver abrindo certinho pelo domínio na HostGator.
@@ -92,7 +92,7 @@ Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `publi
 | 4 | Título | `.hero__copy` | "Beleza que revela sua presença" + texto + "Comprar agora" e "Conheça os perfumes" + aviso do presente |
 | 5 | Conheça | `.triptych` | 3 cards, um por produto (Glam'mor Intense, Celina, Três tons de gloss), com capa que cresce ao passar o mouse e abre uma janela no centro com a apresentação completa, preço e Comprar: `#d-glammor`, `#d-celina`, `#d-tons` |
 | 6 | Manifesto (dobra clara) | `.fold-light` > `.manifesto` | Parágrafo centralizado em fundo marfim, digitado com a rolagem |
-| 8 | Perfumes | `#perfumes` | Glam'mor Intense (com vídeo de fundo desfocado), Celina e Body Splash Glam'mor Intense (frasco sobre fundo vinho; a lente mostra o frasco no fundo claro), cada um com preço e Adicionar à sacola; frase |
+| 8 | Perfumes | `#perfumes` | Glam'mor Intense (com vídeo de fundo desfocado), Celina e Body Splash Glam'mor Intense (foto do frasco entre peônias, `bodysplash-flores.jpg`; a lente mostra o frasco no fundo claro), cada um com preço e Adicionar à sacola; frase |
 | 9 | Glosses (dobra clara) | `#gloss` | Fundo marfim. **Carrossel infinito** com os 3 glosses (Berry, Chocolate, Prisma): os cartões andam sozinhos em loop, param com o mouse em cima, podem ser arrastados ou deslizados, setas passam um a um; cada cartão tem foto (troca para a foto da modelo ao passar o mouse), descrição, preço, Adicionar à sacola e Filme; frase no fim |
 | 10b | Depoimentos | `#depoimentos` | Cartões com estrelas, texto, nome e produto, vindos de `LOJA.depoimentos`. Enquanto a lista estiver vazia, mostra um convite "Enviar meu depoimento" (WhatsApp ou Instagram) |
 | 11 | Todos os produtos | `#produtos` | Grade em fundo marfim, gerada pelo `site.js`, com preço e botão Comprar (foto troca ao passar o mouse) |
@@ -241,7 +241,7 @@ O verificador confere tudo isso automaticamente, além de todos os links interno
 
 - Slogan: **Beleza que revela sua presença.** (tirado do filme narrado)
 - Gloss Labial **01 Berry**, **02 Chocolate**, **03 Prisma**: 5,5 g cada (na caixa do 01 está escrito "01 Vermelho")
-- **Body Splash Glam'mor Intense**: 200 ml, spray, rótulo vinho com monograma DOMMA (fotos: `bodysplash-frasco.jpg` no fundo claro e `bodysplash-escuro.jpg` no fundo vinho)
+- **Body Splash Glam'mor Intense**: 200 ml, spray, rótulo vinho com monograma DOMMA (fotos: `loja-bodysplash.jpg` na loja, `bodysplash-flores.jpg` com peônias e `bodysplash-frasco.jpg` na lente)
 - **Glam'mor Intense** (grafia com apóstrofo): Eau de Parfum, **100 ml**
 - **Celina**: Eau de Parfum, **75 ml** (não 100 ml). Atenção: nas fotos `celina-modelo-1/2` o frasco diz "Desodorante Colônia 100ML"
 - Textos dos produtos foram escritos só com o que aparece nas fotos. **Não há notas olfativas, benefícios nem preços inventados.**
@@ -328,6 +328,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v53-kits | Janela "Escolha seu kit" (unidade ou kits de 3, 5 e 12) — **desfeita na v54** a pedido |
 | v54-precos-body-splash | Volta a compra direta (sem kits); preços reais: Glam'mor R$ 149,90, Celina R$ 139,90, glosses R$ 129,90; novo produto **Body Splash Glam'mor Intense** 200 ml (R$ 89,90) na seção Perfumes e na grade; foto do 01 Berry com a caixa na grade; `?v=54` no CSS e JS |
 | v55-fotos-loja | Grade "Conheça todos os produtos" com as fotos oficiais dos 6 produtos no fundo marfim (`loja-*.jpg`); fotos com modelo continuam ao passar o mouse; `?v=55` |
+| v56-bodysplash-flores | Foto do Body Splash entre peônias no bloco da seção Perfumes e ao passar o mouse na loja |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 
