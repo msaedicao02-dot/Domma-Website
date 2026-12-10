@@ -35,7 +35,7 @@ const js = read(pub, "assets/js/site.js");
 // 1. Arquivos referenciados (caminhos relativos a public/)
 const refs = new Set();
 for (const src of [html, page404, css, js]) {
-  for (const m of src.matchAll(/["'(,]((?:assets\/)[^"')\s,]+)/g)) refs.add(m[1]);
+  for (const m of src.matchAll(/["'(,]((?:assets\/)[^"')\s,]+)/g)) refs.add(m[1].replace(/[?#].*$/, "")); // ignora ?v=53 (versão)
 }
 const missing = [...refs].filter((r) => !existsSync(join(pub, r)));
 missing.forEach((r) => fail(`arquivo citado não existe: public/${r}`));
