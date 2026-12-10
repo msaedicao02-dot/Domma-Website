@@ -99,6 +99,7 @@ Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `publi
 | 12b | Contato | `#contato` | WhatsApp, Seja afiliada, Novidades (newsletter ou Instagram) |
 | 13 | Faixa final | `.breadcrumb` (último item do `<main>`) | "DOMMA • Beleza e perfumaria": no fim é a única coisa visível acima do rodapé |
 | 14 | Rodapé | `<footer>` | Ocupa a tela menos a faixa; revelado como cortina |
+| — | Escolha seu kit | `#kit` | Janela aberta por qualquer "Adicionar à sacola": foto, 1 unidade ou kits de 3, 5 e 12 com economia, Multiplicar kits, total e Adicionar à sacola |
 | — | Sacola | `#bag` | Painel lateral aberto pelo ícone da sacola (com o número de itens) ou ao adicionar um produto: quantidade, remover, cupom, subtotal, total e **Finalizar pedido** |
 | — | Barra de compra | `#buybar` | Só no celular: "DOMMA a partir de R$…" + Comprar, fixa embaixo depois do vídeo do topo; some na grade, no presente, no contato e no fim |
 | — | Player | `#player` | Janela que abre os filmes dos produtos |
@@ -112,11 +113,12 @@ Todos os caminhos abaixo são dentro de `public/`.
 ### Textos
 Edite direto no `index.html`. Títulos grandes ficam em caixa alta automaticamente (não digite em maiúsculas).
 
-### Loja: preços, links de compra, WhatsApp, cupom (tudo num lugar só)
+### Loja: preços, kits, links de compra, WhatsApp, cupom (tudo num lugar só)
 No topo do `assets/js/site.js`, no bloco **`LOJA`**:
 ```js
 produtos: {
-  glammor: { nome: "Glam'mor Intense", preco: "R$ 179,90", link: "" },
+  celina: { nome: "Celina", preco: "R$ 139,90", link: "", destaque: 3,
+            kits: [{ un: 3, preco: "R$ 299,90" }, { un: 5, preco: "R$ 449,90" }, { un: 12, preco: "R$ 997,90" }] },
   ...
 },
 whatsapp: "",        // só números: "5511999999999"
@@ -126,10 +128,13 @@ newsletterUrl: "",   // endereço do serviço de e-mail (ex.: Formspree)
 depoimentos: [],     // depoimentos reais de clientes (veja abaixo)
 clarityId: "",       // Microsoft Clarity (mapa de rolagem)
 ```
+- `preco` = preço de **1 unidade**. `kits` = kits com desconto: `un` = quantas unidades, `preco` = preço do **kit inteiro**. `destaque` = kit que já vem marcado. A economia em R$ e em %, e o preço de cada unidade, são calculados sozinhos. Para tirar os kits de um produto, apague o `kits`; para mudar os tamanhos (ex.: 2, 4, 6), é só trocar os `un`.
+- **Janela "Escolha seu kit" (`#kit`):** todo botão **Adicionar à sacola** abre essa janela, com a foto do produto, as opções (1 unidade e os kits, com preço, preço de cada e "Economize R$ X · −Y%"), **Multiplicar kits** (ex.: 2 kits de 3 = 6 unidades), o total com a economia e o botão Adicionar à sacola com o valor. O selo redondo na foto mostra o desconto do kit escolhido.
+- **Preços:** Celina e os kits do Celina vieram da tela de referência enviada (loja da Velmora) (R$ 139,90 · 3 por R$ 299,90 · 5 por R$ 449,90 · 12 por R$ 997,90). Os do Glam'mor Intense e dos glosses (e os kits deles) ainda são fictícios.
 - **Os preços e o cupom de hoje são FICTÍCIOS.** Troque antes de divulgar e crie o cupom de verdade na sua loja/checkout.
 - O preço aparece sozinho no bloco do produto, na grade e na barra do celular ("a partir de" = o menor preço).
-- **Sacola:** todo botão **Adicionar à sacola** (`data-add="glammor"`, `celina`, `berry`, `chocolate`, `prisma`) coloca o produto na sacola e abre o painel lateral. Lá a cliente muda a quantidade, remove, aplica o cupom (`LOJA.cupom.codigo`, com `desconto` em %) e vê o total. A sacola fica salva no navegador dela (volta igual se ela fechar e abrir o site). No celular, com produtos na sacola, a barra de baixo vira "Sacola · N itens · total" + **Ver sacola**.
-- **Finalizar pedido:** abre o **WhatsApp** (`LOJA.whatsapp`) com o pedido já escrito (produtos, quantidades, cupom, total) pedindo frete e formas de pagamento. **Sem número de WhatsApp**, o site copia o pedido e abre o direct do Instagram (@dommaoficiall) para a cliente colar e enviar. O pagamento e o frete são combinados no atendimento até a DOMMA ter uma loja com checkout (Nuvemshop, Shopify etc.); quando tiver, o botão Finalizar pode levar direto ao checkout dela.
+- **Sacola:** todo botão **Adicionar à sacola** (`data-add="glammor"`, `celina`, `berry`, `chocolate`, `prisma`) abre a janela do kit; de lá o produto vai para a sacola e o painel lateral abre. Cada kit é uma linha ("Kit 3 un. · Celina", com o preço de cada unidade e a economia), e o + e − mudam o número de kits. O número no ícone da sacola conta **unidades**. A sacola mostra "Você economizou nos kits". Lá a cliente muda a quantidade, remove, aplica o cupom (`LOJA.cupom.codigo`, com `desconto` em %) e vê o total. A sacola fica salva no navegador dela (volta igual se ela fechar e abrir o site). No celular, com produtos na sacola, a barra de baixo vira "Sacola · N itens · total" + **Ver sacola**.
+- **Finalizar pedido:** abre o **WhatsApp** (`LOJA.whatsapp`) com o pedido já escrito (produtos, kits e unidades, cupom, total) pedindo frete e formas de pagamento. **Sem número de WhatsApp**, o site copia o pedido e abre o direct do Instagram (@dommaoficiall) para a cliente colar e enviar. O pagamento e o frete são combinados no atendimento até a DOMMA ter uma loja com checkout (Nuvemshop, Shopify etc.); quando tiver, o botão Finalizar pode levar direto ao checkout dela.
 - Nos blocos de produto, cada botão tem `data-add="glammor"` (ou `celina`, `berry`, `chocolate`, `prisma`) e o preço fica em `<p class="diptych__price" data-price="...">`. Produto novo: acrescente no `LOJA.produtos` e na lista `products` logo abaixo (com a mesma `key`).
 
 ### Dados de produto para o Google
@@ -197,9 +202,9 @@ O formulário envia para `LOJA.newsletterUrl` (ex.: um formulário do Formspree,
 
 ## 5. O que o JavaScript precisa (NÃO renomear nem apagar)
 
-**IDs:** `hero`, `hero-pause`, `hero-sound`, `player`, `grid`, `newsletter`, `form-note`, `subnav-select`, `colecao`, `gloss`, `perfumes`, `depoimentos`, `reviews-list`, `campanha`, `produtos`, `contato`, `d-glammor`, `d-celina`, `d-tons`, `mnav`, `conteudo`, `presente`, `gift-copy`, `gift-note`, `news-alt`, `gloss-loop`, `gloss-track`, `buybar`, `buybar-txt`, `buybar-btn`, `bag`, `bag-list`, `bag-empty`, `bag-foot`, `bag-coupon`, `bag-coupon-input`, `bag-subtotal`, `bag-total`, `bag-checkout`, `bag-note`.
+**IDs:** `hero`, `hero-pause`, `hero-sound`, `player`, `grid`, `newsletter`, `form-note`, `subnav-select`, `colecao`, `gloss`, `perfumes`, `depoimentos`, `reviews-list`, `campanha`, `produtos`, `contato`, `d-glammor`, `d-celina`, `d-tons`, `mnav`, `conteudo`, `presente`, `gift-copy`, `gift-note`, `news-alt`, `gloss-loop`, `gloss-track`, `buybar`, `buybar-txt`, `buybar-btn`, `bag`, `bag-list`, `bag-empty`, `bag-foot`, `bag-coupon`, `bag-coupon-input`, `bag-subtotal`, `bag-total`, `bag-checkout`, `bag-note`, `bag-kitsave-row`, `bag-kitsave`, `kit`, `kit-img`, `kit-badge`, `kit-badge-pct`, `kit-t`, `kit-desc`, `kit-options`, `kit-mult`, `kit-mult-s`, `kit-total`, `kit-save`, `kit-buy`, `kit-buy-price`.
 
-**Classes e atributos:** `.chapter` + `data-i`, `data-drawer`, `data-close`, `data-mnav-open`, `.vthumb` (+ `.vthumb__fill`, `.vthumb__glow`), `data-film`, `video.autoloop`,  `.subnav`, `.subnav__item`, `.glitter`, `.reveal`, `.hero__media video`, `.diptych__media img`, `.triptych__media img`, `.wide video` (parallax); `data-add`, `data-bag-open`, `data-bag-close`, `data-price`, `data-from`, `data-whats`, `data-afiliada`, `data-cupom`, `data-cupom-titulo` (preenchidos pelo `LOJA`).
+**Classes e atributos:** `.chapter` + `data-i`, `data-drawer`, `data-close`, `data-mnav-open`, `.vthumb` (+ `.vthumb__fill`, `.vthumb__glow`), `data-film`, `video.autoloop`,  `.subnav`, `.subnav__item`, `.glitter`, `.reveal`, `.hero__media video`, `.diptych__media img`, `.triptych__media img`, `.wide video` (parallax); `data-add`, `data-bag-open`, `data-bag-close`, `data-kit-close`, `data-mult`, `data-price`, `data-from`, `data-whats`, `data-afiliada`, `data-cupom`, `data-cupom-titulo` (preenchidos pelo `LOJA`).
 
 O verificador confere tudo isso automaticamente, além de todos os links internos `#secao`.
 
@@ -245,7 +250,7 @@ O verificador confere tudo isso automaticamente, além de todos os links interno
 
 ## 8. Pendências antes de divulgar
 
-- [ ] **Preços reais** dos 5 produtos (hoje são fictícios, no `LOJA` do `site.js`) e depois `LOJA.precosReais: true`
+- [ ] **Preços reais** do Glam'mor Intense e dos glosses, e dos kits deles (hoje são fictícios, no `LOJA` do `site.js`; os do Celina já são os da loja) e depois `LOJA.precosReais: true`
 - [ ] **Número do WhatsApp** da DOMMA em `LOJA.whatsapp`: é para onde vão os pedidos da sacola (sem ele, o pedido vai pelo direct do Instagram)
 - [ ] Loja com checkout (pagamento e frete automáticos), quando a DOMMA tiver
 - [ ] **Cupom de verdade** criado no checkout (hoje `BEMVINDA10` é fictício)
@@ -320,6 +325,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v50-hostgator | Pronto para HostGator/cPanel: `.htaccess` (404, cache, compressão, segurança, tipos de arquivo); Vercel Analytics só carrega na Vercel; passo a passo da mudança no README |
 | v51-publicacao-automatica | Publicação automática GitHub → HostGator por FTP (GitHub Actions), ligada quando os dados de FTP forem cadastrados |
 | v52-dominio | Domínio universodomma.com.br: prévia de compartilhamento, `canonical`, `sitemap.xml`, `robots.txt`; redirecionamento de http e www para https://universodomma.com.br (no `.htaccess` do servidor); publicação automática aponta para a pasta `universodomma.com.br` e não envia o `.htaccess` |
+| v53-kits | Janela "Escolha seu kit" ao adicionar à sacola: 1 unidade ou kits de 3, 5 e 12 com economia calculada, Multiplicar kits, total; sacola com kits e economia; preços do Celina e dos kits iguais aos da loja (R$ 139,90) |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 
