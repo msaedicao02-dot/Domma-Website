@@ -65,7 +65,7 @@
   /* ---------- Produtos da grade (nome, descrição, foto) ---------- */
   const products = [
     // key = produto no LOJA (preço e link); img = foto da loja (produto no fundo marfim, quadrada); hover = foto ao passar o mouse
-    { key: "glammor", desc: "Eau de Parfum · 100 ml", img: "assets/img/loja-glammor.jpg", pos: "50% 50%", hover: "assets/img/modelo-glammor-spray.jpg", hpos: "45% 35%" },
+    { key: "glammor", desc: "Eau de Parfum · 100 ml", img: "assets/img/loja-glammor.jpg", pos: "50% 50%", hover: "assets/img/modelo-glammor-cortina.jpg", hpos: "45% 35%" },
     { key: "celina", desc: "Eau de Parfum · 75 ml", img: "assets/img/loja-celina.jpg", pos: "50% 50%", hover: "assets/img/celina-modelo-1.jpg", hpos: "50% 28%" },
     { key: "bodysplash", desc: "Body Splash · 200 ml", img: "assets/img/loja-bodysplash.jpg", pos: "50% 50%", hover: "assets/img/bodysplash-flores.jpg", hpos: "50% 55%" },
     { key: "berry", desc: "Vermelho · 5,5 g", img: "assets/img/loja-gloss-berry.jpg", pos: "50% 50%", hover: "assets/img/modelo-gloss-berry.jpg", hpos: "50% 40%" },
