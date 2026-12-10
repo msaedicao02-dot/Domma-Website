@@ -8,18 +8,25 @@
     // Mude para true quando os preços forem os REAIS: aí o Google passa a receber os preços
     // (dados de produto para a busca). Enquanto false, o Google recebe os produtos sem preço.
     precosReais: true,
-    // link = página de pagamento do produto (checkout HEST, 1 unidade). Vazio = usa o WhatsApp ou o Instagram.
+    // preco = preço de 1 unidade; link = página de pagamento HEST de 1 unidade.
+    // kits = as outras quantidades da janela "Escolha a quantidade": un = unidades, preco = preço total,
+    //   link = página de pagamento HEST daquela quantidade. A economia (R$ e %) e o preço de cada unidade
+    //   são calculados sozinhos a partir do preço de 1 unidade. destaque = quantidade que já vem marcada.
+    //   Links do relatório de produtos da HEST (vendedor VELMORA, "Produto Viral").
     produtos: {
-      glammor:   { nome: "Glam'mor Intense",          preco: "R$ 149,90", link: "https://pay.hest.com.br/58bfdf09-c500-4b82-8f04-abbce9e6a6d2" },
-      celina:    { nome: "Celina",                    preco: "R$ 139,90", link: "https://pay.hest.com.br/dcb4f724-7eb9-4aa6-922d-fa28af9885bd" },
-      bodysplash: { nome: "Body Splash Glam'mor Intense", preco: "R$ 89,90", link: "https://pay.hest.com.br/2ee869f4-1123-4ccf-b580-60bac845a4c3" },
-      berry:     { nome: "Gloss Labial 01 Berry",     preco: "R$ 129,90", link: "https://pay.hest.com.br/cb48c489-0849-408a-9ff2-b4716a6aceda" },
-      chocolate: { nome: "Gloss Labial 02 Chocolate", preco: "R$ 129,90", link: "https://pay.hest.com.br/818c6505-c4cd-4934-8c0d-ceabeee95f15" },
-      prisma:    { nome: "Gloss Labial 03 Prisma",    preco: "R$ 129,90", link: "https://pay.hest.com.br/a87f9c2d-ae4f-4050-a97d-5dbee640b265" }
+      glammor: { nome: "Glam'mor Intense", preco: "R$ 149,90", link: "https://pay.hest.com.br/58bfdf09-c500-4b82-8f04-abbce9e6a6d2", destaque: 3,
+        kits: [{ un: 3, preco: "R$ 309,90", link: "https://pay.hest.com.br/7afc447e-9a2d-489f-ba52-8d1e660fbedb" }, { un: 5, preco: "R$ 449,90", link: "https://pay.hest.com.br/d1c93065-5f90-42f8-ab02-6120fd05b19c" }, { un: 12, preco: "R$ 1.009,90", link: "https://pay.hest.com.br/54d65790-2d42-4d01-8a01-aad1d5efd92f" }] },
+      celina: { nome: "Celina", preco: "R$ 139,90", link: "https://pay.hest.com.br/dcb4f724-7eb9-4aa6-922d-fa28af9885bd", destaque: 3,
+        kits: [{ un: 3, preco: "R$ 299,90", link: "https://pay.hest.com.br/135c9173-658d-41f6-9fdc-c7be1ec1b009" }, { un: 5, preco: "R$ 449,90", link: "https://pay.hest.com.br/d72aae2a-8575-4434-b0c3-a68b97ed866c" }, { un: 12, preco: "R$ 997,90", link: "https://pay.hest.com.br/222ca1ef-1633-4922-b4eb-371f19bed1c1" }] },
+      bodysplash: { nome: "Body Splash Glam'mor Intense", preco: "R$ 89,90", link: "https://pay.hest.com.br/2ee869f4-1123-4ccf-b580-60bac845a4c3", destaque: 3,
+        kits: [{ un: 3, preco: "R$ 239,70", link: "https://pay.hest.com.br/8d556ef0-1d30-40da-a9b6-b8551598b658" }, { un: 5, preco: "R$ 349,90", link: "https://pay.hest.com.br/5dddeeb4-b8fb-4277-ba8d-d2c9e712ec3c" }, { un: 12, preco: "R$ 457,00", link: "https://pay.hest.com.br/9daeae70-0c96-47ef-9c59-abb6202bc9ef" }] },
+      berry: { nome: "Gloss Labial 01 Berry", preco: "R$ 129,90", link: "https://pay.hest.com.br/cb48c489-0849-408a-9ff2-b4716a6aceda", destaque: 3,
+        kits: [{ un: 3, preco: "R$ 259,90", link: "https://pay.hest.com.br/6e967696-8579-4a9e-bcd0-9f3ce91dd441" }, { un: 5, preco: "R$ 397,90", link: "https://pay.hest.com.br/04fa0393-a133-4320-98ff-125df69bcadf" }, { un: 12, preco: "R$ 859,90", link: "https://pay.hest.com.br/2886aecd-178d-410d-97c4-e06e80bdfe80" }] },
+      chocolate: { nome: "Gloss Labial 02 Chocolate", preco: "R$ 129,90", link: "https://pay.hest.com.br/818c6505-c4cd-4934-8c0d-ceabeee95f15", destaque: 3,
+        kits: [{ un: 3, preco: "R$ 259,90", link: "https://pay.hest.com.br/e270f152-99cc-487a-a19b-620490acefc5" }, { un: 5, preco: "R$ 397,90", link: "https://pay.hest.com.br/d68ef465-3da1-4784-a259-df171a27044d" }, { un: 12, preco: "R$ 859,90", link: "https://pay.hest.com.br/65d1c7e9-667d-4838-a2a3-7bd0bd26cbe4" }] },
+      prisma: { nome: "Gloss Labial 03 Prisma", preco: "R$ 129,90", link: "https://pay.hest.com.br/a87f9c2d-ae4f-4050-a97d-5dbee640b265", destaque: 3,
+        kits: [{ un: 3, preco: "R$ 259,90", link: "https://pay.hest.com.br/70cbb036-9136-4fe4-86cd-172dbe8c485b" }, { un: 5, preco: "R$ 397,90", link: "https://pay.hest.com.br/90bcbd5e-960c-4de1-8e09-2e120abf71e0" }, { un: 12, preco: "R$ 859,90", link: "https://pay.hest.com.br/46c0bc70-baf2-47e9-b875-6f46584ec66b" }] }
     },
-    // sacola: false = cada botão "Comprar" leva direto ao pagamento do produto (link acima) e a sacola fica escondida.
-    //         true  = volta a sacola (Adicionar à sacola → Finalizar pedido pelo WhatsApp/Instagram).
-    sacola: false,
     whatsapp: "",           // só números, com 55 e DDD. Ex.: "5511999999999"
     instagram: "https://www.instagram.com/dommaoficiall/",
     afiliada: "",           // link da página/formulário para afiliadas
@@ -181,75 +188,100 @@
     paint();
   }
 
-  /* ---------- Sacola ----------
-     Botões com data-add="chave" (chave do LOJA.produtos) colocam o produto na sacola.
-     A sacola fica salva no navegador da cliente (localStorage) e abre num painel lateral.
-     Finalizar pedido: WhatsApp (LOJA.whatsapp) com o pedido escrito; sem WhatsApp, o pedido
-     é copiado e abre o direct do Instagram para a cliente colar e enviar.
-     Frete e pagamento são combinados no atendimento (até a DOMMA ter uma loja com checkout). */
+  /* ---------- Sacola e janela "Escolha a quantidade" ----------
+     Botões com data-add="chave" (chave do LOJA.produtos) abrem a janela #kit: a cliente escolhe a
+     quantidade (1 unidade ou as quantidades de LOJA.produtos[chave].kits, com a economia de cada uma)
+     e coloca na sacola. Na sacola fica UMA linha por produto, com a quantidade escolhida (dá para trocar
+     ali mesmo). Cada produto + quantidade tem a sua página de pagamento na HEST (link no LOJA):
+     com 1 produto na sacola, "Finalizar compra" abre o pagamento dele; com 2 ou mais, a sacola mostra
+     um botão "Pagar" para cada produto (a HEST cobra cada link separadamente).
+     A sacola fica salva no navegador da cliente (localStorage). */
   const BAG_KEY = "domma-sacola";
   const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-  const priceOf = (key) => toNumber(LOJA.produtos[key].preco);
+  const cents = (n) => Math.round(n * 100) / 100;
+  const unLabel = (un) => (un === 1 ? "1 unidade" : `${un} unidades`);
+  // Opções de compra de um produto: 1 unidade + quantidades do LOJA, com economia e link de pagamento
+  const kitsOf = (key) => {
+    const p = LOJA.produtos[key];
+    const base = toNumber(p.preco);
+    const list = [{ un: 1, price: base, link: p.link || "" }]
+      .concat((p.kits || []).filter((k) => k.un > 1).map((k) => ({ un: k.un | 0, price: toNumber(k.preco), link: k.link || "" })));
+    return list.map((k) => {
+      const full = cents(base * k.un);
+      const save = cents(full - k.price);
+      return { ...k, full, save: save > 0 ? save : 0, pct: save > 0 ? Math.round((save / full) * 100) : 0, each: cents(k.price / k.un) };
+    });
+  };
+  const lineOf = (key, un) => {
+    if (!LOJA.produtos[key]) return null;
+    const kit = kitsOf(key).find((k) => k.un === Number(un));
+    return kit ? { key, ...kit } : null;
+  };
+  const payUrl = (l) => l.link || buyUrl(l.key);
   const store = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navegador sem armazenamento */ } }
   };
-  // Sem sacola: botões viram "Comprar" (pagamento direto) e tudo da sacola some da página
-  if (!LOJA.sacola) {
-    document.querySelectorAll("[data-add]").forEach((b) => {
-      const label = [...b.childNodes].reverse().find((n) => n.nodeType === 3 && n.textContent.trim());
-      if (label) label.textContent = " Comprar";
-      const p = LOJA.produtos[b.dataset.add];
-      if (p) b.setAttribute("aria-label", `Comprar ${p.nome}`);
-    });
-    document.querySelectorAll(".bag-btn").forEach((b) => { b.hidden = true; });
-  }
-  const saved = (LOJA.sacola && store.get(BAG_KEY)) || {};
-  const bagState = { items: {}, cupom: "" };
-  Object.entries(saved.items || {}).forEach(([k, q]) => { if (LOJA.produtos[k] && q > 0) bagState.items[k] = Math.min(20, q | 0); });
-  if (saved.cupom === LOJA.cupom.codigo) bagState.cupom = saved.cupom;
+  const saved = store.get(BAG_KEY) || {};
+  const bagState = { items: {} }; // { chave: quantidade de unidades }
+  Object.entries(saved.items || {}).forEach(([k, v]) => {
+    const [key, un] = k.includes(":") ? k.split(":") : [k, v]; // aceita sacolas salvas em versões antigas
+    if (lineOf(key, un)) bagState.items[key] = Number(un);
+  });
 
   const bag = document.getElementById("bag");
   const bagList = document.getElementById("bag-list");
   const bagEmpty = document.getElementById("bag-empty");
   const bagFoot = document.getElementById("bag-foot");
   const bagNote = document.getElementById("bag-note");
-  const couponNote = document.getElementById("bag-coupon-note");
+  const bagPay = document.getElementById("bag-pay");
   const imgOf = (key) => (products.find((p) => p.key === key) || {}).img || "";
+  const posOf = (key) => (products.find((p) => p.key === key) || {}).pos || "50% 50%";
+  const lines = () => Object.entries(bagState.items).map(([k, un]) => lineOf(k, un)).filter(Boolean);
 
   const totals = () => {
-    const sub = Object.entries(bagState.items).reduce((t, [k, q]) => t + priceOf(k) * q, 0);
-    const disc = bagState.cupom ? Math.round(sub * (LOJA.cupom.desconto || 0)) / 100 : 0;
-    const count = Object.values(bagState.items).reduce((t, q) => t + q, 0);
-    return { sub, disc, total: sub - disc, count };
+    const ls = lines();
+    return {
+      ls,
+      total: cents(ls.reduce((t, l) => t + l.price, 0)),
+      save: cents(ls.reduce((t, l) => t + l.save, 0)),
+      count: ls.reduce((t, l) => t + l.un, 0)
+    };
   };
 
   const renderBag = () => {
-    const { sub, disc, total, count } = totals();
+    const { ls, total, save, count } = totals();
     store.set(BAG_KEY, bagState);
     document.querySelectorAll("[data-bag-count]").forEach((el) => { el.textContent = count; el.hidden = count === 0; });
     document.getElementById("bag-count-text").textContent = count ? `(${count})` : "";
-    bagEmpty.hidden = count > 0;
-    bagFoot.hidden = count === 0;
-    bagList.innerHTML = Object.entries(bagState.items).map(([k, q]) => `
+    bagEmpty.hidden = ls.length > 0;
+    bagFoot.hidden = ls.length === 0;
+    bagList.innerHTML = ls.map((l) => {
+      const p = LOJA.produtos[l.key];
+      return `
       <li class="bag__item">
-        <img src="${esc(imgOf(k))}" alt="" width="72" height="72">
+        <img src="${esc(imgOf(l.key))}" alt="" width="72" height="72" style="object-position:${esc(posOf(l.key))}">
         <div class="bag__info">
-          <p class="bag__name">${esc(LOJA.produtos[k].nome)}</p>
-          <p class="bag__price">${brl(priceOf(k))}</p>
-          <div class="bag__qty" role="group" aria-label="Quantidade de ${esc(LOJA.produtos[k].nome)}">
-            <button type="button" data-qty="-1" data-key="${esc(k)}" aria-label="Diminuir">−</button>
-            <span aria-live="polite">${q}</span>
-            <button type="button" data-qty="1" data-key="${esc(k)}" aria-label="Aumentar">+</button>
-          </div>
+          <p class="bag__name">${esc(p.nome)}</p>
+          <label class="bag__qsel"><span class="sr">Quantidade de ${esc(p.nome)}</span>
+            <select data-qsel="${esc(l.key)}">${kitsOf(l.key).map((k) => `<option value="${k.un}"${k.un === l.un ? " selected" : ""}>${unLabel(k.un)} · ${brl(k.price)}</option>`).join("")}</select>
+          </label>
+          <p class="bag__price">${brl(l.price)}${l.un > 1 ? ` <span>· ${brl(l.each)} cada</span>` : ""}</p>
+          ${l.save ? `<p class="bag__save">Economia de ${brl(l.save)}</p>` : ""}
         </div>
-        <button type="button" class="bag__remove" data-remove="${esc(k)}">Remover</button>
-      </li>`).join("");
-    document.getElementById("bag-subtotal").textContent = brl(sub);
-    document.getElementById("bag-discount-row").hidden = !disc;
-    document.getElementById("bag-discount-label").textContent = `Cupom ${bagState.cupom}`;
-    document.getElementById("bag-discount").textContent = `− ${brl(disc)}`;
+        <button type="button" class="bag__remove" data-remove="${esc(l.key)}">Remover</button>
+      </li>`;
+    }).join("");
+    document.getElementById("bag-subtotal").textContent = brl(cents(total + save));
+    const ks = document.getElementById("bag-kitsave-row");
+    ks.hidden = !save; document.getElementById("bag-kitsave").textContent = `− ${brl(save)}`;
     document.getElementById("bag-total").textContent = brl(total);
+    // Pagamento: 1 produto = botão Finalizar abre o pagamento; 2 ou mais = um botão "Pagar" por produto
+    const many = ls.length > 1;
+    document.getElementById("bag-checkout").hidden = many;
+    bagPay.hidden = !many;
+    bagPay.querySelector("ul").innerHTML = ls.map((l) => `
+      <li><a class="btn-solid btn-solid--gold bag__paybtn" href="${esc(payUrl(l))}" target="_blank" rel="noopener">Pagar ${esc(LOJA.produtos[l.key].nome)} · ${unLabel(l.un)} <span>${brl(l.price)}</span></a></li>`).join("");
     // barra do celular: com produtos na sacola, vira atalho para a sacola
     const bbTxt = document.getElementById("buybar-txt"), bbBtn = document.getElementById("buybar-btn");
     if (bbTxt && bbBtn) {
@@ -263,69 +295,82 @@
     bagNote.textContent = "";
     if (!bag.open && bag.showModal) bag.showModal();
   };
-  const addToBag = (key) => {
-    if (!LOJA.produtos[key]) return;
-    bagState.items[key] = Math.min(20, (bagState.items[key] || 0) + 1);
+  const addToBag = (key, un = 1) => {
+    if (!lineOf(key, un)) return;
+    bagState.items[key] = Number(un); // uma linha por produto: a quantidade nova substitui a anterior
     renderBag();
     openBag();
   };
 
+  /* Janela "Escolha a quantidade" */
+  const kitDlg = document.getElementById("kit");
+  const kitState = { key: "", un: 1 };
+  const kitOpts = document.getElementById("kit-options");
+  const renderKit = () => {
+    const kit = kitsOf(kitState.key).find((k) => k.un === kitState.un);
+    const badge = document.getElementById("kit-badge");
+    badge.hidden = !kit.pct;
+    document.getElementById("kit-badge-pct").textContent = `−${kit.pct}%`;
+    kitOpts.querySelectorAll(".kit__opt").forEach((o) => { const on = Number(o.dataset.un) === kit.un; o.classList.toggle("is-on", on); o.querySelector("input").checked = on; });
+    document.getElementById("kit-total").textContent = brl(kit.price);
+    document.getElementById("kit-save").textContent = kit.save ? `Você economiza ${brl(kit.save)}` : "Preço cheio";
+    document.getElementById("kit-buy-price").textContent = brl(kit.price);
+  };
+  const openKit = (key) => {
+    const p = LOJA.produtos[key];
+    if (!p || !kitDlg || !kitDlg.showModal) { addToBag(key); return; }
+    const kits = kitsOf(key);
+    kitState.key = key;
+    kitState.un = bagState.items[key] || (kits.some((k) => k.un === p.destaque) ? p.destaque : kits[0].un);
+    const img = document.getElementById("kit-img");
+    img.src = imgOf(key); img.style.objectPosition = posOf(key); img.alt = p.nome;
+    document.getElementById("kit-t").textContent = p.nome;
+    const prod = products.find((x) => x.key === key);
+    document.getElementById("kit-desc").textContent = prod ? prod.desc : "";
+    kitOpts.innerHTML = kits.map((k) => `
+      <label class="kit__opt" data-un="${k.un}">
+        <input type="radio" name="kit" value="${k.un}" class="sr">
+        <span class="kit__un">${unLabel(k.un)}</span>
+        <span class="kit__price">${brl(k.price)}</span>
+        <span class="kit__each">${brl(k.each)} cada</span>
+        <span class="kit__eco">${k.save ? `Economize ${brl(k.save)} <em>−${k.pct}%</em>` : "Preço cheio"}</span>
+      </label>`).join("");
+    renderKit();
+    document.querySelectorAll("dialog[open]").forEach((d) => { if (d !== kitDlg) d.close(); });
+    if (!kitDlg.open) kitDlg.showModal();
+  };
+  if (kitDlg) {
+    kitOpts.addEventListener("change", (e) => { if (e.target.name === "kit") { kitState.un = Number(e.target.value); renderKit(); } });
+    kitDlg.addEventListener("click", (e) => {
+      if (e.target === kitDlg || e.target.closest("[data-kit-close]")) kitDlg.close();
+    });
+    document.getElementById("kit-buy").addEventListener("click", () => {
+      kitDlg.close();
+      addToBag(kitState.key, kitState.un);
+    });
+  }
+
   document.addEventListener("click", (e) => {
     const add = e.target.closest("[data-add]");
-    if (add) {
-      e.preventDefault();
-      if (!LOJA.sacola) { window.open(buyUrl(add.dataset.add), "_blank", "noopener"); return; }
-      addToBag(add.dataset.add); return;
-    }
+    if (add) { e.preventDefault(); openKit(add.dataset.add); return; }
     const opener = e.target.closest("[data-bag-open]");
     if (opener) { e.preventDefault(); openBag(); return; }
   });
   document.querySelectorAll("[data-bag-close]").forEach((b) => b.addEventListener("click", () => bag.close()));
   bag.addEventListener("click", (e) => {
     if (e.target === bag) { bag.close(); return; }
-    const qb = e.target.closest("[data-qty]");
-    if (qb) {
-      const k = qb.dataset.key;
-      const q = (bagState.items[k] || 0) + Number(qb.dataset.qty);
-      if (q <= 0) delete bagState.items[k]; else bagState.items[k] = Math.min(20, q);
-      renderBag();
-      return;
-    }
     const rm = e.target.closest("[data-remove]");
     if (rm) { delete bagState.items[rm.dataset.remove]; renderBag(); }
   });
-  document.getElementById("bag-coupon").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = document.getElementById("bag-coupon-input");
-    const code = input.value.trim().toUpperCase();
-    if (!code) { couponNote.textContent = "Digite o código do cupom."; return; }
-    if (code === LOJA.cupom.codigo.toUpperCase()) {
-      bagState.cupom = LOJA.cupom.codigo;
-      couponNote.textContent = `Cupom ${LOJA.cupom.codigo} aplicado: ${LOJA.cupom.desconto}% de desconto.`;
-      input.value = "";
-    } else {
-      bagState.cupom = "";
-      couponNote.textContent = "Cupom não encontrado. Confira o código.";
-    }
-    renderBag();
+  bag.addEventListener("change", (e) => {
+    const sel = e.target.closest("[data-qsel]");
+    if (sel) { bagState.items[sel.dataset.qsel] = Number(sel.value); renderBag(); }
   });
   document.getElementById("bag-checkout").addEventListener("click", () => {
-    const { sub, disc, total } = totals();
-    const lines = Object.entries(bagState.items).map(([k, q]) => `• ${q}x ${LOJA.produtos[k].nome} (${brl(priceOf(k))} cada)`);
-    const msg = ["Olá! Quero finalizar meu pedido DOMMA:", "", ...lines, "", `Subtotal: ${brl(sub)}`]
-      .concat(disc ? [`Cupom ${bagState.cupom}: − ${brl(disc)}`] : [])
-      .concat([`Total dos produtos: ${brl(total)}`, "", "Pode me passar o valor do frete e as formas de pagamento?"]).join("\n");
-    if (LOJA.whatsapp) {
-      window.open(`https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-      bagNote.textContent = "Abrimos o WhatsApp com o seu pedido. É só enviar a mensagem.";
-      return;
-    }
-    const user = (LOJA.instagram.match(/instagram\.com\/([^/?#]+)/) || [])[1];
-    const dm = user ? `https://ig.me/m/${user}` : LOJA.instagram;
-    const go = () => window.open(dm, "_blank", "noopener");
-    const copied = () => { bagNote.textContent = "Pedido copiado! No direct do Instagram, é só colar e enviar."; go(); };
-    if (navigator.clipboard) navigator.clipboard.writeText(msg).then(copied, () => { bagNote.textContent = "Envie o seu pedido para a gente no direct do Instagram."; go(); });
-    else { bagNote.textContent = "Envie o seu pedido para a gente no direct do Instagram."; go(); }
+    const l = totals().ls[0];
+    if (!l) return;
+    window.open(payUrl(l), "_blank", "noopener");
+    bagNote.textContent = "Abrimos a página de pagamento em uma nova aba.";
   });
   renderBag();
 
