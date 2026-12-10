@@ -70,7 +70,7 @@ Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `publi
    - **`.htaccess` do servidor:** é diferente do `public/.htaccess` deste projeto (tem regras do WordPress e da HostGator). No topo dele foi acrescentado o bloco "Endereço único DOMMA", que manda `http://` e `www.` para `https://universodomma.com.br`. **Não substitua o `.htaccess` do servidor pelo do projeto**; a publicação automática não envia o `.htaccess`. Cópia do original: `.htaccess.bak-20261210`.
 5. **Feito:** as tags `og:url`, `og:image`, `og:image:secure_url`, `twitter:image` e o `canonical` do `index.html` já usam `https://universodomma.com.br`. O `robots.txt` aponta para o `sitemap.xml`.
 - **Publicação automática (GitHub → HostGator):** o arquivo `.github/workflows/publicar-hostgator.yml` envia por FTP, sozinho, os arquivos da pasta `public/` que mudaram para a pasta `universodomma.com.br` do servidor a cada alteração no GitHub (antes, roda o verificador; se der erro, não publica). Para ligar, cadastre no GitHub, em *Settings → Secrets and variables → Actions → New repository secret*: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (dados de FTP do cPanel) e, se a conta FTP já abrir dentro da pasta do domínio, `FTP_DIR` = `./`. O `.htaccess` não é enviado (o do servidor é diferente, veja acima). Para acompanhar ou publicar na mão: aba **Actions** → *Publicar na HostGator* → *Run workflow*. Se der erro de conexão, troque `protocol: ftps` por `protocol: ftp` no arquivo.
-- **Versão do CSS e do JS:** no `index.html`, o `site.css` e o `site.js` são chamados com `?v=56`. Sempre que mudar um deles, aumente esse número (57, 58…) nos dois lugares: assim quem já visitou o site recebe o arquivo novo na hora (o servidor guarda CSS e JS no navegador por até 1 mês).
+- **Versão do CSS e do JS:** no `index.html`, o `site.css` e o `site.js` são chamados com `?v=57`. Sempre que mudar um deles, aumente esse número (58, 59…) nos dois lugares: assim quem já visitou o site recebe o arquivo novo na hora (o servidor guarda CSS e JS no navegador por até 1 mês).
 - Sem a automação, a cada alteração envie de novo os arquivos que mudaram (ou o .zip inteiro) para a pasta `universodomma.com.br` (sem trocar o `.htaccess` do servidor).
 - O Vercel Analytics só funciona na Vercel; na HostGator, use o Microsoft Clarity (`LOJA.clarityId`).
 - Só desligue a Vercel depois que o site estiver abrindo certinho pelo domínio na HostGator.
@@ -127,6 +127,7 @@ newsletterUrl: "",   // endereço do serviço de e-mail (ex.: Formspree)
 depoimentos: [],     // depoimentos reais de clientes (veja abaixo)
 clarityId: "",       // Microsoft Clarity (mapa de rolagem)
 ```
+- **Compra direta (desde a v57):** cada produto tem em `link` a página de pagamento dele na **HEST** (1 unidade, vendedor VELMORA, versão "Promocional" do relatório de produtos, que tem os mesmos preços do site). Com `sacola: false`, todo botão vira **Comprar** e abre o pagamento numa nova aba; o ícone da sacola some. Para voltar a usar a sacola (Adicionar à sacola + pedido pelo WhatsApp/Instagram), mude para `sacola: true`. Os links de kits do relatório não foram usados.
 - **Preços (definidos pela DOMMA em 10/12/2026):** Glam'mor Intense R$ 149,90 · Celina R$ 139,90 · Body Splash Glam'mor Intense R$ 89,90 · cada Gloss Labial R$ 129,90.
 - **O cupom de hoje é FICTÍCIO.** Troque antes de divulgar e crie o cupom de verdade na sua loja/checkout.
 - O preço aparece sozinho no bloco do produto, na grade e na barra do celular ("a partir de" = o menor preço).
@@ -260,7 +261,8 @@ O verificador confere tudo isso automaticamente, além de todos os links interno
 - [ ] Confirmar o nome do gloss 03: a caixa diz **"03 Magic Blue + pH"**; o site diz "03 Prisma" (e o 01 diz "Vermelho" na caixa; o site diz "Berry")
 - [x] Logo oficial (`assets/img/domma-logo.svg`) no cabeçalho, no rodapé e na página 404
 - [x] Instagram (@dommaoficiall) no rodapé
-- [ ] Links: checkout/comprar, WhatsApp, TikTok, "Seja afiliada", conta, favoritos e links do rodapé (o verificador mostra quantos faltam)
+- [x] Links de pagamento dos 6 produtos (HEST)
+- [ ] Links: WhatsApp, TikTok, "Seja afiliada", conta, favoritos e links do rodapé (o verificador mostra quantos faltam)
 - [x] Domínio próprio (universodomma.com.br) e `og:image` com endereço completo
 - [ ] Cadastrar o site no Google Search Console e enviar o `sitemap.xml`
 - [ ] Razão social, CNPJ e endereço no rodapé
@@ -329,6 +331,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v54-precos-body-splash | Volta a compra direta (sem kits); preços reais: Glam'mor R$ 149,90, Celina R$ 139,90, glosses R$ 129,90; novo produto **Body Splash Glam'mor Intense** 200 ml (R$ 89,90) na seção Perfumes e na grade; foto do 01 Berry com a caixa na grade; `?v=54` no CSS e JS |
 | v55-fotos-loja | Grade "Conheça todos os produtos" com as fotos oficiais dos 6 produtos no fundo marfim (`loja-*.jpg`); fotos com modelo continuam ao passar o mouse; `?v=55` |
 | v56-bodysplash-flores | Foto do Body Splash entre peônias no bloco da seção Perfumes e ao passar o mouse na loja |
+| v57-checkout-hest | Botões **Comprar** levam direto ao pagamento de cada produto na HEST (links do relatório, 1 unidade); sacola escondida (`LOJA.sacola: false`); Google recebe o link de compra de cada produto |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 

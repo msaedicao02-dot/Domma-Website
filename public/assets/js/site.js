@@ -8,15 +8,18 @@
     // Mude para true quando os preços forem os REAIS: aí o Google passa a receber os preços
     // (dados de produto para a busca). Enquanto false, o Google recebe os produtos sem preço.
     precosReais: true,
-    // link = página de compra do produto (loja, Shopee, Kiwify…). Vazio = usa o WhatsApp ou o Instagram.
+    // link = página de pagamento do produto (checkout HEST, 1 unidade). Vazio = usa o WhatsApp ou o Instagram.
     produtos: {
-      glammor:   { nome: "Glam'mor Intense",          preco: "R$ 149,90", link: "" },
-      celina:    { nome: "Celina",                    preco: "R$ 139,90", link: "" },
-      bodysplash: { nome: "Body Splash Glam'mor Intense", preco: "R$ 89,90", link: "" },
-      berry:     { nome: "Gloss Labial 01 Berry",     preco: "R$ 129,90", link: "" },
-      chocolate: { nome: "Gloss Labial 02 Chocolate", preco: "R$ 129,90", link: "" },
-      prisma:    { nome: "Gloss Labial 03 Prisma",    preco: "R$ 129,90", link: "" }
+      glammor:   { nome: "Glam'mor Intense",          preco: "R$ 149,90", link: "https://pay.hest.com.br/58bfdf09-c500-4b82-8f04-abbce9e6a6d2" },
+      celina:    { nome: "Celina",                    preco: "R$ 139,90", link: "https://pay.hest.com.br/dcb4f724-7eb9-4aa6-922d-fa28af9885bd" },
+      bodysplash: { nome: "Body Splash Glam'mor Intense", preco: "R$ 89,90", link: "https://pay.hest.com.br/2ee869f4-1123-4ccf-b580-60bac845a4c3" },
+      berry:     { nome: "Gloss Labial 01 Berry",     preco: "R$ 129,90", link: "https://pay.hest.com.br/cb48c489-0849-408a-9ff2-b4716a6aceda" },
+      chocolate: { nome: "Gloss Labial 02 Chocolate", preco: "R$ 129,90", link: "https://pay.hest.com.br/818c6505-c4cd-4934-8c0d-ceabeee95f15" },
+      prisma:    { nome: "Gloss Labial 03 Prisma",    preco: "R$ 129,90", link: "https://pay.hest.com.br/a87f9c2d-ae4f-4050-a97d-5dbee640b265" }
     },
+    // sacola: false = cada botão "Comprar" leva direto ao pagamento do produto (link acima) e a sacola fica escondida.
+    //         true  = volta a sacola (Adicionar à sacola → Finalizar pedido pelo WhatsApp/Instagram).
+    sacola: false,
     whatsapp: "",           // só números, com 55 e DDD. Ex.: "5511999999999"
     instagram: "https://www.instagram.com/dommaoficiall/",
     afiliada: "",           // link da página/formulário para afiliadas
@@ -191,7 +194,17 @@
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navegador sem armazenamento */ } }
   };
-  const saved = store.get(BAG_KEY) || {};
+  // Sem sacola: botões viram "Comprar" (pagamento direto) e tudo da sacola some da página
+  if (!LOJA.sacola) {
+    document.querySelectorAll("[data-add]").forEach((b) => {
+      const label = [...b.childNodes].reverse().find((n) => n.nodeType === 3 && n.textContent.trim());
+      if (label) label.textContent = " Comprar";
+      const p = LOJA.produtos[b.dataset.add];
+      if (p) b.setAttribute("aria-label", `Comprar ${p.nome}`);
+    });
+    document.querySelectorAll(".bag-btn").forEach((b) => { b.hidden = true; });
+  }
+  const saved = (LOJA.sacola && store.get(BAG_KEY)) || {};
   const bagState = { items: {}, cupom: "" };
   Object.entries(saved.items || {}).forEach(([k, q]) => { if (LOJA.produtos[k] && q > 0) bagState.items[k] = Math.min(20, q | 0); });
   if (saved.cupom === LOJA.cupom.codigo) bagState.cupom = saved.cupom;
@@ -259,7 +272,11 @@
 
   document.addEventListener("click", (e) => {
     const add = e.target.closest("[data-add]");
-    if (add) { e.preventDefault(); addToBag(add.dataset.add); return; }
+    if (add) {
+      e.preventDefault();
+      if (!LOJA.sacola) { window.open(buyUrl(add.dataset.add), "_blank", "noopener"); return; }
+      addToBag(add.dataset.add); return;
+    }
     const opener = e.target.closest("[data-bag-open]");
     if (opener) { e.preventDefault(); openBag(); return; }
   });
@@ -360,7 +377,7 @@
         { "@type": "Organization", name: "DOMMA", url: abs("./"), logo: abs("assets/img/domma-logo.svg"), sameAs: [LOJA.instagram] },
         ...products.map((p) => {
           const item = { "@type": "Product", name: p.name, description: p.desc, image: [abs(p.img)], brand: { "@type": "Brand", name: "DOMMA" }, sku: `DOMMA-${p.key}` };
-          if (LOJA.precosReais) item.offers = { "@type": "Offer", price: toNumber(p.price).toFixed(2), priceCurrency: "BRL", availability: "https://schema.org/InStock", url: abs("./#produtos") };
+          if (LOJA.precosReais) item.offers = { "@type": "Offer", price: toNumber(p.price).toFixed(2), priceCurrency: "BRL", availability: "https://schema.org/InStock", url: LOJA.produtos[p.key].link || abs("./#produtos") };
           return item;
         })
       ]

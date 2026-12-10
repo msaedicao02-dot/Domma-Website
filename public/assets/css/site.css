@@ -448,6 +448,7 @@ span.write{display:inline-block}
 /* ============ Sacola ============ */
 /* Ícone da sacola no cabeçalho com o número de itens */
 .bag-btn{position:relative}
+.bag-btn[hidden]{display:none}
 .bag-count{position:absolute;top:6px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--color-gold);color:var(--color-noir);font-size:10px;font-weight:var(--weight-semibold);line-height:17px;text-align:center}
 .bag-count[hidden]{display:none}
 /* Painel lateral (abre pela direita) */
