@@ -2,28 +2,20 @@
   /* =====================================================================
      LOJA: tudo o que é comercial fica aqui (preços, links, cupom, contatos).
      Para trocar um preço ou um link, edite SÓ este bloco.
-     ATENÇÃO: os preços e o cupom abaixo são FICTÍCIOS (provisórios).
+     Preços definidos pela DOMMA (10/12/2026). ATENÇÃO: o cupom abaixo é FICTÍCIO (provisório).
      ===================================================================== */
   const LOJA = {
     // Mude para true quando os preços forem os REAIS: aí o Google passa a receber os preços
     // (dados de produto para a busca). Enquanto false, o Google recebe os produtos sem preço.
-    precosReais: false,
+    precosReais: true,
     // link = página de compra do produto (loja, Shopee, Kiwify…). Vazio = usa o WhatsApp ou o Instagram.
-    // preco = preço de 1 unidade.
-    // kits = opções da janela "Escolha seu kit": un = quantidade de unidades, preco = preço do kit inteiro.
-    //   A economia (R$ e %) e o preço de cada unidade são calculados sozinhos a partir do preço de 1 unidade.
-    //   destaque = kit que já vem marcado ao abrir a janela.
     produtos: {
-      glammor:   { nome: "Glam'mor Intense",          preco: "R$ 179,90", link: "", destaque: 3,
-                   kits: [{ un: 3, preco: "R$ 384,90" }, { un: 5, preco: "R$ 579,90" }, { un: 12, preco: "R$ 1.279,90" }] },
-      celina:    { nome: "Celina",                    preco: "R$ 139,90", link: "", destaque: 3,
-                   kits: [{ un: 3, preco: "R$ 299,90" }, { un: 5, preco: "R$ 449,90" }, { un: 12, preco: "R$ 997,90" }] },
-      berry:     { nome: "Gloss Labial 01 Berry",     preco: "R$ 39,90",  link: "", destaque: 3,
-                   kits: [{ un: 3, preco: "R$ 99,90" },  { un: 5, preco: "R$ 149,90" }, { un: 12, preco: "R$ 299,90" }] },
-      chocolate: { nome: "Gloss Labial 02 Chocolate", preco: "R$ 39,90",  link: "", destaque: 3,
-                   kits: [{ un: 3, preco: "R$ 99,90" },  { un: 5, preco: "R$ 149,90" }, { un: 12, preco: "R$ 299,90" }] },
-      prisma:    { nome: "Gloss Labial 03 Prisma",    preco: "R$ 39,90",  link: "", destaque: 3,
-                   kits: [{ un: 3, preco: "R$ 99,90" },  { un: 5, preco: "R$ 149,90" }, { un: 12, preco: "R$ 299,90" }] }
+      glammor:   { nome: "Glam'mor Intense",          preco: "R$ 149,90", link: "" },
+      celina:    { nome: "Celina",                    preco: "R$ 139,90", link: "" },
+      bodysplash: { nome: "Body Splash Glam'mor Intense", preco: "R$ 89,90", link: "" },
+      berry:     { nome: "Gloss Labial 01 Berry",     preco: "R$ 129,90", link: "" },
+      chocolate: { nome: "Gloss Labial 02 Chocolate", preco: "R$ 129,90", link: "" },
+      prisma:    { nome: "Gloss Labial 03 Prisma",    preco: "R$ 129,90", link: "" }
     },
     whatsapp: "",           // só números, com 55 e DDD. Ex.: "5511999999999"
     instagram: "https://www.instagram.com/dommaoficiall/",
@@ -65,7 +57,8 @@
     // key = produto no LOJA (preço e link); img = foto principal; hover = foto ao passar o mouse
     { key: "glammor", desc: "Eau de Parfum · 100 ml", img: "assets/img/glammor-maos-2.jpg", pos: "50% 50%", hover: "assets/img/modelo-glammor-spray.jpg", hpos: "45% 35%" },
     { key: "celina", desc: "Eau de Parfum · 75 ml", img: "assets/img/celina-detalhe.jpg", pos: "50% 65%", hover: "assets/img/celina-modelo-1.jpg", hpos: "50% 28%" },
-    { key: "berry", desc: "Vermelho · 5,5 g", img: "assets/img/gloss-berry-mao.jpg", pos: "50% 45%", hover: "assets/img/modelo-gloss-berry.jpg", hpos: "50% 40%" },
+    { key: "bodysplash", desc: "Body Splash · 200 ml", img: "assets/img/bodysplash-frasco.jpg", pos: "50% 50%", hover: "assets/img/bodysplash-escuro.jpg", hpos: "50% 50%" },
+    { key: "berry", desc: "Vermelho · 5,5 g", img: "assets/img/gloss-berry-caixa.jpg", pos: "50% 50%", hover: "assets/img/modelo-gloss-berry.jpg", hpos: "50% 40%" },
     { key: "chocolate", desc: "Marrom cintilante · 5,5 g", img: "assets/img/gloss-chocolate-mao.jpg", pos: "55% 45%", hover: "assets/img/chocolate-aplicacao.jpg", hpos: "50% 12%" },
     { key: "prisma", desc: "Azul cintilante · 5,5 g", img: "assets/img/gloss-prisma-mao.jpg", pos: "50% 50%", hover: "assets/img/modelo-gloss-prisma.jpg", hpos: "50% 60%" }
   ].map((p) => ({ ...p, name: LOJA.produtos[p.key].nome, price: LOJA.produtos[p.key].preco }));
@@ -185,46 +178,22 @@
     paint();
   }
 
-  /* ---------- Sacola e janela "Escolha seu kit" ----------
-     Botões com data-add="chave" (chave do LOJA.produtos) abrem a janela do kit (#kit): a cliente
-     escolhe 1 unidade ou um kit (LOJA.produtos[chave].kits), quantos kits quer, e coloca na sacola.
-     Na sacola, cada linha é um produto + tamanho de kit ("celina:3" = kit de 3 Celina), e a quantidade
-     é o número de kits. A sacola fica salva no navegador da cliente (localStorage).
+  /* ---------- Sacola ----------
+     Botões com data-add="chave" (chave do LOJA.produtos) colocam o produto na sacola.
+     A sacola fica salva no navegador da cliente (localStorage) e abre num painel lateral.
      Finalizar pedido: WhatsApp (LOJA.whatsapp) com o pedido escrito; sem WhatsApp, o pedido
      é copiado e abre o direct do Instagram para a cliente colar e enviar.
      Frete e pagamento são combinados no atendimento (até a DOMMA ter uma loja com checkout). */
   const BAG_KEY = "domma-sacola";
-  const MAX_KITS = 20;
   const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-  const cents = (n) => Math.round(n * 100) / 100;
-  // Opções de compra de um produto: 1 unidade + kits do LOJA, com economia calculada
-  const kitsOf = (key) => {
-    const p = LOJA.produtos[key];
-    const base = toNumber(p.preco);
-    const list = [{ un: 1, price: base }].concat((p.kits || []).filter((k) => k.un > 1).map((k) => ({ un: k.un | 0, price: toNumber(k.preco) })));
-    return list.map((k) => {
-      const full = cents(base * k.un);
-      const save = cents(full - k.price);
-      return { ...k, full, save: save > 0 ? save : 0, pct: save > 0 ? Math.round((save / full) * 100) : 0, each: cents(k.price / k.un) };
-    });
-  };
-  const lineOf = (id) => {
-    const [key, un] = id.split(":");
-    if (!LOJA.produtos[key]) return null;
-    const kit = kitsOf(key).find((k) => k.un === Number(un));
-    return kit ? { key, ...kit } : null;
-  };
-  const lineName = (l) => (l.un > 1 ? `Kit ${l.un} un. · ${LOJA.produtos[l.key].nome}` : LOJA.produtos[l.key].nome);
+  const priceOf = (key) => toNumber(LOJA.produtos[key].preco);
   const store = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navegador sem armazenamento */ } }
   };
   const saved = store.get(BAG_KEY) || {};
   const bagState = { items: {}, cupom: "" };
-  Object.entries(saved.items || {}).forEach(([k, q]) => {
-    const id = k.includes(":") ? k : `${k}:1`; // sacolas antigas (sem kit) viram 1 unidade
-    if (lineOf(id) && q > 0) bagState.items[id] = Math.min(MAX_KITS, q | 0);
-  });
+  Object.entries(saved.items || {}).forEach(([k, q]) => { if (LOJA.produtos[k] && q > 0) bagState.items[k] = Math.min(20, q | 0); });
   if (saved.cupom === LOJA.cupom.codigo) bagState.cupom = saved.cupom;
 
   const bag = document.getElementById("bag");
@@ -234,46 +203,36 @@
   const bagNote = document.getElementById("bag-note");
   const couponNote = document.getElementById("bag-coupon-note");
   const imgOf = (key) => (products.find((p) => p.key === key) || {}).img || "";
-  const posOf = (key) => (products.find((p) => p.key === key) || {}).pos || "50% 50%";
 
   const totals = () => {
-    let sub = 0, units = 0, kitSave = 0;
-    Object.entries(bagState.items).forEach(([id, q]) => { const l = lineOf(id); if (!l) return; sub += l.price * q; units += l.un * q; kitSave += l.save * q; });
-    sub = cents(sub);
+    const sub = Object.entries(bagState.items).reduce((t, [k, q]) => t + priceOf(k) * q, 0);
     const disc = bagState.cupom ? Math.round(sub * (LOJA.cupom.desconto || 0)) / 100 : 0;
-    return { sub, disc, total: cents(sub - disc), count: units, kitSave: cents(kitSave) };
+    const count = Object.values(bagState.items).reduce((t, q) => t + q, 0);
+    return { sub, disc, total: sub - disc, count };
   };
 
   const renderBag = () => {
-    const { sub, disc, total, count, kitSave } = totals();
+    const { sub, disc, total, count } = totals();
     store.set(BAG_KEY, bagState);
     document.querySelectorAll("[data-bag-count]").forEach((el) => { el.textContent = count; el.hidden = count === 0; });
     document.getElementById("bag-count-text").textContent = count ? `(${count})` : "";
     bagEmpty.hidden = count > 0;
     bagFoot.hidden = count === 0;
-    bagList.innerHTML = Object.entries(bagState.items).map(([id, q]) => {
-      const l = lineOf(id);
-      if (!l) return "";
-      const name = lineName(l);
-      return `
+    bagList.innerHTML = Object.entries(bagState.items).map(([k, q]) => `
       <li class="bag__item">
-        <img src="${esc(imgOf(l.key))}" alt="" width="72" height="72" style="object-position:${esc(posOf(l.key))}">
+        <img src="${esc(imgOf(k))}" alt="" width="72" height="72">
         <div class="bag__info">
-          <p class="bag__name">${esc(name)}</p>
-          <p class="bag__price">${brl(l.price)}${l.un > 1 ? ` <span>· ${brl(l.each)} cada</span>` : ""}</p>
-          ${l.save ? `<p class="bag__save">Economia de ${brl(cents(l.save * q))}</p>` : ""}
-          <div class="bag__qty" role="group" aria-label="Quantidade de ${esc(name)}">
-            <button type="button" data-qty="-1" data-key="${esc(id)}" aria-label="Diminuir">−</button>
+          <p class="bag__name">${esc(LOJA.produtos[k].nome)}</p>
+          <p class="bag__price">${brl(priceOf(k))}</p>
+          <div class="bag__qty" role="group" aria-label="Quantidade de ${esc(LOJA.produtos[k].nome)}">
+            <button type="button" data-qty="-1" data-key="${esc(k)}" aria-label="Diminuir">−</button>
             <span aria-live="polite">${q}</span>
-            <button type="button" data-qty="1" data-key="${esc(id)}" aria-label="Aumentar">+</button>
+            <button type="button" data-qty="1" data-key="${esc(k)}" aria-label="Aumentar">+</button>
           </div>
         </div>
-        <button type="button" class="bag__remove" data-remove="${esc(id)}">Remover</button>
-      </li>`;
-    }).join("");
+        <button type="button" class="bag__remove" data-remove="${esc(k)}">Remover</button>
+      </li>`).join("");
     document.getElementById("bag-subtotal").textContent = brl(sub);
-    const ks = document.getElementById("bag-kitsave-row");
-    if (ks) { ks.hidden = !kitSave; document.getElementById("bag-kitsave").textContent = brl(kitSave); }
     document.getElementById("bag-discount-row").hidden = !disc;
     document.getElementById("bag-discount-label").textContent = `Cupom ${bagState.cupom}`;
     document.getElementById("bag-discount").textContent = `− ${brl(disc)}`;
@@ -291,78 +250,16 @@
     bagNote.textContent = "";
     if (!bag.open && bag.showModal) bag.showModal();
   };
-  const addToBag = (key, un = 1, kits = 1) => {
-    const id = `${key}:${un}`;
-    if (!lineOf(id)) return;
-    bagState.items[id] = Math.min(MAX_KITS, (bagState.items[id] || 0) + kits);
+  const addToBag = (key) => {
+    if (!LOJA.produtos[key]) return;
+    bagState.items[key] = Math.min(20, (bagState.items[key] || 0) + 1);
     renderBag();
     openBag();
   };
 
-  /* Janela "Escolha seu kit" */
-  const kitDlg = document.getElementById("kit");
-  const kitState = { key: "", un: 1, mult: 1 };
-  const kitOpts = document.getElementById("kit-options");
-  const renderKit = () => {
-    const p = LOJA.produtos[kitState.key];
-    const kit = kitsOf(kitState.key).find((k) => k.un === kitState.un);
-    const units = kit.un * kitState.mult;
-    document.getElementById("kit-t").textContent = kit.un > 1 ? `${kit.un}× ${p.nome}` : p.nome;
-    const badge = document.getElementById("kit-badge");
-    badge.hidden = !kit.pct;
-    document.getElementById("kit-badge-pct").textContent = `−${kit.pct}%`;
-    kitOpts.querySelectorAll(".kit__opt").forEach((o) => { const on = Number(o.dataset.un) === kit.un; o.classList.toggle("is-on", on); o.querySelector("input").checked = on; });
-    document.getElementById("kit-mult").textContent = kitState.mult;
-    document.getElementById("kit-mult-s").textContent = kit.un > 1
-      ? `${kitState.mult} ${kitState.mult > 1 ? "kits" : "kit"} de ${kit.un} = ${units} unidades`
-      : `${units} ${units > 1 ? "unidades" : "unidade"}`;
-    document.querySelector("[data-mult='-1']").disabled = kitState.mult <= 1;
-    document.querySelector("[data-mult='1']").disabled = kitState.mult >= MAX_KITS;
-    const total = cents(kit.price * kitState.mult);
-    const save = cents(kit.save * kitState.mult);
-    document.getElementById("kit-total").textContent = brl(total);
-    document.getElementById("kit-save").textContent = save ? `Você economiza ${brl(save)}` : "Preço cheio";
-    document.getElementById("kit-buy-price").textContent = brl(total);
-  };
-  const openKit = (key) => {
-    const p = LOJA.produtos[key];
-    if (!p || !kitDlg || !kitDlg.showModal) { addToBag(key); return; }
-    const kits = kitsOf(key);
-    kitState.key = key;
-    kitState.un = kits.some((k) => k.un === p.destaque) ? p.destaque : kits[0].un;
-    kitState.mult = 1;
-    const img = document.getElementById("kit-img");
-    img.src = imgOf(key); img.style.objectPosition = posOf(key); img.alt = p.nome;
-    const prod = products.find((x) => x.key === key);
-    document.getElementById("kit-desc").textContent = prod ? prod.desc : "";
-    kitOpts.innerHTML = kits.map((k) => `
-      <label class="kit__opt" data-un="${k.un}">
-        <input type="radio" name="kit" value="${k.un}" class="sr">
-        <span class="kit__un">${k.un === 1 ? "1 unidade" : `Kit ${k.un} un.`}</span>
-        <span class="kit__price">${brl(k.price)}</span>
-        <span class="kit__each">${brl(k.each)} cada</span>
-        <span class="kit__eco">${k.save ? `Economize ${brl(k.save)} <em>−${k.pct}%</em>` : "Preço cheio"}</span>
-      </label>`).join("");
-    renderKit();
-    document.querySelectorAll("dialog[open]").forEach((d) => { if (d !== kitDlg) d.close(); });
-    if (!kitDlg.open) kitDlg.showModal();
-  };
-  if (kitDlg) {
-    kitOpts.addEventListener("change", (e) => { if (e.target.name === "kit") { kitState.un = Number(e.target.value); renderKit(); } });
-    kitDlg.addEventListener("click", (e) => {
-      if (e.target === kitDlg || e.target.closest("[data-kit-close]")) { kitDlg.close(); return; }
-      const m = e.target.closest("[data-mult]");
-      if (m) { kitState.mult = Math.max(1, Math.min(MAX_KITS, kitState.mult + Number(m.dataset.mult))); renderKit(); }
-    });
-    document.getElementById("kit-buy").addEventListener("click", () => {
-      kitDlg.close();
-      addToBag(kitState.key, kitState.un, kitState.mult);
-    });
-  }
-
   document.addEventListener("click", (e) => {
     const add = e.target.closest("[data-add]");
-    if (add) { e.preventDefault(); openKit(add.dataset.add); return; }
+    if (add) { e.preventDefault(); addToBag(add.dataset.add); return; }
     const opener = e.target.closest("[data-bag-open]");
     if (opener) { e.preventDefault(); openBag(); return; }
   });
@@ -373,7 +270,7 @@
     if (qb) {
       const k = qb.dataset.key;
       const q = (bagState.items[k] || 0) + Number(qb.dataset.qty);
-      if (q <= 0) delete bagState.items[k]; else bagState.items[k] = Math.min(MAX_KITS, q);
+      if (q <= 0) delete bagState.items[k]; else bagState.items[k] = Math.min(20, q);
       renderBag();
       return;
     }
@@ -397,13 +294,7 @@
   });
   document.getElementById("bag-checkout").addEventListener("click", () => {
     const { sub, disc, total } = totals();
-    const lines = Object.entries(bagState.items).map(([id, q]) => {
-      const l = lineOf(id);
-      if (!l) return "";
-      return l.un > 1
-        ? `• ${q}x Kit ${l.un} un. ${LOJA.produtos[l.key].nome} (${brl(l.price)} o kit) = ${q * l.un} unidades`
-        : `• ${q}x ${LOJA.produtos[l.key].nome} (${brl(l.price)} cada)`;
-    }).filter(Boolean);
+    const lines = Object.entries(bagState.items).map(([k, q]) => `• ${q}x ${LOJA.produtos[k].nome} (${brl(priceOf(k))} cada)`);
     const msg = ["Olá! Quero finalizar meu pedido DOMMA:", "", ...lines, "", `Subtotal: ${brl(sub)}`]
       .concat(disc ? [`Cupom ${bagState.cupom}: − ${brl(disc)}`] : [])
       .concat([`Total dos produtos: ${brl(total)}`, "", "Pode me passar o valor do frete e as formas de pagamento?"]).join("\n");

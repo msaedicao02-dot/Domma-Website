@@ -41,10 +41,10 @@
 <script>document.documentElement.classList.add("js")</script>
 
 <link rel="preload" href="assets/fonts/Dafora.woff" as="font" type="font/woff" crossorigin>
-<!-- ?v=53 no CSS/JS: número da versão. Ao publicar uma mudança no site.css ou site.js, aumente o número
-     (ex.: ?v=54) para quem já visitou receber o arquivo novo na hora, sem esperar o cache. -->
+<!-- ?v=54 no CSS/JS: número da versão. Ao publicar uma mudança no site.css ou site.js, aumente o número
+     (ex.: ?v=55) para quem já visitou receber o arquivo novo na hora, sem esperar o cache. -->
 <link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/site.css?v=53">
+<link rel="stylesheet" href="assets/css/site.css?v=54">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -277,6 +277,18 @@
       </div>
     </article>
 
+    <article class="diptych diptych--reverse">
+      <div class="diptych__media" data-lens="assets/img/bodysplash-frasco.jpg" data-lens-pos="50% 55%"><img src="assets/img/bodysplash-escuro.jpg" alt="Body Splash DOMMA Glam'mor Intense, frasco de 200 ml com spray" loading="lazy" style="object-position:50% 50%"></div>
+      <div class="diptych__copy reveal">
+        <span class="t-eyebrow">Envolva</span>
+        <h2 class="t-display-l">Body Splash<br>Glam'mor Intense</h2>
+        <p>A assinatura do Glam'mor Intense em versão body splash. Frasco transparente com spray e rótulo vinho com o monograma DOMMA, para borrifar no corpo depois do banho e sempre que quiser se perfumar.</p>
+        <div class="diptych__meta t-small"><span>Body Splash</span><span>200 ml</span></div>
+        <p class="diptych__price" data-price="bodysplash"></p>
+        <button type="button" class="btn-solid btn-solid--gold" data-add="bodysplash"><svg class="icon"><use href="#i-bag"/></svg> Adicionar à sacola</button>
+      </div>
+    </article>
+
     <p class="statement t-display-m center reveal"><span class="write">Uma presença que fica na memória</span></p>
   </section>
 
@@ -464,51 +476,12 @@
     <p class="bag__msg" id="bag-coupon-note" aria-live="polite"></p>
     <dl class="bag__sum">
       <div><dt>Subtotal</dt><dd id="bag-subtotal"></dd></div>
-      <div id="bag-kitsave-row" class="bag__kitsave" hidden><dt>Você economizou nos kits</dt><dd id="bag-kitsave"></dd></div>
       <div id="bag-discount-row" hidden><dt id="bag-discount-label">Desconto</dt><dd id="bag-discount"></dd></div>
       <div><dt>Frete</dt><dd>Combinado no atendimento</dd></div>
       <div class="bag__total"><dt>Total</dt><dd id="bag-total"></dd></div>
     </dl>
     <button type="button" class="btn-solid btn-solid--gold bag__checkout" id="bag-checkout">Finalizar pedido</button>
     <p class="bag__msg" id="bag-note" aria-live="polite"></p>
-  </div>
-</dialog>
-
-<!-- ========== ESCOLHA SEU KIT ==========
-     Abre ao clicar em "Adicionar à sacola" (data-add). Opções e preços vêm do LOJA.produtos
-     (preco = 1 unidade; kits = kits com desconto). Tudo é preenchido pelo site.js. -->
-<dialog class="kit" id="kit" aria-labelledby="kit-t">
-  <div class="kit__media">
-    <img id="kit-img" alt="">
-    <span class="kit__badge" id="kit-badge" hidden><small>Kit</small><b id="kit-badge-pct"></b></span>
-  </div>
-  <div class="kit__body">
-    <button type="button" class="kit__close" data-kit-close aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button>
-    <p class="t-eyebrow kit__brand">DOMMA</p>
-    <h2 class="kit__title" id="kit-t"></h2>
-    <p class="kit__desc" id="kit-desc"></p>
-    <fieldset class="kit__choose">
-      <legend class="kit__legend">Escolha seu kit</legend>
-      <div class="kit__grid" id="kit-options"></div>
-    </fieldset>
-    <div class="kit__mult">
-      <div>
-        <p class="kit__mult-t">Multiplicar kits</p>
-        <p class="kit__mult-s" id="kit-mult-s"></p>
-      </div>
-      <div class="kit__stepper" role="group" aria-label="Quantidade de kits">
-        <button type="button" data-mult="-1" aria-label="Menos um kit">−</button>
-        <span id="kit-mult" aria-live="polite">1</span>
-        <button type="button" data-mult="1" aria-label="Mais um kit">+</button>
-      </div>
-    </div>
-    <div class="kit__foot">
-      <div class="kit__total">
-        <div><p class="kit__total-l">Total</p><p class="kit__total-v" id="kit-total"></p></div>
-        <p class="kit__save" id="kit-save"></p>
-      </div>
-      <button type="button" class="btn-solid btn-solid--gold kit__buy" id="kit-buy"><svg class="icon"><use href="#i-bag"/></svg> Adicionar à sacola <span class="kit__buy-sep" aria-hidden="true"></span><span id="kit-buy-price"></span></button>
-    </div>
   </div>
 </dialog>
 
@@ -532,6 +505,6 @@
   <p class="footer__legal">© DOMMA. Insira aqui razão social, CNPJ e endereço da empresa.</p>
 </footer>
 
-<script src="assets/js/site.js?v=53"></script>
+<script src="assets/js/site.js?v=54"></script>
 </body>
 </html>

@@ -35,7 +35,7 @@ const js = read(pub, "assets/js/site.js");
 // 1. Arquivos referenciados (caminhos relativos a public/)
 const refs = new Set();
 for (const src of [html, page404, css, js]) {
-  for (const m of src.matchAll(/["'(,]((?:assets\/)[^"')\s,]+)/g)) refs.add(m[1].replace(/[?#].*$/, "")); // ignora ?v=53 (versão)
+  for (const m of src.matchAll(/["'(,]((?:assets\/)[^"')\s,]+)/g)) refs.add(m[1].replace(/[?#].*$/, "")); // ignora ?v=54 (versão)
 }
 const missing = [...refs].filter((r) => !existsSync(join(pub, r)));
 missing.forEach((r) => fail(`arquivo citado não existe: public/${r}`));
@@ -75,8 +75,7 @@ const ids = ["hero", "hero-pause", "hero-sound", "player",
   "colecao", "gloss", "perfumes", "depoimentos", "reviews-list", "produtos", "contato",
   "d-glammor", "d-celina", "d-tons", "mnav", "conteudo",
   "presente", "gift-copy", "gift-note", "news-alt", "buybar",
-  "gloss-loop", "gloss-track", "bag", "bag-list", "bag-empty", "bag-foot", "bag-coupon", "bag-coupon-input", "bag-subtotal", "bag-total", "bag-checkout", "bag-note", "buybar-txt", "buybar-btn",
-  "bag-kitsave-row", "bag-kitsave", "kit", "kit-img", "kit-badge", "kit-badge-pct", "kit-t", "kit-desc", "kit-options", "kit-mult", "kit-mult-s", "kit-total", "kit-save", "kit-buy", "kit-buy-price"];
+  "gloss-loop", "gloss-track", "bag", "bag-list", "bag-empty", "bag-foot", "bag-coupon", "bag-coupon-input", "bag-subtotal", "bag-total", "bag-checkout", "bag-note", "buybar-txt", "buybar-btn"];
 let idErr = 0;
 ids.forEach((id) => { if (!html.includes(`id="${id}"`)) { idErr++; fail(`id="${id}" sumiu do HTML (o JavaScript precisa dele)`); } });
 const hooks = [
