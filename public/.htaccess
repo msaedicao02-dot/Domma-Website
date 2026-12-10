@@ -52,5 +52,15 @@ AddDefaultCharset UTF-8
   Require all denied
 </FilesMatch>
 
-# HTTPS: NÃO forçar aqui. Depois que o cadeado (SSL) aparecer no domínio, ligue
-# "Forçar redirecionamento HTTPS" no cPanel (Domínios). Assim não há risco de o site sair do ar.
+# Endereço único: tudo vai para https://universodomma.com.br
+# (http:// e www. são redirecionados; o cadeado/SSL já está ativo no domínio)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # www.universodomma.com.br -> universodomma.com.br
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://universodomma.com.br%{REQUEST_URI} [L,R=301]
+  # http:// -> https:// (a 2ª linha evita repetição infinita quando o servidor usa proxy)
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>

@@ -20,6 +20,7 @@ domma-site/
 │   ├── favicon.svg             ← ícone da aba
 │   ├── apple-touch-icon.png    ← ícone ao salvar no celular
 │   ├── robots.txt              ← instruções para o Google
+│   ├── sitemap.xml             ← mapa do site para o Google
 │   ├── _headers                ← cache e segurança no Netlify
 │   ├── .htaccess               ← cache, segurança e página 404 na HostGator (Apache/cPanel)
 │   └── assets/
@@ -65,8 +66,8 @@ Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `publi
 1. No cPanel, abra o **Gerenciador de Arquivos** e entre na pasta **`public_html`** (se o domínio for adicional, na pasta dele).
 2. Envie o **`domma-site-publicar.zip`** (conteúdo da pasta `public/`), clique nele e escolha **Extrair**. O `index.html` precisa ficar direto dentro de `public_html`, não numa subpasta. Depois apague o .zip.
 3. Confira que o arquivo **`.htaccess`** foi junto (no Gerenciador de Arquivos, ative "Mostrar arquivos ocultos"). Ele cuida da página 404, do cache, da compressão e da segurança.
-4. Aponte o domínio para a HostGator (servidores DNS que a HostGator informa) e espere o **cadeado (SSL)** aparecer. Só então ligue **"Forçar redirecionamento HTTPS"** no cPanel.
-5. Troque o endereço `https://domma-website.vercel.app` pelo domínio novo nas tags `og:url`, `og:image`, `og:image:secure_url` e `twitter:image` do `index.html` (senão a imagem do link compartilhado some quando a Vercel for desligada).
+4. **Feito:** o site está no ar em **https://universodomma.com.br** (HostGator, com cadeado/SSL). O `.htaccess` manda `http://` e `www.` para esse endereço.
+5. **Feito:** as tags `og:url`, `og:image`, `og:image:secure_url`, `twitter:image` e o `canonical` do `index.html` já usam `https://universodomma.com.br`. O `robots.txt` aponta para o `sitemap.xml`.
 - **Publicação automática (GitHub → HostGator):** o arquivo `.github/workflows/publicar-hostgator.yml` envia por FTP, sozinho, os arquivos da pasta `public/` que mudaram para `public_html` a cada alteração no GitHub (antes, roda o verificador; se der erro, não publica). Para ligar, cadastre no GitHub, em *Settings → Secrets and variables → Actions → New repository secret*: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (dados de FTP do cPanel) e, se a conta FTP já abrir dentro de `public_html`, `FTP_DIR` = `./`. Para acompanhar ou publicar na mão: aba **Actions** → *Publicar na HostGator* → *Run workflow*. Se der erro de conexão, troque `protocol: ftps` por `protocol: ftp` no arquivo.
 - Sem a automação, a cada alteração envie de novo os arquivos que mudaram (ou o .zip inteiro) para `public_html`.
 - O Vercel Analytics só funciona na Vercel; na HostGator, use o Microsoft Clarity (`LOJA.clarityId`).
@@ -74,7 +75,7 @@ Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `publi
 
 ### Na primeira publicação
 - **Newsletter:** em *Site configuration → Forms*, clique em **Enable form detection** e publique de novo. As inscrições aparecem em *Forms → newsletter*.
-- **Domínio próprio:** em *Domain management*. Depois, troque `https://domma-website.vercel.app` pelo domínio novo nas tags `og:url`, `og:image`, `og:image:secure_url` e `twitter:image` no `<head>` do `index.html`.
+- **Domínio:** o oficial é `https://universodomma.com.br` (HostGator). Se um dia mudar, troque nas tags `og:url`, `og:image`, `og:image:secure_url`, `twitter:image` e `canonical` do `index.html`, no `robots.txt`, no `sitemap.xml` e no `.htaccess`.
 
 ---
 
@@ -174,7 +175,7 @@ Com o cache de 7 dias (`_headers`), quem já visitou pode ver a foto antiga por 
 | `assets/video/prev-*.mp4` | Trechos das miniaturas com luz dourada |
 | `assets/video/glammor-fundo.mp4` | Fundo desfocado do bloco do Glam'mor Intense (já desfocado no arquivo, vai e volta para emendar sem corte) |
 | `assets/img/poster-*.jpg` | Capas dos vídeos antes de carregar |
-| `assets/img/og-domma-glammor.jpg` | Imagem que aparece ao compartilhar o link no WhatsApp, Instagram etc. (1200×630: logo + frase à esquerda, Glam'mor Intense à direita). No `<head>` ela está com o endereço completo (`https://domma-website.vercel.app/...`), que é obrigatório para o WhatsApp. **Para trocar, use um nome de arquivo novo**, senão os apps continuam mostrando a antiga (eles guardam a imagem pelo nome). |
+| `assets/img/og-domma-glammor.jpg` | Imagem que aparece ao compartilhar o link no WhatsApp, Instagram etc. (1200×630: logo + frase à esquerda, Glam'mor Intense à direita). No `<head>` ela está com o endereço completo (`https://universodomma.com.br/...`), que é obrigatório para o WhatsApp. **Para trocar, use um nome de arquivo novo**, senão os apps continuam mostrando a antiga (eles guardam a imagem pelo nome). |
 
 ### Capas e janelas do "Conheça"
 Três cards, um por produto: **Glam'mor Intense** (`#d-glammor`), **Celina** (`#d-celina`) e **Três tons de gloss** (`#d-tons`).
@@ -254,7 +255,8 @@ O verificador confere tudo isso automaticamente, além de todos os links interno
 - [x] Logo oficial (`assets/img/domma-logo.svg`) no cabeçalho, no rodapé e na página 404
 - [x] Instagram (@dommaoficiall) no rodapé
 - [ ] Links: checkout/comprar, WhatsApp, TikTok, "Seja afiliada", conta, favoritos e links do rodapé (o verificador mostra quantos faltam)
-- [ ] Domínio próprio e `og:image` com endereço completo
+- [x] Domínio próprio (universodomma.com.br) e `og:image` com endereço completo
+- [ ] Cadastrar o site no Google Search Console e enviar o `sitemap.xml`
 - [ ] Razão social, CNPJ e endereço no rodapé
 - [ ] Revisar os textos dos produtos
 
@@ -316,6 +318,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v49-revisao | Revisão: sai a seção "Em cena" (repetia produtos e fotos); saem os ícones de conta e favoritos (não funcionavam); menos glitter e menos imagens surgindo; cartões do carrossel mais curtos no celular; dados de produto para o Google |
 | v50-hostgator | Pronto para HostGator/cPanel: `.htaccess` (404, cache, compressão, segurança, tipos de arquivo); Vercel Analytics só carrega na Vercel; passo a passo da mudança no README |
 | v51-publicacao-automatica | Publicação automática GitHub → HostGator por FTP (GitHub Actions), ligada quando os dados de FTP forem cadastrados |
+| v52-dominio | Domínio universodomma.com.br: prévia de compartilhamento, `canonical`, `sitemap.xml`, `robots.txt`; `.htaccess` redireciona http e www para https://universodomma.com.br |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 
