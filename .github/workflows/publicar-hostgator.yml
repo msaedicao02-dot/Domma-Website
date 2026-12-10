@@ -5,7 +5,8 @@
 #   FTP_SERVER    endereço FTP da HostGator (ex.: ftp.seudominio.com.br ou o IP do servidor)
 #   FTP_USERNAME  usuário FTP (o do cPanel ou uma conta FTP criada no cPanel)
 #   FTP_PASSWORD  senha desse usuário FTP
-#   FTP_DIR       (opcional) pasta no servidor. Padrão: public_html/
+#   FTP_DIR       (opcional) pasta no servidor. Padrão: universodomma.com.br/
+#                 (o domínio é adicional na conta; public_html é de outro site, mounjablack.com)
 #                 Se a conta FTP já abre dentro de public_html, use ./
 # Enquanto esses dados não existirem, esta automação não faz nada (não dá erro).
 
@@ -54,8 +55,9 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./public/
-          server-dir: ${{ secrets.FTP_DIR || 'public_html/' }}
+          server-dir: ${{ secrets.FTP_DIR || 'universodomma.com.br/' }}
           exclude: |
             **/.git*
             **/.git*/**
             _headers
+            .htaccess

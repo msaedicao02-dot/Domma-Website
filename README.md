@@ -63,13 +63,14 @@ domma-site/
 Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `public/` e roda o verificador antes: se houver erro, o deploy é cancelado e o site no ar continua o anterior.
 
 ### Opção C — HostGator (ou outra hospedagem com cPanel)
-1. No cPanel, abra o **Gerenciador de Arquivos** e entre na pasta **`public_html`** (se o domínio for adicional, na pasta dele).
-2. Envie o **`domma-site-publicar.zip`** (conteúdo da pasta `public/`), clique nele e escolha **Extrair**. O `index.html` precisa ficar direto dentro de `public_html`, não numa subpasta. Depois apague o .zip.
+1. No cPanel, abra o **Gerenciador de Arquivos** e entre na pasta **`universodomma.com.br`** (domínio adicional; não é a `public_html`).
+2. Envie o **`domma-site-publicar.zip`** (conteúdo da pasta `public/`), clique nele e escolha **Extrair**. O `index.html` precisa ficar direto dentro dessa pasta, não numa subpasta. Depois apague o .zip.
 3. Confira que o arquivo **`.htaccess`** foi junto (no Gerenciador de Arquivos, ative "Mostrar arquivos ocultos"). Ele cuida da página 404, do cache, da compressão e da segurança.
-4. **Feito:** o site está no ar em **https://universodomma.com.br** (HostGator, com cadeado/SSL). O `.htaccess` manda `http://` e `www.` para esse endereço.
+4. **Feito:** o site está no ar em **https://universodomma.com.br** (HostGator, com cadeado/SSL). Na conta da HostGator ele é um **domínio adicional**: os arquivos ficam na pasta **`/home2/mounja45/universodomma.com.br`**, e **não** em `public_html` (essa é do mounjablack.com). A pasta também tem arquivos de um WordPress antigo; o site da DOMMA abre pelo `index.html`.
+   - **`.htaccess` do servidor:** é diferente do `public/.htaccess` deste projeto (tem regras do WordPress e da HostGator). No topo dele foi acrescentado o bloco "Endereço único DOMMA", que manda `http://` e `www.` para `https://universodomma.com.br`. **Não substitua o `.htaccess` do servidor pelo do projeto**; a publicação automática não envia o `.htaccess`. Cópia do original: `.htaccess.bak-20261210`.
 5. **Feito:** as tags `og:url`, `og:image`, `og:image:secure_url`, `twitter:image` e o `canonical` do `index.html` já usam `https://universodomma.com.br`. O `robots.txt` aponta para o `sitemap.xml`.
-- **Publicação automática (GitHub → HostGator):** o arquivo `.github/workflows/publicar-hostgator.yml` envia por FTP, sozinho, os arquivos da pasta `public/` que mudaram para `public_html` a cada alteração no GitHub (antes, roda o verificador; se der erro, não publica). Para ligar, cadastre no GitHub, em *Settings → Secrets and variables → Actions → New repository secret*: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (dados de FTP do cPanel) e, se a conta FTP já abrir dentro de `public_html`, `FTP_DIR` = `./`. Para acompanhar ou publicar na mão: aba **Actions** → *Publicar na HostGator* → *Run workflow*. Se der erro de conexão, troque `protocol: ftps` por `protocol: ftp` no arquivo.
-- Sem a automação, a cada alteração envie de novo os arquivos que mudaram (ou o .zip inteiro) para `public_html`.
+- **Publicação automática (GitHub → HostGator):** o arquivo `.github/workflows/publicar-hostgator.yml` envia por FTP, sozinho, os arquivos da pasta `public/` que mudaram para a pasta `universodomma.com.br` do servidor a cada alteração no GitHub (antes, roda o verificador; se der erro, não publica). Para ligar, cadastre no GitHub, em *Settings → Secrets and variables → Actions → New repository secret*: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (dados de FTP do cPanel) e, se a conta FTP já abrir dentro da pasta do domínio, `FTP_DIR` = `./`. O `.htaccess` não é enviado (o do servidor é diferente, veja acima). Para acompanhar ou publicar na mão: aba **Actions** → *Publicar na HostGator* → *Run workflow*. Se der erro de conexão, troque `protocol: ftps` por `protocol: ftp` no arquivo.
+- Sem a automação, a cada alteração envie de novo os arquivos que mudaram (ou o .zip inteiro) para a pasta `universodomma.com.br` (sem trocar o `.htaccess` do servidor).
 - O Vercel Analytics só funciona na Vercel; na HostGator, use o Microsoft Clarity (`LOJA.clarityId`).
 - Só desligue a Vercel depois que o site estiver abrindo certinho pelo domínio na HostGator.
 
@@ -318,7 +319,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v49-revisao | Revisão: sai a seção "Em cena" (repetia produtos e fotos); saem os ícones de conta e favoritos (não funcionavam); menos glitter e menos imagens surgindo; cartões do carrossel mais curtos no celular; dados de produto para o Google |
 | v50-hostgator | Pronto para HostGator/cPanel: `.htaccess` (404, cache, compressão, segurança, tipos de arquivo); Vercel Analytics só carrega na Vercel; passo a passo da mudança no README |
 | v51-publicacao-automatica | Publicação automática GitHub → HostGator por FTP (GitHub Actions), ligada quando os dados de FTP forem cadastrados |
-| v52-dominio | Domínio universodomma.com.br: prévia de compartilhamento, `canonical`, `sitemap.xml`, `robots.txt`; `.htaccess` redireciona http e www para https://universodomma.com.br |
+| v52-dominio | Domínio universodomma.com.br: prévia de compartilhamento, `canonical`, `sitemap.xml`, `robots.txt`; redirecionamento de http e www para https://universodomma.com.br (no `.htaccess` do servidor); publicação automática aponta para a pasta `universodomma.com.br` e não envia o `.htaccess` |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 
