@@ -640,3 +640,13 @@ span.write{display:inline-block}
 }
 .bag__combo{margin:0 0 var(--space-3);padding:var(--space-3) var(--space-4);border:1px solid var(--color-line-gold-strong);font-size:12px;color:var(--color-gold)}
 .bag__combo[hidden]{display:none}
+/* Sacola: Leve em kit */
+.bag__kits{margin-top:var(--space-6);padding-top:var(--space-5);border-top:1px solid var(--color-line-light)}
+.bag__kits[hidden]{display:none}
+.bag__kits ul{list-style:none;margin:var(--space-3) 0 0;padding:0;display:grid;gap:var(--space-3)}
+.bag__kit{display:grid;grid-template-columns:64px 1fr auto;gap:var(--space-4);align-items:center;padding:var(--space-3);border:1px solid var(--color-line-gold-strong);background:rgba(205,177,129,.05)}
+.bag__kit img{width:64px;height:64px;object-fit:cover;background:var(--color-ivory)}
+.bag__kit .bag__name{margin:0}
+.bag__kit .bag__price{margin:2px 0 0;font-size:13px}
+.bag__kitdesc{margin:2px 0 0;font-size:12px;color:var(--color-gray-400)}
+@media (max-width:420px){.bag__kit{grid-template-columns:56px 1fr}.bag__kit img{width:56px;height:56px}.bag__kit .btn-link{grid-column:2}}

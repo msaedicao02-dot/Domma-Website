@@ -41,10 +41,10 @@
 <script>document.documentElement.classList.add("js")</script>
 
 <link rel="preload" href="assets/fonts/Dafora.woff" as="font" type="font/woff" crossorigin>
-<!-- ?v=63 no CSS/JS: número da versão. Ao publicar uma mudança no site.css ou site.js, aumente o número
-     (ex.: ?v=64) para quem já visitou receber o arquivo novo na hora, sem esperar o cache. -->
+<!-- ?v=64 no CSS/JS: número da versão. Ao publicar uma mudança no site.css ou site.js, aumente o número
+     (ex.: ?v=65) para quem já visitou receber o arquivo novo na hora, sem esperar o cache. -->
 <link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/site.css?v=63">
+<link rel="stylesheet" href="assets/css/site.css?v=64">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -449,6 +449,11 @@
       <a href="#produtos" class="btn-link btn-link--underline" data-bag-close>Escolher produtos</a>
     </div>
     <ul class="bag__list" id="bag-list"></ul>
+    <!-- Leve em kit: kits do LOJA.produtos (kit: true) que ainda não estão na sacola -->
+    <section class="bag__kits" id="bag-kits" aria-label="Leve em kit" hidden>
+      <p class="t-label">Leve em kit</p>
+      <ul></ul>
+    </section>
   </div>
   <div class="bag__foot" id="bag-foot" hidden>
     <dl class="bag__sum">
@@ -515,6 +520,6 @@
   <p class="footer__legal">© DOMMA. Insira aqui razão social, CNPJ e endereço da empresa.</p>
 </footer>
 
-<script src="assets/js/site.js?v=63"></script>
+<script src="assets/js/site.js?v=64"></script>
 </body>
 </html>
