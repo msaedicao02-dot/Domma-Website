@@ -191,8 +191,8 @@
   /* ---------- Sacola e janela "Escolha a quantidade" ----------
      Botões com data-add="chave" (chave do LOJA.produtos) abrem a janela #kit: a cliente escolhe a
      quantidade (1 unidade ou as quantidades de LOJA.produtos[chave].kits, com a economia de cada uma)
-     e coloca na sacola. Na sacola fica UMA linha por produto, com a quantidade escolhida (dá para trocar
-     ali mesmo). Cada produto + quantidade tem a sua página de pagamento na HEST (link no LOJA):
+     e coloca na sacola. Na sacola fica UMA linha por produto, com a quantidade escolhida; o + e o − passam
+     pelas quantidades que têm pagamento (1 → 3 → 5 → 12). Cada produto + quantidade tem a sua página de pagamento na HEST (link no LOJA):
      com 1 produto na sacola, "Finalizar compra" abre o pagamento dele; com 2 ou mais, a sacola mostra
      um botão "Pagar" para cada produto (a HEST cobra cada link separadamente).
      A sacola fica salva no navegador da cliente (localStorage). */
@@ -237,6 +237,8 @@
   const bagPay = document.getElementById("bag-pay");
   const imgOf = (key) => (products.find((p) => p.key === key) || {}).img || "";
   const posOf = (key) => (products.find((p) => p.key === key) || {}).pos || "50% 50%";
+  // Quantidades que têm página de pagamento (ex.: 1, 3, 5, 12): o + e o − da sacola andam por elas
+  const steps = (key) => kitsOf(key).map((k) => k.un);
   const lines = () => Object.entries(bagState.items).map(([k, un]) => lineOf(k, un)).filter(Boolean);
 
   const totals = () => {
@@ -263,9 +265,11 @@
         <img src="${esc(imgOf(l.key))}" alt="" width="72" height="72" style="object-position:${esc(posOf(l.key))}">
         <div class="bag__info">
           <p class="bag__name">${esc(p.nome)}</p>
-          <label class="bag__qsel"><span class="sr">Quantidade de ${esc(p.nome)}</span>
-            <select data-qsel="${esc(l.key)}">${kitsOf(l.key).map((k) => `<option value="${k.un}"${k.un === l.un ? " selected" : ""}>${unLabel(k.un)} · ${brl(k.price)}</option>`).join("")}</select>
-          </label>
+          <div class="bag__qty" role="group" aria-label="Quantidade de ${esc(p.nome)}">
+            <button type="button" data-step="-1" data-key="${esc(l.key)}" aria-label="Menos unidades"${steps(l.key).indexOf(l.un) <= 0 ? " disabled" : ""}>−</button>
+            <span aria-live="polite">${unLabel(l.un)}</span>
+            <button type="button" data-step="1" data-key="${esc(l.key)}" aria-label="Mais unidades"${steps(l.key).indexOf(l.un) >= steps(l.key).length - 1 ? " disabled" : ""}>+</button>
+          </div>
           <p class="bag__price">${brl(l.price)}${l.un > 1 ? ` <span>· ${brl(l.each)} cada</span>` : ""}</p>
           ${l.save ? `<p class="bag__save">Economia de ${brl(l.save)}</p>` : ""}
         </div>
@@ -359,13 +363,18 @@
   document.querySelectorAll("[data-bag-close]").forEach((b) => b.addEventListener("click", () => bag.close()));
   bag.addEventListener("click", (e) => {
     if (e.target === bag) { bag.close(); return; }
+    const st = e.target.closest("[data-step]");
+    if (st) {
+      const key = st.dataset.key, list = steps(key);
+      const i = Math.max(0, Math.min(list.length - 1, list.indexOf(bagState.items[key]) + Number(st.dataset.step)));
+      bagState.items[key] = list[i];
+      renderBag();
+      return;
+    }
     const rm = e.target.closest("[data-remove]");
     if (rm) { delete bagState.items[rm.dataset.remove]; renderBag(); }
   });
-  bag.addEventListener("change", (e) => {
-    const sel = e.target.closest("[data-qsel]");
-    if (sel) { bagState.items[sel.dataset.qsel] = Number(sel.value); renderBag(); }
-  });
+
   document.getElementById("bag-checkout").addEventListener("click", () => {
     const l = totals().ls[0];
     if (!l) return;

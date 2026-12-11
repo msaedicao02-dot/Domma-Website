@@ -615,9 +615,9 @@ span.write{display:inline-block}
 .bag__save{margin:calc(var(--space-2) * -1) 0 var(--space-3);font-size:12px;color:var(--color-gold)}
 .bag__kitsave dt,.bag__kitsave dd{color:var(--color-gold)!important}
 /* Sacola: quantidade por produto e pagamento separado (HEST) */
-.bag__qsel select{margin:var(--space-2) 0 var(--space-1);height:34px;padding:0 var(--space-8) 0 var(--space-3);border:1px solid var(--color-line-light);border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23cdb181'/%3E%3C/svg%3E") no-repeat right 10px center;color:var(--color-gold);font:inherit;font-size:13px;appearance:none;-webkit-appearance:none;cursor:pointer}
-.bag__qsel select:focus-visible{outline:2px solid var(--color-gold);outline-offset:2px}
-.bag__qsel option{background:var(--color-noir-soft);color:var(--color-gold)}
+.bag__qty{margin:var(--space-2) 0 var(--space-2)}
+.bag__qty span{min-width:96px;padding:0 var(--space-2);font-size:13px}
+.bag__qty button:disabled{opacity:.3;cursor:default}
 .bag__checkout[hidden],.bag__pay[hidden]{display:none}
 .bag__pay ul{list-style:none;margin:var(--space-2) 0 0;padding:0;display:grid;gap:var(--space-2)}
 .bag__paybtn{width:100%;justify-content:space-between;height:auto;min-height:48px;padding:var(--space-3) var(--space-5);text-align:left;line-height:1.35}
