@@ -74,7 +74,7 @@ const ids = ["hero", "hero-pause", "hero-sound", "player",
   "grid", "newsletter", "form-note", "subnav-select",
   "colecao", "gloss", "perfumes", "depoimentos", "reviews-list", "produtos", "contato",
   "d-glammor", "d-celina", "d-tons", "mnav", "conteudo",
-  "news-alt", "buybar",
+  "presente", "news-alt", "buybar",
   "gloss-loop", "gloss-track", "bag", "bag-list", "bag-empty", "bag-foot", "bag-subtotal", "bag-total", "bag-checkout", "bag-note", "buybar-txt", "buybar-btn",
   "bag-kitsave-row", "bag-pay", "bag-combo-note", "bag-kits", "bag-kitsave", "kit", "kit-img", "kit-badge", "kit-badge-pct", "kit-t", "kit-desc", "kit-options", "kit-total", "kit-save", "kit-buy", "kit-buy-price"];
 let idErr = 0;

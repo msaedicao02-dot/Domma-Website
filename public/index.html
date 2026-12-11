@@ -41,10 +41,10 @@
 <script>document.documentElement.classList.add("js")</script>
 
 <link rel="preload" href="assets/fonts/Dafora.woff" as="font" type="font/woff" crossorigin>
-<!-- ?v=65 no CSS/JS: número da versão. Ao publicar uma mudança no site.css ou site.js, aumente o número
-     (ex.: ?v=66) para quem já visitou receber o arquivo novo na hora, sem esperar o cache. -->
+<!-- ?v=66 no CSS/JS: número da versão. Ao publicar uma mudança no site.css ou site.js, aumente o número
+     (ex.: ?v=67) para quem já visitou receber o arquivo novo na hora, sem esperar o cache. -->
 <link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/site.css?v=65">
+<link rel="stylesheet" href="assets/css/site.css?v=66">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -145,6 +145,7 @@
         <a href="#produtos" class="btn-solid btn-solid--gold">Comprar agora</a>
         <a href="#perfumes" class="btn-link btn-link--underline">Conheça os perfumes</a>
       </div>
+      <p class="hero__gift t-small">Role até o fim: tem um presente de boas-vindas para você.</p>
     </div>
   </section>
 
@@ -386,6 +387,22 @@
 
 
 
+  <!-- ========== PRESENTE: 10% na primeira compra pelo WhatsApp ==========
+       Número, título e mensagem: LOJA.desconto no topo do site.js -->
+  <section class="gift" id="presente" aria-label="Presente de boas-vindas">
+    <span class="glitter glitter--side-l" aria-hidden="true"></span><span class="glitter glitter--side-r" aria-hidden="true"></span>
+    <div class="gift__inner center reveal">
+      <span class="t-eyebrow">Você chegou ao fim. Este presente é seu</span>
+      <h2 class="t-display-l" data-desconto-titulo>10% off na primeira compra</h2>
+      <p class="t-lead">Chame a DOMMA no WhatsApp e garanta 10% de desconto na sua primeira compra.</p>
+      <div class="gift__code">
+        <a class="btn-solid btn-solid--gold" href="https://wa.me/5511955837141" data-desconto target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg> Quero meu desconto</a>
+      </div>
+      <p class="gift__small t-small">Válido para a primeira compra. O atendimento é pelo WhatsApp.</p>
+      <a href="#produtos" class="btn-link btn-link--underline">Escolher meus produtos</a>
+    </div>
+  </section>
+
   <!-- ========== CONTATO ========== -->
   <section class="contact theme-white" id="contato" aria-label="Contato">
     <div class="contact__grid">
@@ -428,7 +445,7 @@
 </dialog>
 
 <!-- ========== BARRA DE COMPRA (só no celular) ==========
-     Aparece depois do vídeo do topo e some na grade de produtos, no contato e no rodapé. -->
+     Aparece depois do vídeo do topo e some na grade de produtos, no presente, no contato e no rodapé. -->
 <div class="buybar" id="buybar" aria-hidden="true">
   <span class="buybar__txt" id="buybar-txt"><b>DOMMA</b> a partir de <span data-from></span></span>
   <a href="#produtos" class="btn-solid btn-solid--gold" id="buybar-btn" tabindex="-1">Comprar</a>
@@ -520,6 +537,6 @@
   <p class="footer__legal">© DOMMA. Insira aqui razão social, CNPJ e endereço da empresa.</p>
 </footer>
 
-<script src="assets/js/site.js?v=65"></script>
+<script src="assets/js/site.js?v=66"></script>
 </body>
 </html>

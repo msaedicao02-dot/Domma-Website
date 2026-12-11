@@ -1,6 +1,6 @@
 {
   /* =====================================================================
-     LOJA: tudo o que é comercial fica aqui (preços, links, contatos).
+     LOJA: tudo o que é comercial fica aqui (preços, links, desconto, contatos).
      Para trocar um preço ou um link, edite SÓ este bloco.
      Preços definidos pela DOMMA (10/12/2026).
      ===================================================================== */
@@ -47,6 +47,8 @@
       { nome: "Kit 9 glosses (3 de cada cor)", itens: ["berry", "chocolate", "prisma"], cada: 3, preco: "R$ 677,90", link: "https://pay.hest.com.br/0e5492e0-a8e0-465b-b229-c863ab416bfa" },
       { nome: "Kit 12 glosses (4 de cada cor)", itens: ["berry", "chocolate", "prisma"], cada: 4, preco: "R$ 859,90", link: "https://pay.hest.com.br/04e992f1-0f94-4f5f-8d86-130410d7fa60" }
     ],
+    // Presente do fim da página (#presente): 10% na primeira compra, pedido pelo WhatsApp
+    desconto: { titulo: "10% off na primeira compra", whatsapp: "5511955837141", mensagem: "Olá! Quero meu desconto de 10% na primeira compra DOMMA." },
     whatsapp: "",           // só números, com 55 e DDD. Ex.: "5511999999999"
     instagram: "https://www.instagram.com/dommaoficiall/",
     afiliada: "",           // link da página/formulário para afiliadas
@@ -110,6 +112,11 @@
   document.querySelectorAll("[data-price]").forEach((el) => { el.textContent = LOJA.produtos[el.dataset.price].preco; });
   document.querySelectorAll("[data-from]").forEach((el) => { el.textContent = fromPrice; });
   document.querySelectorAll("[data-buy]").forEach((a) => setLink(a, buyUrl(a.dataset.buy)));
+  // Presente: botão do desconto abre o WhatsApp do LOJA.desconto com a mensagem pronta
+  if (LOJA.desconto) {
+    document.querySelectorAll("[data-desconto-titulo]").forEach((el) => { el.textContent = LOJA.desconto.titulo; });
+    document.querySelectorAll("[data-desconto]").forEach((a) => setLink(a, `https://wa.me/${LOJA.desconto.whatsapp}?text=${encodeURIComponent(LOJA.desconto.mensagem)}`));
+  }
   document.querySelectorAll("[data-whats]").forEach((a) => setLink(a, LOJA.whatsapp ? `https://wa.me/${LOJA.whatsapp}` : LOJA.instagram));
   document.querySelectorAll("[data-afiliada]").forEach((a) => setLink(a, LOJA.afiliada || (LOJA.whatsapp ? `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent("Olá! Quero ser afiliada DOMMA.")}` : LOJA.instagram)));
 
@@ -521,11 +528,11 @@
   }
 
   /* ---------- Barra de compra (celular) ----------
-     Aparece depois do vídeo do topo; some na grade, no contato e no fim da página.
+     Aparece depois do vídeo do topo; some na grade, no presente, no contato e no fim da página.
      (O rodapé fica sempre atrás da página, por isso o "fim" é a faixa .breadcrumb.) */
   const buybar = document.getElementById("buybar");
   if (buybar) {
-    const hideZones = ["produtos", "contato"].map((id) => document.getElementById(id)).concat(document.querySelector(".breadcrumb")).filter(Boolean);
+    const hideZones = ["produtos", "presente", "contato"].map((id) => document.getElementById(id)).concat(document.querySelector(".breadcrumb")).filter(Boolean);
     const heroEl = document.getElementById("colecao");
     let barTick = false;
     const updateBar = () => {

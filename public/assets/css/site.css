@@ -654,3 +654,5 @@ span.write{display:inline-block}
 .bag__kit{padding:var(--space-2) var(--space-3)}
 .bag__kit img{width:56px;height:56px}
 .bag__kit{grid-template-columns:56px 1fr auto}
+.gift__small{margin:0 0 var(--space-6);color:var(--color-gray-400)}
+.gift__code .btn-solid .icon{width:18px;height:18px;margin-right:var(--space-2)}
