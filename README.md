@@ -70,7 +70,7 @@ Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `publi
    - **`.htaccess` do servidor:** é diferente do `public/.htaccess` deste projeto (tem regras do WordPress e da HostGator). No topo dele foram acrescentados o bloco "Páginas DOMMA sempre atualizadas" (o HTML vai com `Cache-Control: no-cache`, senão o navegador guardava a página por 2 horas e a cliente não via as mudanças; cópia anterior em `.htaccess.bak-v60`) e o bloco "Endereço único DOMMA", que manda `http://` e `www.` para `https://universodomma.com.br`. **Não substitua o `.htaccess` do servidor pelo do projeto**; a publicação automática não envia o `.htaccess`. Cópia do original: `.htaccess.bak-20261210`.
 5. **Feito:** as tags `og:url`, `og:image`, `og:image:secure_url`, `twitter:image` e o `canonical` do `index.html` já usam `https://universodomma.com.br`. O `robots.txt` aponta para o `sitemap.xml`.
 - **Publicação automática (GitHub → HostGator):** o arquivo `.github/workflows/publicar-hostgator.yml` envia por FTP, sozinho, os arquivos da pasta `public/` que mudaram para a pasta `universodomma.com.br` do servidor a cada alteração no GitHub (antes, roda o verificador; se der erro, não publica). Para ligar, cadastre no GitHub, em *Settings → Secrets and variables → Actions → New repository secret*: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (dados de FTP do cPanel) e, se a conta FTP já abrir dentro da pasta do domínio, `FTP_DIR` = `./`. O `.htaccess` não é enviado (o do servidor é diferente, veja acima). Para acompanhar ou publicar na mão: aba **Actions** → *Publicar na HostGator* → *Run workflow*. Se der erro de conexão, troque `protocol: ftps` por `protocol: ftp` no arquivo.
-- **Versão do CSS e do JS:** no `index.html`, o `site.css` e o `site.js` são chamados com `?v=66`. Sempre que mudar um deles, aumente esse número (67, 68…) nos dois lugares: assim quem já visitou o site recebe o arquivo novo na hora (o servidor guarda CSS e JS no navegador por até 1 mês).
+- **Versão do CSS e do JS:** no `index.html`, o `site.css` e o `site.js` são chamados com `?v=67`. Sempre que mudar um deles, aumente esse número (68, 69…) nos dois lugares: assim quem já visitou o site recebe o arquivo novo na hora (o servidor guarda CSS e JS no navegador por até 1 mês).
 - Sem a automação, a cada alteração envie de novo os arquivos que mudaram (ou o .zip inteiro) para a pasta `universodomma.com.br` (sem trocar o `.htaccess` do servidor).
 - O Vercel Analytics só funciona na Vercel; na HostGator, use o Microsoft Clarity (`LOJA.clarityId`).
 - Só desligue a Vercel depois que o site estiver abrindo certinho pelo domínio na HostGator.
@@ -268,7 +268,7 @@ O verificador confere tudo isso automaticamente, além de todos os links interno
 
 - [x] Preços reais dos 6 produtos (no `LOJA` do `site.js`)
 - [x] `LOJA.precosReais: true`: o Google já recebe os preços
-- [ ] **Número do WhatsApp** da DOMMA em `LOJA.whatsapp`: é para onde vão os pedidos da sacola (sem ele, o pedido vai pelo direct do Instagram)
+- [x] **Número do WhatsApp** da DOMMA em `LOJA.whatsapp` (5511955837141: Atendimento por WhatsApp e Quero ser afiliada): é para onde vão os pedidos da sacola (sem ele, o pedido vai pelo direct do Instagram)
 - [ ] Loja com checkout (pagamento e frete automáticos), quando a DOMMA tiver
 - [ ] Pagamento único com vários produtos (carrinho): a HEST não junta produtos diferentes num link; precisa de uma loja com carrinho (Nuvemshop, Shopify, Yampi) se for necessário
 - [ ] Endereço da newsletter (`LOJA.newsletterUrl`) e ID do Clarity (`LOJA.clarityId`)
@@ -358,6 +358,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v64-leve-em-kit | Sacola com "Leve em kit": Kit 3 cores de gloss (1 a 4 kits, links de kit da HEST) ao lado dos produtos individuais; kit dos perfumes cadastrado mas desligado (mais caro que avulso) |
 | v65-todos-os-kits | "Leve em kit" com todos os kits: Kit 3 cores de gloss, Kit DOMMA perfumes (ligado) e o kit de 3, 5 ou 12 unidades de cada produto |
 | v66-desconto-whatsapp | Volta a seção Presente: 10% off na primeira compra pelo WhatsApp (5511955837141), com aviso no topo |
+| v67-whatsapp-contato | WhatsApp 5511955837141 em `LOJA.whatsapp`: "Atendimento por WhatsApp" e "Quero ser afiliada" abrem o WhatsApp com mensagem pronta |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 

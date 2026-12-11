@@ -49,7 +49,7 @@
     ],
     // Presente do fim da página (#presente): 10% na primeira compra, pedido pelo WhatsApp
     desconto: { titulo: "10% off na primeira compra", whatsapp: "5511955837141", mensagem: "Olá! Quero meu desconto de 10% na primeira compra DOMMA." },
-    whatsapp: "",           // só números, com 55 e DDD. Ex.: "5511999999999"
+    whatsapp: "5511955837141",           // só números, com 55 e DDD. Ex.: "5511999999999"
     instagram: "https://www.instagram.com/dommaoficiall/",
     afiliada: "",           // link da página/formulário para afiliadas
     newsletterUrl: "",      // endereço do serviço de e-mail (ex.: Formspree). Vazio = mostra o Instagram
@@ -117,7 +117,7 @@
     document.querySelectorAll("[data-desconto-titulo]").forEach((el) => { el.textContent = LOJA.desconto.titulo; });
     document.querySelectorAll("[data-desconto]").forEach((a) => setLink(a, `https://wa.me/${LOJA.desconto.whatsapp}?text=${encodeURIComponent(LOJA.desconto.mensagem)}`));
   }
-  document.querySelectorAll("[data-whats]").forEach((a) => setLink(a, LOJA.whatsapp ? `https://wa.me/${LOJA.whatsapp}` : LOJA.instagram));
+  document.querySelectorAll("[data-whats]").forEach((a) => setLink(a, LOJA.whatsapp ? `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent("Olá! Vim pelo site da DOMMA e quero tirar uma dúvida.")}` : LOJA.instagram));
   document.querySelectorAll("[data-afiliada]").forEach((a) => setLink(a, LOJA.afiliada || (LOJA.whatsapp ? `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent("Olá! Quero ser afiliada DOMMA.")}` : LOJA.instagram)));
 
   /* ---------- Carrossel infinito dos glosses ----------
