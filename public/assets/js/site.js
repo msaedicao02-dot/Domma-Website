@@ -33,8 +33,8 @@
       kitgloss: { nome: "Kit 3 cores de gloss", preco: "R$ 259,90", link: "https://pay.hest.com.br/68370fa5-060d-481f-901f-01a923ccc1c1", kit: true, cheio: "R$ 389,70",
         unidade: ["kit", "kits"], conteudo: "1 Vermelho + 1 Chocolate + 1 Magic Blue", porKit: 3, itens: "glosses", img: "assets/img/loja-kit-gloss.jpg",
         kits: [{ un: 2, preco: "R$ 477,50", link: "https://pay.hest.com.br/fb8b8ff9-2a13-4fa4-aa43-8cc525c8deef" }, { un: 3, preco: "R$ 677,90", link: "https://pay.hest.com.br/0e5492e0-a8e0-465b-b229-c863ab416bfa" }, { un: 4, preco: "R$ 859,90", link: "https://pay.hest.com.br/04e992f1-0f94-4f5f-8d86-130410d7fa60" }] },
-      // Kit dos 3 perfumes: na HEST custa MAIS que comprar separado (R$ 449,90 x R$ 379,70), por isso está desligado.
-      kitperfumes: { nome: "Kit DOMMA perfumes", preco: "R$ 449,90", link: "https://pay.hest.com.br/a2d47113-4010-455c-be34-a247f1d082e5", kit: true, ativo: false, cheio: "R$ 379,70",
+      // Kit dos 3 perfumes: atenção, na HEST custa mais que comprar separado (R$ 449,90 x R$ 379,70).
+      kitperfumes: { nome: "Kit DOMMA perfumes", preco: "R$ 449,90", link: "https://pay.hest.com.br/a2d47113-4010-455c-be34-a247f1d082e5", kit: true, cheio: "R$ 379,70",
         unidade: ["kit", "kits"], conteudo: "1 Celina + 1 Glam'mor Intense + 1 Body Splash", porKit: 3, itens: "produtos", img: "assets/img/loja-kit-perfumes.jpg",
         kits: [{ un: 2, preco: "R$ 797,00", link: "https://pay.hest.com.br/3abe2f22-cb17-4567-a52e-28f311c0026f" }] }
     },
@@ -304,18 +304,26 @@
         <button type="button" class="bag__remove" data-remove="${esc(l.key)}">Remover</button>
       </li>`;
     }).join("");
-    // "Leve em kit": kits ativos que ainda não estão na sacola
-    const kitKeys = Object.keys(LOJA.produtos).filter((k) => LOJA.produtos[k].kit && ativo(k) && !bagState.items[k]);
-    bagKits.hidden = kitKeys.length === 0;
-    bagKits.querySelector("ul").innerHTML = kitKeys.map((k) => {
+    // "Leve em kit": kits com produtos misturados (kit: true) + kit de cada produto (3, 5 ou 12 unidades).
+    //   Some da lista o que já está na sacola em kit.
+    const cards = [];
+    Object.keys(LOJA.produtos).filter((k) => LOJA.produtos[k].kit && ativo(k) && !bagState.items[k]).forEach((k) => {
       const p = LOJA.produtos[k], one = kitsOf(k)[0];
-      return `
+      cards.push({ k, nome: p.nome, desc: p.conteudo, preco: `a partir de ${brl(one.price)}`, start: 1 });
+    });
+    Object.keys(LOJA.produtos).filter((k) => !LOJA.produtos[k].kit && ativo(k) && (bagState.items[k] || 0) < 3).forEach((k) => {
+      const packs = kitsOf(k).filter((x) => x.un > 1);
+      if (!packs.length) return;
+      const p = LOJA.produtos[k];
+      cards.push({ k, nome: `Kit ${p.nome}`, desc: `${packs.map((x) => x.un).join(", ").replace(/, (\d+)$/, " ou $1")} unidades`, preco: `a partir de ${brl(packs[0].price)} (${packs[0].un} un.)`, start: packs[0].un });
+    });
+    bagKits.hidden = cards.length === 0;
+    bagKits.querySelector("ul").innerHTML = cards.map((c) => `
       <li class="bag__kit">
-        <img src="${esc(imgOf(k))}" alt="" width="64" height="64">
-        <div><p class="bag__name">${esc(p.nome)}</p><p class="bag__kitdesc">${esc(p.conteudo)}</p><p class="bag__price">a partir de ${brl(one.price)}</p></div>
-        <button type="button" class="btn-link btn-link--underline" data-add="${esc(k)}">Escolher kit</button>
-      </li>`;
-    }).join("");
+        <img src="${esc(imgOf(c.k))}" alt="" width="64" height="64">
+        <div><p class="bag__name">${esc(c.nome)}</p><p class="bag__kitdesc">${esc(c.desc)}</p><p class="bag__price">${c.preco}</p></div>
+        <button type="button" class="btn-link btn-link--underline" data-add="${esc(c.k)}" data-start="${c.start}">Escolher kit</button>
+      </li>`).join("");
     document.getElementById("bag-subtotal").textContent = brl(full);
     const cn = document.getElementById("bag-combo-note");
     cn.hidden = !combo;
@@ -368,18 +376,19 @@
       </div>
       <p class="kit__price">${brl(kit.price)}</p>
       <p class="kit__each">${P.kit ? `${brl(kit.each)} por kit · ${kit.un * P.porKit} ${P.itens || "itens"}` : `${brl(kit.each)} cada`}</p>
-      <p class="kit__eco">${kit.save ? `Economize ${brl(kit.save)} <em>−${kit.pct}%</em>` : "Preço cheio"}</p>
+      <p class="kit__eco">${kit.save ? `Economize ${brl(kit.save)} <em>−${kit.pct}%</em>` : (P.kit ? "Tudo num pagamento só" : "Preço cheio")}</p>
       <p class="kit__hint">${P.kit ? `Cada kit: ${esc(P.conteudo)}.` : `Disponível em ${list.join(", ").replace(/, (\d+)$/, " ou $1")} ${list.length > 1 ? "unidades" : "unidade"}.`}</p>`;
     document.getElementById("kit-total").textContent = brl(kit.price);
-    document.getElementById("kit-save").textContent = kit.save ? `Você economiza ${brl(kit.save)}` : "Preço cheio";
+    document.getElementById("kit-save").textContent = kit.save ? `Você economiza ${brl(kit.save)}` : (P.kit ? "Tudo num pagamento só" : "Preço cheio");
     document.getElementById("kit-buy-price").textContent = brl(kit.price);
   };
-  const openKit = (key) => {
+  const openKit = (key, start) => {
     const p = LOJA.produtos[key];
     if (!p || !ativo(key)) return;
     if (!kitDlg || !kitDlg.showModal) { addToBag(key); return; }
     kitState.key = key;
-    kitState.un = bagState.items[key] || 1;
+    const st = Number(start);
+    kitState.un = steps(key).includes(st) && st > (bagState.items[key] || 0) ? st : (bagState.items[key] || 1);
     const img = document.getElementById("kit-img");
     img.src = imgOf(key); img.style.objectPosition = posOf(key); img.alt = p.nome;
     document.getElementById("kit-t").textContent = p.nome;
@@ -409,7 +418,7 @@
 
   document.addEventListener("click", (e) => {
     const add = e.target.closest("[data-add]");
-    if (add) { e.preventDefault(); openKit(add.dataset.add); return; }
+    if (add) { e.preventDefault(); openKit(add.dataset.add, add.dataset.start); return; }
     const opener = e.target.closest("[data-bag-open]");
     if (opener) { e.preventDefault(); openBag(); return; }
   });
