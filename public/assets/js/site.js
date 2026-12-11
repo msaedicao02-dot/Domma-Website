@@ -27,6 +27,15 @@
       prisma: { nome: "Gloss Labial 03 Prisma", preco: "R$ 129,90", link: "https://pay.hest.com.br/a87f9c2d-ae4f-4050-a97d-5dbee640b265", destaque: 3,
         kits: [{ un: 3, preco: "R$ 259,90", link: "https://pay.hest.com.br/70cbb036-9136-4fe4-86cd-172dbe8c485b" }, { un: 5, preco: "R$ 397,90", link: "https://pay.hest.com.br/90bcbd5e-960c-4de1-8e09-2e120abf71e0" }, { un: 12, preco: "R$ 859,90", link: "https://pay.hest.com.br/46c0bc70-baf2-47e9-b875-6f46584ec66b" }] }
     },
+    // combos = kits da HEST com produtos diferentes num pagamento só. Quando a sacola tem exatamente
+    //   esses produtos, cada um na quantidade "cada", o site usa o link do kit (um pagamento só).
+    //   Só entram kits com preço igual ou menor que comprar separado.
+    combos: [
+      { nome: "Kit 3 glosses (Vermelho, Chocolate e Magic Blue)", itens: ["berry", "chocolate", "prisma"], cada: 1, preco: "R$ 259,90", link: "https://pay.hest.com.br/68370fa5-060d-481f-901f-01a923ccc1c1" },
+      { nome: "Kit 6 glosses (2 de cada cor)", itens: ["berry", "chocolate", "prisma"], cada: 2, preco: "R$ 477,50", link: "https://pay.hest.com.br/fb8b8ff9-2a13-4fa4-aa43-8cc525c8deef" },
+      { nome: "Kit 9 glosses (3 de cada cor)", itens: ["berry", "chocolate", "prisma"], cada: 3, preco: "R$ 677,90", link: "https://pay.hest.com.br/0e5492e0-a8e0-465b-b229-c863ab416bfa" },
+      { nome: "Kit 12 glosses (4 de cada cor)", itens: ["berry", "chocolate", "prisma"], cada: 4, preco: "R$ 859,90", link: "https://pay.hest.com.br/04e992f1-0f94-4f5f-8d86-130410d7fa60" }
+    ],
     whatsapp: "",           // só números, com 55 e DDD. Ex.: "5511999999999"
     instagram: "https://www.instagram.com/dommaoficiall/",
     afiliada: "",           // link da página/formulário para afiliadas
@@ -241,18 +250,29 @@
   const steps = (key) => kitsOf(key).map((k) => k.un);
   const lines = () => Object.entries(bagState.items).map(([k, un]) => lineOf(k, un)).filter(Boolean);
 
+  // Pagamentos: um por produto, ou um só para o kit quando a sacola bate com um combo do LOJA
+  const payGroups = (ls) => {
+    const used = new Set(), groups = [];
+    (LOJA.combos || []).forEach((c) => {
+      const ok = c.itens.every((k) => !used.has(k) && bagState.items[k] === c.cada);
+      const price = toNumber(c.preco);
+      const separate = cents(ls.filter((l) => c.itens.includes(l.key)).reduce((t, l) => t + l.price, 0));
+      if (ok && price <= separate) { c.itens.forEach((k) => used.add(k)); groups.push({ nome: c.nome, price, link: c.link, combo: true, separate }); }
+    });
+    ls.filter((l) => !used.has(l.key)).forEach((l) => groups.push({ nome: `${LOJA.produtos[l.key].nome} · ${unLabel(l.un)}`, price: l.price, link: payUrl(l) }));
+    return groups;
+  };
   const totals = () => {
     const ls = lines();
-    return {
-      ls,
-      total: cents(ls.reduce((t, l) => t + l.price, 0)),
-      save: cents(ls.reduce((t, l) => t + l.save, 0)),
-      count: ls.reduce((t, l) => t + l.un, 0)
-    };
+    const groups = payGroups(ls);
+    const full = cents(ls.reduce((t, l) => t + l.full, 0));
+    const total = cents(groups.reduce((t, g) => t + g.price, 0));
+    const combo = groups.find((g) => g.combo);
+    return { ls, groups, combo, total, full, save: cents(full - total), count: ls.reduce((t, l) => t + l.un, 0) };
   };
 
   const renderBag = () => {
-    const { ls, total, save, count } = totals();
+    const { ls, groups, combo, total, full, save, count } = totals();
     store.set(BAG_KEY, bagState);
     document.querySelectorAll("[data-bag-count]").forEach((el) => { el.textContent = count; el.hidden = count === 0; });
     document.getElementById("bag-count-text").textContent = count ? `(${count})` : "";
@@ -276,16 +296,19 @@
         <button type="button" class="bag__remove" data-remove="${esc(l.key)}">Remover</button>
       </li>`;
     }).join("");
-    document.getElementById("bag-subtotal").textContent = brl(cents(total + save));
+    document.getElementById("bag-subtotal").textContent = brl(full);
+    const cn = document.getElementById("bag-combo-note");
+    cn.hidden = !combo;
+    if (combo) cn.textContent = `${combo.nome}: um pagamento só, por ${brl(combo.price)} (separados sairiam ${brl(combo.separate)}).`;
     const ks = document.getElementById("bag-kitsave-row");
     ks.hidden = !save; document.getElementById("bag-kitsave").textContent = `− ${brl(save)}`;
     document.getElementById("bag-total").textContent = brl(total);
-    // Pagamento: 1 produto = botão Finalizar abre o pagamento; 2 ou mais = um botão "Pagar" por produto
-    const many = ls.length > 1;
+    // Pagamento: 1 pagamento = botão Finalizar; 2 ou mais = um botão "Pagar" para cada
+    const many = groups.length > 1;
     document.getElementById("bag-checkout").hidden = many;
     bagPay.hidden = !many;
-    bagPay.querySelector("ul").innerHTML = ls.map((l) => `
-      <li><a class="btn-solid btn-solid--gold bag__paybtn" href="${esc(payUrl(l))}" target="_blank" rel="noopener">Pagar ${esc(LOJA.produtos[l.key].nome)} · ${unLabel(l.un)} <span>${brl(l.price)}</span></a></li>`).join("");
+    bagPay.querySelector("ul").innerHTML = groups.map((g) => `
+      <li><a class="btn-solid btn-solid--gold bag__paybtn" href="${esc(g.link)}" target="_blank" rel="noopener">Pagar ${esc(g.nome)} <span>${brl(g.price)}</span></a></li>`).join("");
     // barra do celular: com produtos na sacola, vira atalho para a sacola
     const bbTxt = document.getElementById("buybar-txt"), bbBtn = document.getElementById("buybar-btn");
     if (bbTxt && bbBtn) {
@@ -384,9 +407,9 @@
   });
 
   document.getElementById("bag-checkout").addEventListener("click", () => {
-    const l = totals().ls[0];
-    if (!l) return;
-    window.open(payUrl(l), "_blank", "noopener");
+    const g = totals().groups[0];
+    if (!g) return;
+    window.open(g.link, "_blank", "noopener");
     bagNote.textContent = "Abrimos a página de pagamento em uma nova aba.";
   });
   renderBag();

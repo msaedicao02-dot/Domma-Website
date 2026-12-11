@@ -41,10 +41,10 @@
 <script>document.documentElement.classList.add("js")</script>
 
 <link rel="preload" href="assets/fonts/Dafora.woff" as="font" type="font/woff" crossorigin>
-<!-- ?v=61 no CSS/JS: número da versão. Ao publicar uma mudança no site.css ou site.js, aumente o número
-     (ex.: ?v=62) para quem já visitou receber o arquivo novo na hora, sem esperar o cache. -->
+<!-- ?v=62 no CSS/JS: número da versão. Ao publicar uma mudança no site.css ou site.js, aumente o número
+     (ex.: ?v=63) para quem já visitou receber o arquivo novo na hora, sem esperar o cache. -->
 <link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/site.css?v=61">
+<link rel="stylesheet" href="assets/css/site.css?v=62">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -470,10 +470,11 @@
   <div class="bag__foot" id="bag-foot" hidden>
     <dl class="bag__sum">
       <div><dt>Subtotal</dt><dd id="bag-subtotal"></dd></div>
-      <div id="bag-kitsave-row" class="bag__kitsave" hidden><dt>Economia na quantidade</dt><dd id="bag-kitsave"></dd></div>
+      <div id="bag-kitsave-row" class="bag__kitsave" hidden><dt>Economia</dt><dd id="bag-kitsave"></dd></div>
       <div><dt>Entrega</dt><dd>Informada no pagamento</dd></div>
       <div class="bag__total"><dt>Total</dt><dd id="bag-total"></dd></div>
     </dl>
+    <p class="bag__combo" id="bag-combo-note" hidden></p>
     <button type="button" class="btn-solid btn-solid--gold bag__checkout" id="bag-checkout">Finalizar compra</button>
     <!-- Com 2 ou mais produtos: cada um tem o seu pagamento na HEST (botões gerados pelo site.js) -->
     <div class="bag__pay" id="bag-pay" hidden>
@@ -531,6 +532,6 @@
   <p class="footer__legal">© DOMMA. Insira aqui razão social, CNPJ e endereço da empresa.</p>
 </footer>
 
-<script src="assets/js/site.js?v=61"></script>
+<script src="assets/js/site.js?v=62"></script>
 </body>
 </html>

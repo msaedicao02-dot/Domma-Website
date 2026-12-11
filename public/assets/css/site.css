@@ -638,3 +638,5 @@ span.write{display:inline-block}
   .kit__qty span{min-width:0;flex:1;font-size:17px}
   .kit__pick .kit__price{font-size:24px}
 }
+.bag__combo{margin:0 0 var(--space-3);padding:var(--space-3) var(--space-4);border:1px solid var(--color-line-gold-strong);font-size:12px;color:var(--color-gold)}
+.bag__combo[hidden]{display:none}
