@@ -622,3 +622,19 @@ span.write{display:inline-block}
 .bag__pay ul{list-style:none;margin:var(--space-2) 0 0;padding:0;display:grid;gap:var(--space-2)}
 .bag__paybtn{width:100%;justify-content:space-between;height:auto;min-height:48px;padding:var(--space-3) var(--space-5);text-align:left;line-height:1.35}
 .bag__paybtn span{flex-shrink:0;padding-left:var(--space-4)}
+/* Janela de quantidade: botões + e − */
+.kit__pick{display:flex;flex-direction:column;gap:2px;padding:var(--space-5);border:1px solid var(--color-line-gold-strong);background:rgba(205,177,129,.05)}
+.kit__qty{display:inline-flex;align-self:flex-start;align-items:center;margin-bottom:var(--space-4);border:1px solid var(--color-gold)}
+.kit__qty button{width:52px;height:52px;display:grid;place-items:center;font-size:22px;color:var(--color-gold);transition:background var(--dur) var(--ease)}
+.kit__qty button:hover:not(:disabled){background:rgba(205,177,129,.12)}
+.kit__qty button:disabled{opacity:.3;cursor:default}
+.kit__qty button:focus-visible{outline:2px solid var(--color-gold);outline-offset:-4px}
+.kit__qty span{min-width:150px;text-align:center;font-family:var(--font-display);font-size:20px;letter-spacing:2px;text-transform:uppercase}
+.kit__pick .kit__price{font-size:28px}
+.kit__hint{margin-top:var(--space-3);font-size:12px;color:var(--color-gray-400)}
+@media (max-width:760px){
+  .kit__pick{padding:var(--space-4)}
+  .kit__qty{align-self:stretch;justify-content:space-between}
+  .kit__qty span{min-width:0;flex:1;font-size:17px}
+  .kit__pick .kit__price{font-size:24px}
+}

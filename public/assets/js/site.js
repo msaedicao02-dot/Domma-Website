@@ -312,10 +312,20 @@
   const kitOpts = document.getElementById("kit-options");
   const renderKit = () => {
     const kit = kitsOf(kitState.key).find((k) => k.un === kitState.un);
+    const list = steps(kitState.key), i = list.indexOf(kit.un);
     const badge = document.getElementById("kit-badge");
     badge.hidden = !kit.pct;
     document.getElementById("kit-badge-pct").textContent = `−${kit.pct}%`;
-    kitOpts.querySelectorAll(".kit__opt").forEach((o) => { const on = Number(o.dataset.un) === kit.un; o.classList.toggle("is-on", on); o.querySelector("input").checked = on; });
+    kitOpts.innerHTML = `
+      <div class="kit__qty">
+        <button type="button" data-kstep="-1" aria-label="Menos unidades"${i <= 0 ? " disabled" : ""}>−</button>
+        <span aria-live="polite">${unLabel(kit.un)}</span>
+        <button type="button" data-kstep="1" aria-label="Mais unidades"${i >= list.length - 1 ? " disabled" : ""}>+</button>
+      </div>
+      <p class="kit__price">${brl(kit.price)}</p>
+      <p class="kit__each">${brl(kit.each)} cada</p>
+      <p class="kit__eco">${kit.save ? `Economize ${brl(kit.save)} <em>−${kit.pct}%</em>` : "Preço cheio"}</p>
+      <p class="kit__hint">Disponível em ${list.join(", ").replace(/, (\d+)$/, " ou $1")} ${list.length > 1 ? "unidades" : "unidade"}.</p>`;
     document.getElementById("kit-total").textContent = brl(kit.price);
     document.getElementById("kit-save").textContent = kit.save ? `Você economiza ${brl(kit.save)}` : "Preço cheio";
     document.getElementById("kit-buy-price").textContent = brl(kit.price);
@@ -323,30 +333,28 @@
   const openKit = (key) => {
     const p = LOJA.produtos[key];
     if (!p || !kitDlg || !kitDlg.showModal) { addToBag(key); return; }
-    const kits = kitsOf(key);
     kitState.key = key;
-    kitState.un = bagState.items[key] || (kits.some((k) => k.un === p.destaque) ? p.destaque : kits[0].un);
+    kitState.un = bagState.items[key] || 1;
     const img = document.getElementById("kit-img");
     img.src = imgOf(key); img.style.objectPosition = posOf(key); img.alt = p.nome;
     document.getElementById("kit-t").textContent = p.nome;
     const prod = products.find((x) => x.key === key);
     document.getElementById("kit-desc").textContent = prod ? prod.desc : "";
-    kitOpts.innerHTML = kits.map((k) => `
-      <label class="kit__opt" data-un="${k.un}">
-        <input type="radio" name="kit" value="${k.un}" class="sr">
-        <span class="kit__un">${unLabel(k.un)}</span>
-        <span class="kit__price">${brl(k.price)}</span>
-        <span class="kit__each">${brl(k.each)} cada</span>
-        <span class="kit__eco">${k.save ? `Economize ${brl(k.save)} <em>−${k.pct}%</em>` : "Preço cheio"}</span>
-      </label>`).join("");
     renderKit();
     document.querySelectorAll("dialog[open]").forEach((d) => { if (d !== kitDlg) d.close(); });
     if (!kitDlg.open) kitDlg.showModal();
   };
   if (kitDlg) {
-    kitOpts.addEventListener("change", (e) => { if (e.target.name === "kit") { kitState.un = Number(e.target.value); renderKit(); } });
     kitDlg.addEventListener("click", (e) => {
-      if (e.target === kitDlg || e.target.closest("[data-kit-close]")) kitDlg.close();
+      if (e.target === kitDlg || e.target.closest("[data-kit-close]")) { kitDlg.close(); return; }
+      const st = e.target.closest("[data-kstep]");
+      if (st) {
+        const list = steps(kitState.key);
+        const i = Math.max(0, Math.min(list.length - 1, list.indexOf(kitState.un) + Number(st.dataset.kstep)));
+        kitState.un = list[i];
+        renderKit();
+        kitOpts.querySelector(`[data-kstep="${st.dataset.kstep}"]`)?.focus();
+      }
     });
     document.getElementById("kit-buy").addEventListener("click", () => {
       kitDlg.close();
