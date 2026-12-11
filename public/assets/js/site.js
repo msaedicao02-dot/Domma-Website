@@ -1,8 +1,8 @@
 {
   /* =====================================================================
-     LOJA: tudo o que é comercial fica aqui (preços, links, cupom, contatos).
+     LOJA: tudo o que é comercial fica aqui (preços, links, contatos).
      Para trocar um preço ou um link, edite SÓ este bloco.
-     Preços definidos pela DOMMA (10/12/2026). ATENÇÃO: o cupom abaixo é FICTÍCIO (provisório).
+     Preços definidos pela DOMMA (10/12/2026).
      ===================================================================== */
   const LOJA = {
     // Mude para true quando os preços forem os REAIS: aí o Google passa a receber os preços
@@ -39,7 +39,6 @@
     whatsapp: "",           // só números, com 55 e DDD. Ex.: "5511999999999"
     instagram: "https://www.instagram.com/dommaoficiall/",
     afiliada: "",           // link da página/formulário para afiliadas
-    cupom: { codigo: "BEMVINDA10", titulo: "10% off na primeira compra", desconto: 10 }, // desconto em %
     newsletterUrl: "",      // endereço do serviço de e-mail (ex.: Formspree). Vazio = mostra o Instagram
     clarityId: "",          // ID do projeto no Microsoft Clarity (mapa de rolagem). Vazio = desligado
     // Depoimentos REAIS de clientes (com autorização delas). Lista vazia = convite "Enviar meu depoimento".
@@ -95,21 +94,12 @@
       <button type="button" class="btn-solid btn-solid--gold card__buy" data-add="${esc(p.key)}">Adicionar à sacola</button>
     </article>`).join("");
 
-  /* ---------- Preços, botões de compra, contatos e cupom (vêm do LOJA) ---------- */
+  /* ---------- Preços, botões de compra e contatos (vêm do LOJA) ---------- */
   document.querySelectorAll("[data-price]").forEach((el) => { el.textContent = LOJA.produtos[el.dataset.price].preco; });
   document.querySelectorAll("[data-from]").forEach((el) => { el.textContent = fromPrice; });
   document.querySelectorAll("[data-buy]").forEach((a) => setLink(a, buyUrl(a.dataset.buy)));
   document.querySelectorAll("[data-whats]").forEach((a) => setLink(a, LOJA.whatsapp ? `https://wa.me/${LOJA.whatsapp}` : LOJA.instagram));
   document.querySelectorAll("[data-afiliada]").forEach((a) => setLink(a, LOJA.afiliada || (LOJA.whatsapp ? `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent("Olá! Quero ser afiliada DOMMA.")}` : LOJA.instagram)));
-  document.querySelectorAll("[data-cupom]").forEach((el) => { el.textContent = LOJA.cupom.codigo; });
-  document.querySelectorAll("[data-cupom-titulo]").forEach((el) => { el.textContent = LOJA.cupom.titulo; });
-  const giftBtn = document.getElementById("gift-copy");
-  const giftNote = document.getElementById("gift-note");
-  if (giftBtn) giftBtn.addEventListener("click", () => {
-    const done = () => { giftNote.textContent = `Cupom ${LOJA.cupom.codigo} copiado. É só colar ao finalizar a compra.`; };
-    if (navigator.clipboard) navigator.clipboard.writeText(LOJA.cupom.codigo).then(done, () => { giftNote.textContent = `Seu cupom: ${LOJA.cupom.codigo}`; });
-    else giftNote.textContent = `Seu cupom: ${LOJA.cupom.codigo}`;
-  });
 
   /* ---------- Carrossel infinito dos glosses ----------
      Os cartões andam sozinhos para a esquerda em loop (LOOP_SPEED px por segundo), sem fim:
@@ -490,11 +480,11 @@
   }
 
   /* ---------- Barra de compra (celular) ----------
-     Aparece depois do vídeo do topo; some na grade, no presente, no contato e no fim da página.
+     Aparece depois do vídeo do topo; some na grade, no contato e no fim da página.
      (O rodapé fica sempre atrás da página, por isso o "fim" é a faixa .breadcrumb.) */
   const buybar = document.getElementById("buybar");
   if (buybar) {
-    const hideZones = ["produtos", "presente", "contato"].map((id) => document.getElementById(id)).concat(document.querySelector(".breadcrumb")).filter(Boolean);
+    const hideZones = ["produtos", "contato"].map((id) => document.getElementById(id)).concat(document.querySelector(".breadcrumb")).filter(Boolean);
     const heroEl = document.getElementById("colecao");
     let barTick = false;
     const updateBar = () => {

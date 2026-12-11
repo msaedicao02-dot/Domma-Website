@@ -41,10 +41,10 @@
 <script>document.documentElement.classList.add("js")</script>
 
 <link rel="preload" href="assets/fonts/Dafora.woff" as="font" type="font/woff" crossorigin>
-<!-- ?v=62 no CSS/JS: número da versão. Ao publicar uma mudança no site.css ou site.js, aumente o número
-     (ex.: ?v=63) para quem já visitou receber o arquivo novo na hora, sem esperar o cache. -->
+<!-- ?v=63 no CSS/JS: número da versão. Ao publicar uma mudança no site.css ou site.js, aumente o número
+     (ex.: ?v=64) para quem já visitou receber o arquivo novo na hora, sem esperar o cache. -->
 <link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/site.css?v=62">
+<link rel="stylesheet" href="assets/css/site.css?v=63">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -145,7 +145,6 @@
         <a href="#produtos" class="btn-solid btn-solid--gold">Comprar agora</a>
         <a href="#perfumes" class="btn-link btn-link--underline">Conheça os perfumes</a>
       </div>
-      <p class="hero__gift t-small">Role até o fim: tem um presente de boas-vindas para você.</p>
     </div>
   </section>
 
@@ -386,22 +385,6 @@
   </section>
 
 
-  <!-- ========== PRESENTE: cupom no fim da página ==========
-       Código e texto do cupom: LOJA.cupom no topo do site.js -->
-  <section class="gift" id="presente" aria-label="Presente de boas-vindas">
-    <span class="glitter glitter--side-l" aria-hidden="true"></span><span class="glitter glitter--side-r" aria-hidden="true"></span>
-    <div class="gift__inner center reveal">
-      <span class="t-eyebrow">Você chegou ao fim. Este presente é seu</span>
-      <h2 class="t-display-l" data-cupom-titulo>10% off na primeira compra</h2>
-      <p class="t-lead">Use o cupom abaixo ao finalizar o seu pedido.</p>
-      <div class="gift__code">
-        <span class="gift__value" data-cupom>BEMVINDA10</span>
-        <button class="btn-solid btn-solid--gold" type="button" id="gift-copy">Copiar cupom</button>
-      </div>
-      <p class="form-note" id="gift-note" aria-live="polite"></p>
-      <a href="#produtos" class="btn-link btn-link--underline">Escolher meus produtos</a>
-    </div>
-  </section>
 
   <!-- ========== CONTATO ========== -->
   <section class="contact theme-white" id="contato" aria-label="Contato">
@@ -445,7 +428,7 @@
 </dialog>
 
 <!-- ========== BARRA DE COMPRA (só no celular) ==========
-     Aparece depois do vídeo do topo e some na grade de produtos, no presente, no contato e no rodapé. -->
+     Aparece depois do vídeo do topo e some na grade de produtos, no contato e no rodapé. -->
 <div class="buybar" id="buybar" aria-hidden="true">
   <span class="buybar__txt" id="buybar-txt"><b>DOMMA</b> a partir de <span data-from></span></span>
   <a href="#produtos" class="btn-solid btn-solid--gold" id="buybar-btn" tabindex="-1">Comprar</a>
@@ -532,6 +515,6 @@
   <p class="footer__legal">© DOMMA. Insira aqui razão social, CNPJ e endereço da empresa.</p>
 </footer>
 
-<script src="assets/js/site.js?v=62"></script>
+<script src="assets/js/site.js?v=63"></script>
 </body>
 </html>

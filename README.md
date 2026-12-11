@@ -70,7 +70,7 @@ Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `publi
    - **`.htaccess` do servidor:** é diferente do `public/.htaccess` deste projeto (tem regras do WordPress e da HostGator). No topo dele foram acrescentados o bloco "Páginas DOMMA sempre atualizadas" (o HTML vai com `Cache-Control: no-cache`, senão o navegador guardava a página por 2 horas e a cliente não via as mudanças; cópia anterior em `.htaccess.bak-v60`) e o bloco "Endereço único DOMMA", que manda `http://` e `www.` para `https://universodomma.com.br`. **Não substitua o `.htaccess` do servidor pelo do projeto**; a publicação automática não envia o `.htaccess`. Cópia do original: `.htaccess.bak-20261210`.
 5. **Feito:** as tags `og:url`, `og:image`, `og:image:secure_url`, `twitter:image` e o `canonical` do `index.html` já usam `https://universodomma.com.br`. O `robots.txt` aponta para o `sitemap.xml`.
 - **Publicação automática (GitHub → HostGator):** o arquivo `.github/workflows/publicar-hostgator.yml` envia por FTP, sozinho, os arquivos da pasta `public/` que mudaram para a pasta `universodomma.com.br` do servidor a cada alteração no GitHub (antes, roda o verificador; se der erro, não publica). Para ligar, cadastre no GitHub, em *Settings → Secrets and variables → Actions → New repository secret*: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (dados de FTP do cPanel) e, se a conta FTP já abrir dentro da pasta do domínio, `FTP_DIR` = `./`. O `.htaccess` não é enviado (o do servidor é diferente, veja acima). Para acompanhar ou publicar na mão: aba **Actions** → *Publicar na HostGator* → *Run workflow*. Se der erro de conexão, troque `protocol: ftps` por `protocol: ftp` no arquivo.
-- **Versão do CSS e do JS:** no `index.html`, o `site.css` e o `site.js` são chamados com `?v=62`. Sempre que mudar um deles, aumente esse número (63, 64…) nos dois lugares: assim quem já visitou o site recebe o arquivo novo na hora (o servidor guarda CSS e JS no navegador por até 1 mês).
+- **Versão do CSS e do JS:** no `index.html`, o `site.css` e o `site.js` são chamados com `?v=63`. Sempre que mudar um deles, aumente esse número (64, 65…) nos dois lugares: assim quem já visitou o site recebe o arquivo novo na hora (o servidor guarda CSS e JS no navegador por até 1 mês).
 - Sem a automação, a cada alteração envie de novo os arquivos que mudaram (ou o .zip inteiro) para a pasta `universodomma.com.br` (sem trocar o `.htaccess` do servidor).
 - O Vercel Analytics só funciona na Vercel; na HostGator, use o Microsoft Clarity (`LOJA.clarityId`).
 - Só desligue a Vercel depois que o site estiver abrindo certinho pelo domínio na HostGator.
@@ -89,20 +89,19 @@ Conecte o repositório no Netlify. O `netlify.toml` já diz para publicar `publi
 | — | Menu do celular | `#mnav` | Lista de seções em tela cheia, abre pelo ☰ |
 | 2 | Barra da coleção | `.subnav`, primeiro item dentro de `<main>` | A coleção · Perfumes · Gloss labial · Depoimentos (só aparece quando houver depoimentos) · Comprar. Acompanha a rolagem, fica clara sobre fundo claro e some no rodapé. No celular vira lista (`#subnav-select`). **Não mova o menu para dentro de uma seção** |
 | 3 | Vídeo do topo | `#hero` | 3 filmes em sequência, sem som: Celina → Glam'mor Intense → Gloss. Linhas de capítulo, pausar e som. Parallax |
-| 4 | Título | `.hero__copy` | "Beleza que revela sua presença" + texto + "Comprar agora" e "Conheça os perfumes" + aviso do presente |
+| 4 | Título | `.hero__copy` | "Beleza que revela sua presença" + texto + "Comprar agora" e "Conheça os perfumes" |
 | 5 | Conheça | `.triptych` | 3 cards, um por produto (Glam'mor Intense, Celina, Três tons de gloss), com capa que cresce ao passar o mouse e abre uma janela no centro com a apresentação completa, preço e Comprar: `#d-glammor`, `#d-celina`, `#d-tons` |
 | 6 | Manifesto (dobra clara) | `.fold-light` > `.manifesto` | Parágrafo centralizado em fundo marfim, digitado com a rolagem |
 | 8 | Perfumes | `#perfumes` | Glam'mor Intense (com vídeo de fundo desfocado), Celina e Body Splash Glam'mor Intense (foto do frasco entre peônias, `bodysplash-flores.jpg`; a lente mostra o frasco no fundo claro), cada um com preço e Adicionar à sacola; frase |
 | 9 | Glosses (dobra clara) | `#gloss` | Fundo marfim. **Carrossel infinito** com os 3 glosses (Berry, Chocolate, Prisma): os cartões andam sozinhos em loop, param com o mouse em cima, podem ser arrastados ou deslizados, setas passam um a um; cada cartão tem foto (troca para a foto da modelo ao passar o mouse), descrição, preço, Adicionar à sacola e Filme; frase no fim |
 | 10b | Depoimentos | `#depoimentos` | Cartões com estrelas, texto, nome e produto, vindos de `LOJA.depoimentos`. Enquanto a lista estiver vazia, mostra um convite "Enviar meu depoimento" (WhatsApp ou Instagram) |
 | 11 | Todos os produtos | `#produtos` | Grade em fundo marfim, gerada pelo `site.js`, com preço e botão Comprar (foto troca ao passar o mouse) |
-| 12 | Presente | `#presente` | "Você chegou ao fim": cupom de boas-vindas com botão Copiar cupom (anunciado no topo da página) |
 | 12b | Contato | `#contato` | WhatsApp, Seja afiliada, Novidades (newsletter ou Instagram) |
 | 13 | Faixa final | `.breadcrumb` (último item do `<main>`) | "DOMMA • Beleza e perfumaria": no fim é a única coisa visível acima do rodapé |
 | 14 | Rodapé | `<footer>` | Ocupa a tela menos a faixa; revelado como cortina |
 | — | Quantidade | `#kit` | Janela aberta por qualquer "Adicionar à sacola": foto, botões + e − (1, 3, 5 ou 12 unidades) com economia, total e Adicionar à sacola |
 | — | Sacola | `#bag` | Painel lateral: uma linha por produto com a quantidade (+ e −), subtotal, economia, total e **Finalizar compra** (pagamento HEST; com 2+ produtos, um botão Pagar para cada) |
-| — | Barra de compra | `#buybar` | Só no celular: "DOMMA a partir de R$…" + Comprar, fixa embaixo depois do vídeo do topo; some na grade, no presente, no contato e no fim |
+| — | Barra de compra | `#buybar` | Só no celular: "DOMMA a partir de R$…" + Comprar, fixa embaixo depois do vídeo do topo; some na grade, no contato e no fim |
 | — | Player | `#player` | Janela que abre os filmes dos produtos |
 
 ---
@@ -124,7 +123,6 @@ produtos: {
 },
 whatsapp: "",        // só números: "5511999999999"
 afiliada: "",        // link para quem quer ser afiliada
-cupom: { codigo: "BEMVINDA10", titulo: "10% off na primeira compra", desconto: 10 },
 newsletterUrl: "",   // endereço do serviço de e-mail (ex.: Formspree)
 depoimentos: [],     // depoimentos reais de clientes (veja abaixo)
 clarityId: "",       // Microsoft Clarity (mapa de rolagem)
@@ -145,7 +143,7 @@ clarityId: "",       // Microsoft Clarity (mapa de rolagem)
 - **Sacola (`#bag`):** uma linha por produto, com a quantidade escolhida, botões **+ e −** e Remover. O + e o − passam pelas quantidades que têm página de pagamento na HEST (1 → 3 → 5 → 12), porque não existe link para 2, 4 etc. Mostra subtotal, economia na quantidade e total. O número no ícone da sacola conta unidades. A sacola fica salva no navegador da cliente. No celular, com produtos na sacola, a barra de baixo vira "Sacola · N itens · total" + **Ver sacola**.
 - **Finalizar compra:** com **1 produto** na sacola, o botão abre a página de pagamento HEST daquele produto e daquela quantidade (nova aba). Com **2 ou mais produtos**, a HEST não junta tudo num pagamento só, então a sacola mostra um botão **"Pagar [produto] · [quantidade]"** para cada um.
 - **Kits de glosses misturados (`LOJA.combos`):** quando a sacola tem o Vermelho (Berry), o Chocolate e o Magic Blue (Prisma) na **mesma quantidade**, os três viram um pagamento só no link de kit da HEST: 1 de cada = R$ 259,90 e 3 de cada = R$ 677,90 (também estão cadastrados 2 e 4 de cada, R$ 477,50 e R$ 859,90). A sacola avisa com uma faixa dourada. **Não foram usados** os links de 2 unidades (Glam'mor R$ 399,90, Celina R$ 349,90, Body Splash R$ 199,90) nem o kit dos 3 perfumes (R$ 449,90 / R$ 797,00), porque cobram mais que comprar separado. Também não existem links para 4, 6 a 11 unidades.
-- **Cupom:** a sacola não tem mais campo de cupom (o pagamento é na HEST). O `LOJA.cupom` ainda aparece na seção Presente: só divulgue um cupom que exista na HEST.
+- **Cupom:** não há cupom de desconto no site (a seção "Presente" com o cupom de 10% saiu na v63). Se um dia houver cupom, ele precisa existir na HEST.
 - O preço aparece sozinho no bloco do produto, na grade e na barra do celular ("a partir de" = o menor preço de 1 unidade).
 - Nos blocos de produto, cada botão tem `data-add="glammor"` (ou `celina`, `berry`, `chocolate`, `prisma`) e o preço fica em `<p class="diptych__price" data-price="...">`. Produto novo: acrescente no `LOJA.produtos` e na lista `products` logo abaixo (com a mesma `key`).
 
@@ -214,9 +212,9 @@ O formulário envia para `LOJA.newsletterUrl` (ex.: um formulário do Formspree,
 
 ## 5. O que o JavaScript precisa (NÃO renomear nem apagar)
 
-**IDs:** `hero`, `hero-pause`, `hero-sound`, `player`, `grid`, `newsletter`, `form-note`, `subnav-select`, `colecao`, `gloss`, `perfumes`, `depoimentos`, `reviews-list`, `campanha`, `produtos`, `contato`, `d-glammor`, `d-celina`, `d-tons`, `mnav`, `conteudo`, `presente`, `gift-copy`, `gift-note`, `news-alt`, `gloss-loop`, `gloss-track`, `buybar`, `buybar-txt`, `buybar-btn`, `bag`, `bag-list`, `bag-empty`, `bag-foot`, `bag-subtotal`, `bag-total`, `bag-checkout`, `bag-note`, `bag-pay`, `bag-kitsave-row`, `bag-kitsave`, `kit`, `kit-img`, `kit-badge`, `kit-badge-pct`, `kit-t`, `kit-desc`, `kit-options`, `kit-total`, `kit-save`, `kit-buy`, `kit-buy-price`.
+**IDs:** `hero`, `hero-pause`, `hero-sound`, `player`, `grid`, `newsletter`, `form-note`, `subnav-select`, `colecao`, `gloss`, `perfumes`, `depoimentos`, `reviews-list`, `campanha`, `produtos`, `contato`, `d-glammor`, `d-celina`, `d-tons`, `mnav`, `conteudo`, `news-alt`, `gloss-loop`, `gloss-track`, `buybar`, `buybar-txt`, `buybar-btn`, `bag`, `bag-list`, `bag-empty`, `bag-foot`, `bag-subtotal`, `bag-total`, `bag-checkout`, `bag-note`, `bag-pay`, `bag-kitsave-row`, `bag-kitsave`, `kit`, `kit-img`, `kit-badge`, `kit-badge-pct`, `kit-t`, `kit-desc`, `kit-options`, `kit-total`, `kit-save`, `kit-buy`, `kit-buy-price`.
 
-**Classes e atributos:** `.chapter` + `data-i`, `data-drawer`, `data-close`, `data-mnav-open`, `.vthumb` (+ `.vthumb__fill`, `.vthumb__glow`), `data-film`, `video.autoloop`,  `.subnav`, `.subnav__item`, `.glitter`, `.reveal`, `.hero__media video`, `.diptych__media img`, `.triptych__media img`, `.wide video` (parallax); `data-add`, `data-bag-open`, `data-bag-close`, `data-kit-close`, `data-kstep`, `data-step`, `data-remove`, `data-price`, `data-from`, `data-whats`, `data-afiliada`, `data-cupom`, `data-cupom-titulo` (preenchidos pelo `LOJA`).
+**Classes e atributos:** `.chapter` + `data-i`, `data-drawer`, `data-close`, `data-mnav-open`, `.vthumb` (+ `.vthumb__fill`, `.vthumb__glow`), `data-film`, `video.autoloop`,  `.subnav`, `.subnav__item`, `.glitter`, `.reveal`, `.hero__media video`, `.diptych__media img`, `.triptych__media img`, `.wide video` (parallax); `data-add`, `data-bag-open`, `data-bag-close`, `data-kit-close`, `data-kstep`, `data-step`, `data-remove`, `data-price`, `data-from`, `data-whats`, `data-afiliada` (preenchidos pelo `LOJA`).
 
 O verificador confere tudo isso automaticamente, além de todos os links internos `#secao`.
 
@@ -240,7 +238,7 @@ O verificador confere tudo isso automaticamente, além de todos os links interno
 - **Vídeo de fundo desfocado (Glam'mor Intense):** o bloco do perfume na seção Perfumes tem `class="diptych diptych--bg"` e um `<div class="diptych__bg">` com o vídeo `glammor-fundo.mp4`. O desfoque já vem gravado no vídeo (mais leve para o celular). A força é a `opacity` (0.38) em `.diptych__bg video` no fim do `site.css`; as bordas de cima e de baixo somem no preto. Toca só quando aparece na tela. Para usar em outro produto, copie o `<div class="diptych__bg">`, acrescente `diptych--bg` no `<article>` e gere o vídeo com:
   `ffmpeg -i ORIGINAL.mp4 -an -filter_complex "[0:v]scale=960:-2,gblur=sigma=9,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0,format=yuv420p" -r 24 -c:v libx264 -preset veryfast -crf 30 -movflags +faststart assets/video/NOME-fundo.mp4`
 - **Cards do Conheça crescem ao passar o mouse:** no computador, o card em foco fica mais largo (`flex-grow:1.32`, 0,7 s) e os outros encolhem. No celular ficam empilhados. Intensidade: o `1.32` em `.triptych__item:hover` no `site.css`.
-- **Glitter dourado:** partículas em `<canvas>` dentro de `<span class="glitter ...">` que cintilam e sobem devagar, com parallax (cursor e rolagem) e brilho mais forte num raio de ~120 px do cursor (`HALO` no `site.js`). Ficam ao lado do título principal, no presente (cupom) e no logo do rodapé. Só animam quando visíveis. Para tirar de um lugar, apague o `<span>`; brilho: quantidade (`/ 2600`) e opacidade (`0.62`) no `site.js`.
+- **Glitter dourado:** partículas em `<canvas>` dentro de `<span class="glitter ...">` que cintilam e sobem devagar, com parallax (cursor e rolagem) e brilho mais forte num raio de ~120 px do cursor (`HALO` no `site.js`). Ficam ao lado do título principal e no logo do rodapé. Só animam quando visíveis. Para tirar de um lugar, apague o `<span>`; brilho: quantidade (`/ 2600`) e opacidade (`0.62`) no `site.js`.
 - **Rodapé revelado (cortina):** o `<main>` tem fundo e fica por cima (`z-index:1`); o rodapé fica preso no fim da tela (`position:sticky; bottom:0`). Só vale em telas com 640 px ou mais de altura. **Toda seção nova dentro de `<main>` precisa ter cor de fundo**, senão o rodapé aparece por trás.
 - **Menu claro/escuro:** escuro sobre fundo preto, claro (`.is-light`) sobre produtos, contato e faixa final; some (`.is-gone`) quando o rodapé aparece.
 - **Fim da página:** o rodapé tem a altura da tela menos a faixa branca (`--crumb-h`, 56 px).
@@ -268,7 +266,6 @@ O verificador confere tudo isso automaticamente, além de todos os links interno
 - [ ] **Número do WhatsApp** da DOMMA em `LOJA.whatsapp`: é para onde vão os pedidos da sacola (sem ele, o pedido vai pelo direct do Instagram)
 - [ ] Loja com checkout (pagamento e frete automáticos), quando a DOMMA tiver
 - [ ] Pagamento único com vários produtos (carrinho): a HEST não junta produtos diferentes num link; precisa de uma loja com carrinho (Nuvemshop, Shopify, Yampi) se for necessário
-- [ ] **Cupom da seção Presente:** `BEMVINDA10` é fictício e não existe na HEST. Criar na HEST ou trocar/tirar o anúncio
 - [ ] Endereço da newsletter (`LOJA.newsletterUrl`) e ID do Clarity (`LOJA.clarityId`)
 - [ ] Notas olfativas dos perfumes, frete e formas de pagamento
 - [ ] Juntar mais depoimentos (os 4 do Instagram já foram autorizados) em `LOJA.depoimentos`
@@ -352,6 +349,7 @@ O projeto é um repositório Git. Cada etapa tem uma versão salva (tag).
 | v60-sacola-mais-menos | Sacola com botões + e − no lugar da lista de quantidades (andam por 1 → 3 → 5 → 12, as quantidades com pagamento na HEST) |
 | v61-quantidade-mais-menos | Janela de quantidade com botões + e − no lugar dos 4 cartões (começa em 1 unidade); HTML com `Cache-Control: no-cache` no `.htaccess` do servidor |
 | v62-kit-glosses | Sacola junta os 3 glosses na mesma quantidade num pagamento só (links de kit da HEST: 3 un. R$ 259,90, 9 un. R$ 677,90); links de 2 unidades e kit dos perfumes não usados (mais caros que separado) |
+| v63-sem-cupom | Sai o cupom de 10% na primeira compra: seção "Presente" do fim da página, aviso no topo e `LOJA.cupom` |
 
 > As versões v1 a v3 foram feitas antes do Git. A v8 (vídeos nas janelas do "Conheça") foi testada e desfeita.
 
